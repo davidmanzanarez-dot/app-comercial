@@ -672,6 +672,39 @@ body.dark-mode .vi-alert.warn{border-color:#4a3418;background:var(--warn-soft)}
 .vr-det .info{display:flex;flex-direction:column;gap:6px;font-size:13px;min-width:200px}
 .vr-det .acc{display:flex;gap:8px;margin-top:4px}
 .vr-empty{padding:40px 16px;text-align:center;color:var(--text-mute);font-size:14px}
+/* --- Cargar venta v2.6 --- */
+.vc-grid{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.vc-form{flex:999 1 560px;min-width:0;padding:24px 26px;display:flex;flex-direction:column;gap:22px}
+.vc-sec{display:flex;flex-direction:column;gap:16px}
+.vc-sec .form-group{margin-bottom:0}
+.vc-form .form-group>label{font-size:12px;text-transform:none;letter-spacing:0;font-weight:600;color:var(--ink-2)}
+.vc-form input,.vc-form select{border-radius:8px;height:42px;padding:0 14px}
+.vc-div{border-top:1px solid var(--border)}
+.vc-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vc-info{display:block;font-size:12px;color:var(--text-dim);margin-top:6px}
+.vc-info b{color:var(--ink)}
+.vc-info.ok{color:var(--ok)}.vc-info.warn{color:var(--warn)}
+.vseg{display:flex;gap:4px;background:var(--surface-2);padding:4px;border-radius:999px;align-self:flex-start}
+.vseg .tipo-venta-card{border:0;padding:8px 22px;border-radius:999px;background:transparent;color:var(--ink-2);font-family:var(--sans);font-size:14px;cursor:pointer;text-align:center}
+.vseg .tipo-venta-card:hover{color:var(--accent)}
+.vseg .tipo-venta-card.active{background:var(--surface);color:var(--accent);font-weight:600;box-shadow:var(--shadow-1)}
+.vc-pills{display:flex;flex-wrap:wrap;gap:8px}
+.vc-pills button{height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);font-family:var(--sans);font-size:14px;color:var(--ink-2);cursor:pointer}
+.vc-pills button:hover{border-color:var(--accent)}
+.vc-pills button.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.vc-acciones{display:flex;gap:12px;justify-content:flex-end;border-top:1px solid var(--border);padding-top:18px}
+.vc-acciones .btn{border-radius:999px;height:44px;padding:0 24px;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600}
+.vc-acciones .btn-primary{padding:0 28px}
+.vc-resumen{flex:1 1 320px;max-width:360px;padding:24px;display:flex;flex-direction:column;gap:14px;position:sticky;top:84px}
+.vc-total{font-family:var(--serif);font-size:38px;line-height:1.1;color:var(--ink);margin-top:2px}
+.vc-cuotastxt{font-size:13px;color:var(--ink-2);margin-top:4px}
+.vc-cuotas{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.vc-cuotas>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;background:var(--surface-2);font-size:13px}
+.vc-cuotas>div.esta{background:var(--ok-soft)}
+.vc-vacio{display:none;font-size:13px;color:var(--text-dim)}
+#commissionPreview.hidden+.vc-vacio{display:block}
+.vc-nota{font-size:12px;color:var(--text-dim);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.vc-3{grid-template-columns:1fr}.vc-resumen{max-width:none;position:static}}
 </style>
 </head>
 <body>
@@ -784,87 +817,98 @@ body.dark-mode .vi-alert.warn{border-color:#4a3418;background:var(--warn-soft)}
 
     <!-- CARGAR VENTA -->
     <div id="vCargar" class="v-page hidden">
-      <div class="page-title"><span class="accent-bar"></span><span id="cargarTitulo">Nueva venta</span></div>
-
-      <!-- Toggle Tipo de venta (Equipo / Plan) -->
-      <div class="form-group">
-        <label>Tipo de venta <span class="req">*</span></label>
-        <div class="tipo-venta-grid">
-          <div class="tipo-venta-card active" data-tipo="Equipo" onclick="cambiarTipoVenta('Equipo')">
-            <span class="tv-icon">📦</span>
-            <div class="tv-label">Equipo</div>
-          </div>
-          <div class="tipo-venta-card" data-tipo="Plan" onclick="cambiarTipoVenta('Plan')">
-            <span class="tv-icon">📡</span>
-            <div class="tv-label">Plan</div>
-          </div>
+      <div class="vi-head">
+        <div>
+          <h1 class="vi-title" id="cargarTitulo">Nueva venta</h1>
+          <div class="vi-sub" id="cargarCicloInfo"></div>
         </div>
       </div>
 
-      <div class="form-group">
-        <label>Fecha de venta <span class="req">*</span></label>
-        <input type="date" id="fVFecha" min="2026-05-01">
-      </div>
+      <div class="vc-grid">
+        <div class="vcard vc-form">
+          <div class="vc-sec">
+            <h2>Qué vendiste</h2>
+            <div class="vseg" role="group" aria-label="Tipo de venta">
+              <button type="button" class="tipo-venta-card active" data-tipo="Equipo" onclick="cambiarTipoVenta('Equipo')">Equipo</button>
+              <button type="button" class="tipo-venta-card" data-tipo="Plan" onclick="cambiarTipoVenta('Plan')">Plan</button>
+            </div>
 
-      <div class="form-group">
-        <label>Localidad <span class="req">*</span></label>
-        <select id="fVLocalidad"></select>
-      </div>
+            <div class="form-group">
+              <label id="fVEquipoLabel" for="fVEquipo">Equipo <span class="req">*</span></label>
+              <select id="fVEquipo">
+                <option value="">-- Seleccionar --</option>
+              </select>
+              <span class="vc-info num" id="fVEquipoInfo"></span>
+            </div>
 
-      <div class="form-group">
-        <label>N° de cliente</label>
-        <input type="text" id="fVCliente" inputmode="numeric" placeholder="Ej: 123456">
-      </div>
+            <!-- Selector de escenario (solo aparece para productos con comisiones múltiples) -->
+            <div class="form-group hidden escenario-block" id="fVEscenarioGroup">
+              <label for="fVEscenario">Escenario de venta <span class="req">*</span></label>
+              <select id="fVEscenario">
+                <option value="">-- Seleccionar --</option>
+              </select>
+              <span class="vc-info">El monto de comisión depende del escenario</span>
+            </div>
 
-      <div class="form-group">
-        <label id="fVEquipoLabel">Equipo <span class="req">*</span></label>
-        <select id="fVEquipo">
-          <option value="">-- Seleccionar --</option>
-        </select>
-        <span class="hint" id="fVEquipoInfo"></span>
-      </div>
+            <!-- Precio: lo pone el catálogo (no editable por el vendedor); se muestra como texto arriba -->
+            <input type="number" id="fVPrecio" class="hidden" disabled aria-hidden="true" tabindex="-1">
 
-      <!-- Selector de escenario (solo aparece para productos con comisiones múltiples) -->
-      <div class="form-group hidden escenario-block" id="fVEscenarioGroup">
-        <label>Escenario de venta <span class="req">*</span></label>
-        <select id="fVEscenario">
-          <option value="">-- Seleccionar --</option>
-        </select>
-        <span class="hint">El monto de comisión depende del escenario</span>
-      </div>
+            <div class="form-group" style="margin-bottom:0">
+              <label>Forma de pago <span class="req">*</span></label>
+              <select id="fVFormaPago" class="hidden" aria-hidden="true" tabindex="-1">
+                <option value="Contado">Contado</option>
+                <option value="2 cuotas">2 cuotas</option>
+                <option value="3 cuotas">3 cuotas</option>
+              </select>
+              <div class="vc-pills" id="fVFormaPagoPills" role="group" aria-label="Forma de pago">
+                <button type="button" data-fp="Contado" onclick="elegirFormaPago('Contado')">Contado</button>
+                <button type="button" data-fp="2 cuotas" onclick="elegirFormaPago('2 cuotas')">2 cuotas</button>
+                <button type="button" data-fp="3 cuotas" onclick="elegirFormaPago('3 cuotas')">3 cuotas</button>
+              </div>
+            </div>
+          </div>
 
-      <div class="form-group">
-        <label>Precio de venta <span class="req">*</span></label>
-        <input type="number" id="fVPrecio" inputmode="numeric" disabled>
-        <span class="hint">Precio del catálogo (solo editable por admin)</span>
-      </div>
+          <div class="vc-div"></div>
 
-      <div class="form-group">
-        <label>Forma de pago <span class="req">*</span></label>
-        <select id="fVFormaPago">
-          <option value="Contado">Contado</option>
-          <option value="2 cuotas">2 cuotas</option>
-          <option value="3 cuotas">3 cuotas</option>
-        </select>
-      </div>
+          <div class="vc-sec">
+            <h2>Cliente y ticket</h2>
+            <div class="vc-3">
+              <div class="form-group">
+                <label for="fVFecha">Fecha de venta <span class="req">*</span></label>
+                <input type="date" id="fVFecha" min="2026-05-01">
+              </div>
+              <div class="form-group">
+                <label for="fVLocalidad">Localidad <span class="req">*</span></label>
+                <select id="fVLocalidad"></select>
+              </div>
+              <div class="form-group">
+                <label for="fVCliente">N° de cliente</label>
+                <input type="text" id="fVCliente" inputmode="numeric" placeholder="Ej: 123456">
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:0">
+              <label for="fVLink">Link del ticket en Aria <span class="req">*</span></label>
+              <input type="url" id="fVLink" placeholder="https://aria.ssservicios.com.ar/tickets/ver/..." oninput="_actualizarInfoLink()">
+              <span class="vc-info" id="fVLinkInfo">Obligatorio. Pegá el link del ticket en Aria.</span>
+            </div>
+          </div>
 
-      <div class="form-group">
-        <label>Link del ticket (Aria) <span class="req">*</span></label>
-        <input type="url" id="fVLink" placeholder="https://...">
-        <span class="hint">Obligatorio. Pegá acá el link del ticket en Aria.</span>
-      </div>
+          <div class="vc-acciones">
+            <button class="btn btn-ghost" onclick="irA('vInicio')">Cancelar</button>
+            <button class="btn btn-primary" onclick="enviarVenta()">Registrar venta</button>
+          </div>
+        </div>
 
-      <!-- Preview comisión -->
-      <div id="commissionPreview" class="commission-preview hidden">
-        <div class="cp-title">Vas a cobrar</div>
-        <div class="cp-total" id="cpTotal">$0</div>
-        <span class="hint">Las ventas del 19 al 18 se liquidan en las comisiones del mes en que cierra el período.</span>
-        <div class="cp-breakdown" id="cpBreakdown"></div>
-      </div>
-
-      <div class="flex-gap mt">
-        <button class="btn btn-ghost" onclick="irA('vInicio')">Cancelar</button>
-        <button class="btn btn-primary" style="flex:1" onclick="enviarVenta()">Registrar venta</button>
+        <aside class="vcard vc-resumen" aria-label="Vas a cobrar" aria-live="polite">
+          <div class="vi-lbl">Vas a cobrar</div>
+          <div id="commissionPreview" class="hidden">
+            <div class="vc-total num" id="cpTotal">$0,00</div>
+            <div class="vc-cuotastxt num" id="cpCuotasTxt"></div>
+            <div class="vc-cuotas" id="cpBreakdown"></div>
+          </div>
+          <div class="vc-vacio" id="cpVacio">Elegí el producto y la forma de pago para ver cuánto vas a cobrar.</div>
+          <div class="vc-nota">Queda como pendiente hasta que tu supervisor la apruebe. Las ventas del 19 al 18 se liquidan en el mes en que cierra el ciclo.</div>
+        </aside>
       </div>
     </div>
 
@@ -1794,6 +1838,14 @@ function irARegistros(filtro) {
 // ============================================================
 function prepararFormVenta() {
   $("cargarTitulo").textContent = "Nueva venta";
+  // Si una edición anterior quedó a medias, el botón seguía apuntando a enviarEdicion
+  // con la fila de esa venta: volverlo siempre a "Registrar venta".
+  const btnSubmit = $("vCargar").querySelector('.vc-acciones .btn-primary');
+  if (btnSubmit) {
+    btnSubmit.disabled = false;
+    btnSubmit.textContent = "Registrar venta";
+    btnSubmit.setAttribute("onclick", "enviarVenta()");
+  }
 
   // Fecha hoy
   $("fVFecha").value = hoyISO();
@@ -1821,6 +1873,9 @@ function prepararFormVenta() {
   $("fVPrecio").value = "";
   $("fVLink").value = "";
   $("fVFormaPago").value = "Contado";
+  _syncFormaPagoPills();
+  _actualizarInfoLink();
+  _actualizarCicloCarga();
   $("fVEquipoInfo").textContent = "";
   $("fVEscenarioGroup").classList.add("hidden");
   $("fVEscenario").innerHTML = '<option value="">-- Seleccionar --</option>';
@@ -1831,6 +1886,7 @@ function prepararFormVenta() {
   $("fVEscenario").onchange = recalcularPreview;
   $("fVFormaPago").onchange = recalcularPreview;
   $("fVPrecio").oninput = recalcularPreview;
+  $("fVFecha").onchange = () => { _actualizarCicloCarga(); recalcularPreview(); };
 
   // Si la carga inicial del catálogo falló, pedirlo de nuevo en vez de dejar la lista vacía
   if (!state.equipos.length || !state.localidades.length) recargarCatalogoForm();
@@ -1929,27 +1985,85 @@ function onCambioEquipo() {
       o.value = s.etiqueta;
       // Mostrar etiqueta + valor para que el vendedor vea cuánto cobra en cada caso
       let preview = "";
-      if (s.tipoComision === "Fijo") preview = " · " + fmtMoney(s.valorComision);
-      else preview = " · " + (s.valorComision * 100).toFixed(1) + "%";
+      if (s.tipoComision === "Fijo") preview = " · " + fmtMoneyDec(s.valorComision);
+      else preview = " · " + _pctTxt(s.valorComision);
       o.textContent = s.etiqueta + preview;
       selEsc.appendChild(o);
     });
     $("fVEscenarioGroup").classList.remove("hidden");
-    $("fVEquipoInfo").textContent = "Este producto tiene varias comisiones según el escenario";
+    $("fVEquipoInfo").innerHTML = Number(eq.precioVenta) > 0
+      ? `Precio de catálogo <b>${fmtMoneyDec(eq.precioVenta)}</b> · la comisión depende del escenario`
+      : "La comisión depende del escenario";
   } else {
     // Producto con comisión única
     $("fVEscenarioGroup").classList.add("hidden");
     $("fVEscenario").innerHTML = '<option value="">-- Seleccionar --</option>';
     const tipoTexto = eq.tipoComision === "Fijo"
-      ? `Comisión fija: ${fmtMoney(eq.valorComision)}`
-      : `Comisión: ${(eq.valorComision * 100).toFixed(1)}% sobre precio`;
-    $("fVEquipoInfo").textContent = tipoTexto;
+      ? `comisión fija ${fmtMoneyDec(eq.valorComision)}`
+      : `comisión ${_pctTxt(eq.valorComision)} del precio`;
+    $("fVEquipoInfo").innerHTML = Number(eq.precioVenta) > 0
+      ? `Precio de catálogo <b>${fmtMoneyDec(eq.precioVenta)}</b> · ${tipoTexto}`
+      : tipoTexto.charAt(0).toUpperCase() + tipoTexto.slice(1);
   }
 
   recalcularPreview();
 }
 
+// 0.03 -> "3%", 0.025 -> "2,5%"
+function _pctTxt(v) {
+  return (Math.round((Number(v) || 0) * 10000) / 100).toLocaleString("es-AR") + "%";
+}
+
+// Botones de forma de pago: el <select id="fVFormaPago"> oculto sigue siendo el dato real.
+function elegirFormaPago(v) {
+  $("fVFormaPago").value = v;
+  recalcularPreview();
+}
+function _syncFormaPagoPills() {
+  const v = $("fVFormaPago").value;
+  document.querySelectorAll("#fVFormaPagoPills button").forEach(b => {
+    const on = b.dataset.fp === v;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+
+// Confirma el N° de ticket que se lee en el link de Aria (/tickets/ver/NNN).
+function _actualizarInfoLink() {
+  const el = $("fVLinkInfo");
+  const link = ($("fVLink").value || "").trim();
+  el.className = "vc-info";
+  if (!link) { el.textContent = "Obligatorio. Pegá el link del ticket en Aria."; return; }
+  if (!/^https?:\/\//i.test(link)) {
+    el.classList.add("warn");
+    el.textContent = "El link tiene que empezar con http:// o https://";
+    return;
+  }
+  const m = link.match(/\/tickets\/ver\/(\d+)/i);
+  if (m) {
+    el.classList.add("ok");
+    el.innerHTML = `✓ Ticket <b class="num">${escapeHtml(m[1])}</b> detectado`;
+  } else {
+    el.classList.add("warn");
+    el.textContent = "No encontramos el número de ticket en el link: revisá que sea el link del ticket.";
+  }
+}
+
+// Subtítulo: en qué liquidación entra la venta con la fecha elegida.
+function _actualizarCicloCarga() {
+  const el = $("cargarCicloInfo");
+  const iso = $("fVFecha").value;
+  if (!iso) { el.textContent = ""; return; }
+  const [y, m, d] = iso.split("-").map(Number);
+  const c = cicloDeFechaCliente(new Date(y, m - 1, d));
+  const cierre = new Date(c.anio, c.mesIdx, 18);
+  const p2 = n => String(n).padStart(2, "0");
+  const deHoy = iso === hoyISO();
+  el.innerHTML = `${deHoy ? "Con fecha de hoy" : `Con fecha ${p2(d)}/${p2(m)}`} se liquida en <b>Comisiones de ${escapeHtml(c.mesAnio)}</b> · el ciclo cierra el ${p2(cierre.getDate())}/${p2(cierre.getMonth() + 1)}`;
+}
+
 function recalcularPreview() {
+  _syncFormaPagoPills();
   const eqId = $("fVEquipo").value;
   const eq = state.equipos.find(e => String(e.id) === String(eqId));
   if (!eq) return;
@@ -1991,6 +2105,9 @@ function recalcularPreview() {
   // Mostrar preview
   $("commissionPreview").classList.remove("hidden");
   $("cpTotal").textContent = fmtMoneyDec(comisionTotal);
+  $("cpCuotasTxt").textContent = cuotas > 1
+    ? `En ${cuotas} cuotas de ${fmtMoneyDec(comisionPorCuota)}`
+    : "Contado · una sola liquidación";
 
   // Ciclo 19-18 (igual al backend): la cuota 1 va al ciclo de la fecha de venta,
   // las siguientes avanzan un ciclo cada una — no el mes calendario de la fecha.
@@ -2002,8 +2119,8 @@ function recalcularPreview() {
     let anio = cicloBase.anio;
     while (mesIdx > 11) { mesIdx -= 12; anio++; }
     const mesAnio = MESES_ES[mesIdx] + " " + anio;
-    const etiqueta = cuotas > 1 ? `Comisiones de ${mesAnio} (cuota ${i + 1}/${cuotas})` : `Comisiones de ${mesAnio}`;
-    html += `<div class="cp-line"><span>${etiqueta}</span><span>${fmtMoneyDec(comisionPorCuota)}</span></div>`;
+    const etiqueta = cuotas > 1 ? `<b>${i + 1} de ${cuotas}</b> · ${mesAnio}` : `<b>Contado</b> · ${mesAnio}`;
+    html += `<div class="${i === 0 ? "esta" : ""}"><span>${etiqueta}</span><b class="num">${fmtMoneyDec(comisionPorCuota)}</b></div>`;
   }
   $("cpBreakdown").innerHTML = html;
 }
@@ -2284,7 +2401,7 @@ function editarVentaModal(venta, mes) {
   // Reabrir el form de carga con los datos prellenados, y marcar que es edición
   irA("vCargar");
   setTimeout(() => {
-    $("cargarTitulo").textContent = "Editar venta rechazada";
+    $("cargarTitulo").textContent = "Editar venta";
 
     // Buscar el producto en el catálogo. El nombre puede venir con " · Escenario"
     const nombreBase = String(venta.equipo).split(" · ")[0].trim();
@@ -2312,6 +2429,8 @@ function editarVentaModal(venta, mes) {
 
     $("fVFormaPago").value = venta.formaPago;
     $("fVLink").value = venta.link;
+    _actualizarInfoLink();
+    _actualizarCicloCarga();
     recalcularPreview();
 
     // Cambiar botón submit
