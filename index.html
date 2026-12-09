@@ -382,6 +382,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
 .estado-badge.pendiente{background:var(--warn-soft);color:var(--warn)}
 .estado-badge.rechazada,.estado-badge.rechazado{background:var(--err-soft);color:var(--err)}
 .estado-badge.anulada{background:var(--surface-2);color:var(--text-mute)}
+.badge-alerta{font-size:10px;text-transform:uppercase;letter-spacing:0.06em;padding:3px 9px;border-radius:2px;font-weight:500;display:inline-block;background:var(--err-soft);color:var(--err);cursor:pointer;margin-top:6px}
 .prod-badge{font-size:10px;text-transform:uppercase;letter-spacing:0.06em;padding:2px 7px;border-radius:2px;background:var(--accent-soft);color:var(--accent)}
 
 /* ============================================================
@@ -556,6 +557,121 @@ tbody tr:hover{background:var(--accent-soft)}
 }
 .sidebar-user-name{font-size:11px;font-weight:500;color:var(--ink);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 
+
+/* ============================================================
+   VENDEDOR v2.6 — barra superior, Inicio y Mis registros
+   ============================================================ */
+.vendedor-v2 .num{font-variant-numeric:tabular-nums}
+.vtop{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:40}
+.vtop-in{max-width:1100px;margin:0 auto;padding:12px 28px;min-height:64px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+.vtop .wordmark{font-size:20px;white-space:nowrap}
+.vtabs{display:flex;gap:4px;background:var(--surface-2);padding:4px;border-radius:999px}
+.vtabs button{border:0;background:transparent;padding:8px 18px;border-radius:999px;font-family:var(--sans);font-size:14px;color:var(--ink-2);cursor:pointer;transition:.15s}
+.vtabs button:hover{color:var(--accent)}
+.vtabs button.active{background:var(--surface);color:var(--accent);font-weight:600;box-shadow:var(--shadow-1)}
+.vtop-sp{flex:1}
+.vbtn-cargar{border:0;background:var(--accent);color:#fff;padding:10px 20px;border-radius:999px;font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.vbtn-cargar:hover{background:var(--accent-dark)}
+.vbtn-cargar.active{box-shadow:0 0 0 3px var(--accent-soft)}
+.vuser{display:flex;align-items:center;gap:10px}
+.vuser-av{width:36px;height:36px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.vuser-txt{display:flex;flex-direction:column;line-height:1.25}
+.vuser-txt .n{font-size:13px;font-weight:600;color:var(--ink)}
+.vuser-txt .s{font-size:11px;color:var(--text-dim)}
+.vtop .vicon{width:36px;height:36px;padding:0;border:1px solid var(--border);background:var(--surface);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-2);font-size:14px;text-transform:none;letter-spacing:0}
+.vtop .vicon:hover{background:var(--accent-soft)}
+.vendedor-v2 .content{max-width:1100px;padding:28px 28px 40px}
+.vendedor-v2 .page-title{border-bottom:0;padding-bottom:0}
+.vendedor-v2 .page-title>span:not(.accent-bar){font-size:28px}
+@media (max-width:768px){
+  .vtabs,.vbtn-cargar,.vuser-txt{display:none}
+  .vtop-in{padding:10px 14px}
+  .vendedor-v2 .content{padding:16px 14px 84px}
+}
+.vcard{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px 22px}
+.vcard h2{margin:0;font-family:var(--sans);font-size:15px;font-weight:600;color:var(--ink)}
+.vi-head{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.vi-title{margin:0;font-family:var(--serif);font-weight:400;font-size:28px;color:var(--ink);line-height:1.2}
+.vi-sub{font-size:14px;color:var(--text-dim);margin-top:4px}
+.vi-sub b{color:var(--ink)}
+.vi-hint{font-size:12px;color:var(--text-dim);margin:4px 0 12px}
+.vi-hero{padding:26px 28px;display:flex;flex-direction:column;gap:20px;margin-bottom:20px}
+.vi-total-row{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:baseline}
+.vi-lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim)}
+.vi-total{font-family:var(--serif);font-size:44px;line-height:1.1;color:var(--ink)}
+.vi-note{font-size:13px;color:var(--text-dim);max-width:380px}
+.vi-bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--surface-2)}
+.vi-bar .ap{background:var(--ok)}.vi-bar .pe{background:#c98a3d}.vi-bar .re{background:var(--err)}
+.vi-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.vi-box{padding:14px 16px;border-radius:8px;display:flex;flex-direction:column;gap:4px}
+.vi-box .t{font-size:13px;font-weight:600}
+.vi-box .v{font-size:24px;font-weight:600;color:var(--ink)}
+.vi-box .s{font-size:12px;color:var(--ink-2)}
+.vi-box.ok{background:var(--ok-soft)}.vi-box.ok .t{color:var(--ok)}
+.vi-box.warn{background:var(--warn-soft)}.vi-box.warn .t{color:var(--warn)}
+.vi-box.err{background:var(--err-soft)}.vi-box.err .t{color:var(--err)}
+.vi-foot{font-size:13px;color:var(--ink-2);border-top:1px solid var(--border);padding-top:14px}
+.vi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:900px){.vi-grid,.vi-3{grid-template-columns:1fr}}
+.vi-prox{display:flex;flex-direction:column;gap:4px;padding:10px 0;border-bottom:1px solid var(--border)}
+.vi-prox:last-child{border-bottom:0}
+.vi-prox .r{display:flex;justify-content:space-between;font-size:14px}
+.vi-prox .d{font-size:12px;color:var(--text-dim)}
+.vi-alert{border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.vi-alert.err{border:1px solid #f0d4d4;background:#fdf6f6}
+.vi-alert.warn{border:1px solid #f1dcc0;background:#fdf8f0;flex-direction:row;justify-content:space-between;align-items:center;cursor:pointer}
+body.dark-mode .vi-alert.err{border-color:#4a2224;background:var(--err-soft)}
+body.dark-mode .vi-alert.warn{border-color:#4a3418;background:var(--warn-soft)}
+.vi-alert .k{font-size:11px;font-weight:600;color:var(--err);text-transform:uppercase;letter-spacing:.06em}
+.vi-alert .c{font-size:14px;font-weight:600;color:var(--ink)}
+.vi-alert .m{font-size:12px;color:var(--ink-2)}
+.vi-link{border:0;background:transparent;padding:0;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--accent);cursor:pointer;text-align:left}
+.vi-link:hover{text-decoration:underline}
+.vi-ok{font-size:13px;color:var(--text-dim);margin-top:10px}
+.vi-rk{display:flex;align-items:center;gap:12px;padding:6px 12px;font-size:14px}
+.vi-rk .p{width:24px;font-weight:700;color:var(--text-dim)}
+.vi-rk .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vi-rk.yo{background:var(--accent-soft);border-radius:8px;padding:10px 12px;color:var(--accent);font-weight:600}
+.vi-rk.yo .p{color:var(--accent)}
+.vi-rk-sep{border-top:1px dashed var(--border);margin:4px 0}
+.vr-ciclo{display:flex;align-items:center;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:4px}
+.vr-ciclo button{width:34px;height:34px;border:0;background:transparent;border-radius:50%;cursor:pointer;color:var(--ink-2);font-size:18px}
+.vr-ciclo button:hover:not(:disabled){background:var(--accent-soft)}
+.vr-ciclo button:disabled{opacity:.3;cursor:default}
+.vr-ciclo span{padding:0 10px;font-size:14px;font-weight:600;white-space:nowrap;color:var(--ink)}
+.vr-resumen{padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px 32px;align-items:baseline;margin-bottom:16px}
+.vr-filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.vr-filtros input{flex:1 1 280px;height:40px;padding:0 16px;border:1px solid var(--border);border-radius:999px;font-size:14px;background:var(--surface);color:var(--ink)}
+.vr-chips{display:flex;flex-wrap:wrap;gap:6px}
+.vr-chips button{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:13px;cursor:pointer;font-family:var(--sans);color:var(--ink-2)}
+.vr-chips button.c-ap{color:var(--ok)}.vr-chips button.c-pe{color:var(--warn)}.vr-chips button.c-re{color:var(--err)}
+.vr-chips button.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.vr-tabla-wrap{padding:0;overflow-x:auto}
+.vr-tabla{width:100%;border-collapse:collapse;min-width:720px}
+.vr-tabla th,.vr-tabla td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);font-size:14px;vertical-align:top}
+.vr-tabla th{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--text-dim);font-weight:600;background:var(--surface-2)}
+.vr-tabla td.r,.vr-tabla th.r{text-align:right}
+.vr-tabla tbody tr.fila{cursor:pointer}
+.vr-tabla tbody tr.fila:hover{background:var(--accent-soft)}
+.vr-tabla tr.abierta,.vr-tabla tr.det{background:var(--accent-soft)}
+.vr-tabla tr.abierta td{border-bottom:0}
+.vr-sub{font-size:12px;color:var(--text-dim)}
+.vr-mot{font-size:12px;color:var(--err);margin-top:4px}
+.vr-tach{color:var(--err);text-decoration:line-through}
+.vr-badge{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.vr-badge.aprobada{background:var(--ok-soft);color:var(--ok)}
+.vr-badge.pendiente{background:var(--warn-soft);color:var(--warn)}
+.vr-badge.rechazada{background:var(--err-soft);color:var(--err)}
+.vr-badge.anulada{background:var(--surface-2);color:var(--text-mute)}
+.vr-det{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-start}
+.vr-det .cuotas{flex:1 1 380px;display:flex;flex-direction:column;gap:8px}
+.vr-det .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--text-dim);font-weight:600}
+.vr-cuotas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;font-size:13px}
+.vr-cuotas>div{padding:8px 10px;border-radius:6px;background:var(--surface-2)}
+.vr-cuotas>div.esta{background:var(--ok-soft)}
+.vr-det .info{display:flex;flex-direction:column;gap:6px;font-size:13px;min-width:200px}
+.vr-det .acc{display:flex;gap:8px;margin-top:4px}
+.vr-empty{padding:40px 16px;text-align:center;color:var(--text-mute);font-size:14px}
 </style>
 </head>
 <body>
@@ -593,107 +709,77 @@ tbody tr:hover{background:var(--accent-soft)}
 <!-- ============================================================
      APP VENDEDOR
      ============================================================ -->
-<div id="screenVendedor" class="app vendedor-desktop hidden">
-  <div class="admin-layout">
-    <!-- Sidebar vendedor (escritorio) -->
-    <aside class="sidebar" id="vendedorSidebar">
-      <div class="sidebar-header">
-        <div class="wordmark"><span class="ss">SS</span> <span class="co">COMERCIAL</span></div>
-        <div class="tagline" id="userBadgeVSide"></div>
-      </div>
-      <nav>
-        <button data-nav="vInicio" class="active">▤ Inicio</button>
-        <button data-nav="vCargar">＋ Cargar venta</button>
-        <button data-nav="vMisRegistros">▦ Mis registros</button>
+<div id="screenVendedor" class="app vendedor-v2 hidden">
+  <header class="vtop">
+    <div class="vtop-in">
+      <div class="wordmark"><span class="ss">SS</span> <span class="co">COMERCIAL</span></div>
+      <nav class="vtabs" id="vendedorTabs" aria-label="Secciones">
+        <button data-nav="vInicio" class="active">Inicio</button>
+        <button data-nav="vMisRegistros">Mis registros</button>
       </nav>
-      <div class="sidebar-foot">
-        <button class="btn-theme" style="width:100%;margin-bottom:6px" onclick="toggleTheme()">☾ Oscuro</button>
-        <button class="btn-logout" style="width:100%" onclick="cerrarSesion()">Cerrar sesión</button>
-      </div>
-    </aside>
-
-    <div class="admin-main">
-      <div class="header">
-        <div class="wordmark">
-          <span class="ss">SS</span> <span class="co">COMERCIAL</span>
+      <div class="vtop-sp"></div>
+      <button class="vbtn-cargar" data-nav="vCargar">+ Cargar venta</button>
+      <div class="vuser">
+        <span class="vuser-av" id="userAvatarV" aria-hidden="true"></span>
+        <div class="vuser-txt">
+          <span class="n" id="userBadgeV"></span>
+          <span class="s" id="userBadgeVSide"></span>
         </div>
-        <div class="flex-gap">
-          <span class="header-user" id="userBadgeV"></span>
-          <button class="btn-theme" onclick="toggleTheme()" title="Cambiar tema">☾</button>
-          <button class="btn-logout" onclick="cerrarSesion()">Salir</button>
-        </div>
+        <button class="btn-theme vicon" onclick="toggleTheme()" title="Cambiar tema" aria-label="Cambiar tema">☾</button>
+        <button class="vicon" onclick="cerrarSesion()" title="Cerrar sesión" aria-label="Cerrar sesión">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="M16 17l5-5-5-5"></path><path d="M21 12H9"></path></svg>
+        </button>
       </div>
+    </div>
+  </header>
 
-      <div class="content">
+  <div class="content">
     <!-- INICIO -->
     <div id="vInicio" class="v-page">
-      <div class="page-title"><span class="accent-bar"></span><span>Inicio</span></div>
-      <div class="hint mb" id="vInicioPeriodo"></div>
-
-      <div id="bannerPendientes" class="banner banner-warn hidden" onclick="irA('vMisRegistros')">
-        ⏳ <span><strong id="bpNum">0</strong> venta(s) pendiente(s) de aprobación</span>
-      </div>
-      <div id="bannerRechazadas" class="banner banner-err hidden" onclick="irA('vMisRegistros')">
-        ⚠️ <span><strong id="brNum">0</strong> venta(s) rechazada(s) — revisar</span>
+      <div class="vi-head">
+        <div>
+          <h1 class="vi-title" id="vInicioTitulo">Comisiones</h1>
+          <div class="vi-sub" id="vInicioPeriodo"></div>
+        </div>
       </div>
 
-      <div class="vd-kpi3">
-        <div class="kpi highlight">
-          <div class="kpi-label">Comisión aprobada</div>
-          <div class="kpi-value" id="kComAprobada">$0</div>
-          <div class="kpi-sub" id="kComAprobadaDelta"></div>
-          <div class="vd-spark">
-            <svg width="100%" height="32" viewBox="0 0 160 32" preserveAspectRatio="none" id="svgSparkAprobada">
-              <polyline points="0,28 160,28" fill="none" stroke="#2d6a4f" stroke-width="1.5" stroke-linejoin="round"/>
-            </svg>
+      <section class="vcard vi-hero" aria-label="Resumen del ciclo">
+        <div class="vi-total-row">
+          <div>
+            <div class="vi-lbl">Total del ciclo</div>
+            <div class="vi-total num" id="kTotalCiclo">—</div>
           </div>
+          <div class="vi-note">Aprobado + pendiente de aprobación. Incluye las cuotas de ventas de ciclos anteriores que se cobran este mes.</div>
         </div>
-        <div class="kpi">
-          <div class="kpi-label">Comisión pendiente</div>
-          <div class="kpi-value" id="kComPendiente" style="font-size:22px;color:var(--warn)">$0</div>
-          <div class="vd-prog-wrap">
-            <div class="vd-prog-labels"><span>Aprobada</span><span>Pendiente</span></div>
-            <div class="vd-prog-bar">
-              <div id="kProgAprobada" style="height:100%;border-radius:3px 0 0 3px;background:var(--ok);width:50%"></div>
-              <div id="kProgPendiente" style="height:100%;border-radius:0 3px 3px 0;background:var(--warn);width:50%"></div>
-            </div>
-            <div class="vd-prog-labels" style="margin-top:3px">
-              <span style="color:var(--ok)" id="kProgLblAp">$0</span>
-              <span style="color:var(--warn)" id="kProgLblPe">$0</span>
-            </div>
-          </div>
+        <div class="vi-bar" aria-hidden="true">
+          <div class="ap" id="kBarAp" style="width:0%"></div>
+          <div class="pe" id="kBarPe" style="width:0%"></div>
+          <div class="re" id="kBarRe" style="width:0%"></div>
         </div>
-        <div class="kpi">
-          <div class="kpi-label">Ventas del mes</div>
-          <div class="kpi-value" id="kVentas">0</div>
-          <div class="kpi-sub" id="kVentasDelta"></div>
-          <div class="vd-spark">
-            <svg width="100%" height="32" viewBox="0 0 160 32" preserveAspectRatio="none" id="svgSparkVentas">
-              <polyline points="0,28 160,28" fill="none" stroke="#8b2e2e" stroke-width="1.5" stroke-linejoin="round"/>
-            </svg>
-          </div>
+        <div class="vi-3">
+          <div class="vi-box ok"><div class="t">Aprobado hasta hoy</div><div class="v num" id="kComAprobada">—</div><div class="s">Es lo que ya tenés asegurado</div></div>
+          <div class="vi-box warn"><div class="t">Pendiente de aprobación</div><div class="v num" id="kComPendiente">—</div><div class="s" id="kComPendienteSub"></div></div>
+          <div class="vi-box err"><div class="t">Rechazado</div><div class="v num" id="kComRechazada">—</div><div class="s" id="kComRechazadaSub"></div></div>
         </div>
-      </div>
+        <div class="vi-foot" id="kVentasLinea"></div>
+      </section>
 
-      <div class="vd-row2">
-        <div class="rank-card">
-          <div class="card-title">Equipos más vendidos</div>
-          <div id="kTopEquipos"><div class="vd-empty">Cargando...</div></div>
-        </div>
-        <div class="rank-card">
-          <div class="card-title">Planes más vendidos</div>
-          <div id="kTopPlanes"><div class="vd-empty">Cargando...</div></div>
-        </div>
+      <div class="vi-grid">
+        <section class="vcard" aria-label="Próximas comisiones">
+          <h2>Próximas comisiones</h2>
+          <div class="vi-hint">Cuotas de ventas ya cargadas que caen en los próximos ciclos</div>
+          <div id="kProximas"><div class="vd-empty">Cargando...</div></div>
+        </section>
+        <section class="vcard" aria-label="Requiere tu atención">
+          <h2>Requiere tu atención</h2>
+          <div id="kAtencion"><div class="vd-empty">Cargando...</div></div>
+        </section>
+        <section class="vcard" aria-label="Ranking de tu zona">
+          <h2 id="vRankingTitulo">Ranking de tu zona</h2>
+          <div class="vi-hint">Ventas aprobadas del ciclo · solo tu zona</div>
+          <div id="vRankingLista"><div class="vd-empty">Cargando ranking...</div></div>
+        </section>
       </div>
-
-      <div class="rank-card" style="margin-bottom:14px">
-        <div class="card-title">🏆 Ranking del equipo</div>
-        <div id="vRankingLista"><div class="vd-empty" style="padding:18px">Cargando ranking...</div></div>
-      </div>
-
-      <button class="btn btn-primary btn-block" onclick="irA('vCargar')">
-        ➕ Cargar nueva venta
-      </button>
     </div>
 
     <!-- CARGAR VENTA -->
@@ -717,7 +803,7 @@ tbody tr:hover{background:var(--accent-soft)}
 
       <div class="form-group">
         <label>Fecha de venta <span class="req">*</span></label>
-        <input type="date" id="fVFecha">
+        <input type="date" id="fVFecha" min="2026-05-01">
       </div>
 
       <div class="form-group">
@@ -784,53 +870,30 @@ tbody tr:hover{background:var(--accent-soft)}
 
     <!-- MIS REGISTROS -->
     <div id="vMisRegistros" class="v-page hidden">
-      <div class="page-title"><span class="accent-bar"></span><span>Mis registros</span></div>
-
-      <div class="vd-rango mb" id="vRegTabs">
-        <button class="active" data-tipo="nueva" onclick="cambiarTipoRegistro('nueva')">Ventas nuevas</button>
-        <button data-tipo="cuota" onclick="cambiarTipoRegistro('cuota')">Cuotas a cobrar</button>
-        <button data-tipo="todas" onclick="cambiarTipoRegistro('todas')">Todas</button>
-      </div>
-
-      <div class="form-row" id="vRegFechasGroup">
-        <div class="form-group">
-          <label>Desde</label>
-          <input type="date" id="vRegFechaDesde">
+      <div class="vi-head">
+        <div>
+          <h1 class="vi-title">Mis registros</h1>
+          <div class="vi-sub">Todo lo que se cobra en el ciclo elegido: ventas nuevas y cuotas de ventas anteriores</div>
         </div>
-        <div class="form-group">
-          <label>Hasta</label>
-          <input type="date" id="vRegFechaHasta">
+        <div class="vr-ciclo" role="group" aria-label="Ciclo de comisiones">
+          <button id="vRegPrev" onclick="moverCicloRegistros(-1)" aria-label="Ciclo anterior">‹</button>
+          <span id="vRegCicloLbl"></span>
+          <button id="vRegNext" onclick="moverCicloRegistros(1)" aria-label="Ciclo siguiente">›</button>
         </div>
       </div>
 
-      <div class="form-row hidden" id="vRegMesesGroup">
-        <div class="form-group">
-          <label>Comisiones desde</label>
-          <select id="vRegMesDesde"></select>
-        </div>
-        <div class="form-group">
-          <label>Comisiones hasta</label>
-          <select id="vRegMesHasta"></select>
-        </div>
+      <div class="vcard vr-resumen num" id="vRegResumen"></div>
+
+      <div class="vr-filtros">
+        <input type="search" id="vRegBuscarCliente" placeholder="Buscar por cliente o N° de cliente" aria-label="Buscar por cliente" oninput="renderMisRegistros()">
+        <div class="vr-chips" id="vRegChips" role="group" aria-label="Filtrar por estado"></div>
       </div>
 
-      <div class="mb">
-        <button class="btn btn-secondary btn-sm" onclick="cargarMisRegistros()">Actualizar</button>
-      </div>
-
-      <div class="form-group">
-        <input type="text" id="vRegBuscarCliente" placeholder="🔎 Buscar por N° de cliente" oninput="renderMisRegistros()">
-      </div>
-
-      <div id="vListaRegistros">
+      <div class="vcard vr-tabla-wrap" id="vListaRegistros">
         <div class="loader"><div class="spinner"></div></div>
       </div>
     </div>
-  </div>
-
-  <!-- Bottom nav vendedor -->
-    </div><!-- /admin-main -->
-  </div><!-- /admin-layout -->
+  </div><!-- /content -->
 
   <div class="bottomnav">
     <button data-nav="vInicio" class="active">
@@ -1160,7 +1223,11 @@ const state = {
   tipoVentaActual: "Equipo",  // tipo seleccionado en el form (Equipo o Plan)
   misRegistrosReqId: 0,       // token para descartar respuestas de "Mis registros" fuera de orden
   misRegistrosVentas: [],     // últimas ventas cargadas, para filtrar por cliente sin re-consultar
-  regTipoActivo: "nueva",     // pestaña activa en "Mis registros": nueva | cuota | todas
+  vRegCiclo: "",              // ciclo elegido en "Mis registros" (ej. "Diciembre2026")
+  vRegFiltro: "",             // filtro de estado en "Mis registros": "" | Aprobada | Pendiente | Rechazada | Anulada
+  vRegCache: {},              // ciclo -> { ts, ventas }: filas del vendedor ya leídas (Inicio llena 3 ciclos)
+  vRegVista: [],              // filas que muestra la tabla de "Mis registros" (índice = data del click)
+  vRegAbierta: "",            // clave de la fila con el detalle de cuotas abierto
   inicioCargadoTs: 0,         // última carga OK del Inicio del vendedor (ms)
   inicioSucio: false,         // true tras cualquier escritura: fuerza recargar el Inicio
   inicioCargando: false,
@@ -1200,7 +1267,7 @@ async function api(accion, datos = {}) {
 
   try {
     const res = await intentar();
-    if (!esLectura && res && res.ok) state.inicioSucio = true;
+    if (!esLectura && res && res.ok) { state.inicioSucio = true; state.vRegCache = {}; }
     return res;
   } catch (e) {
     if (!esLectura) {
@@ -1285,12 +1352,6 @@ function cicloActualInfo() {
     desde:   new Date(c.anio, c.mesIdx - 1, 19),
     hasta:   new Date(c.anio, c.mesIdx, 18)
   };
-}
-
-// "Octubre2026" -> "Comisiones Octubre 2026" (selects de "Cuotas a cobrar" del vendedor).
-function _labelComisionesDesdeClave(clave) {
-  const match = String(clave).match(/^([A-Za-zÁÉÍÓÚáéíóú]+)(\d{4})$/);
-  return match ? `Comisiones ${match[1]} ${match[2]}` : String(clave);
 }
 
 // ============================================================
@@ -1421,8 +1482,7 @@ async function hacerLogin() {
       initAdmin();
     } else {
       mostrarPantalla("screenVendedor");
-      $("userBadgeV").textContent = r.nombre.toUpperCase();
-      if ($("userBadgeVSide")) $("userBadgeVSide").textContent = r.nombre;
+      _pintarUsuarioVendedor(r);
       initVendedor();
     }
   } else {
@@ -1445,6 +1505,10 @@ function cerrarSesion() {
   state.inicioCargadoTs = 0;
   state.inicioSucio = false;
   state.edicionVendedor = null;
+  state.vRegCache = {};
+  state.vRegCiclo = "";
+  state.vRegFiltro = "";
+  state.vRegAbierta = "";
   state.dashReqId++;
   mostrarPantalla("screenLogin");
   $("loginVendedor").value = "";
@@ -1493,13 +1557,9 @@ async function initVendedor() {
     state.meses.unshift(state.mesActualNombre);
   }
 
-  // Mis registros: pestaña por defecto "Ventas nuevas" con rango = ciclo de facturación actual
-  const cicloActual = cicloActualInfo();
-  $("vRegFechaDesde").value = fechaAISO(cicloActual.desde);
-  $("vRegFechaHasta").value = fechaAISO(cicloActual.hasta);
-  if (!state.meses.includes(cicloActual.nombre)) state.meses.unshift(cicloActual.nombre);
-  llenarSelectMeses("vRegMesDesde", cicloActual.nombre);
-  llenarSelectMeses("vRegMesHasta", cicloActual.nombre);
+  // Mis registros arranca en el ciclo de facturación actual
+  state.vRegCiclo = state.mesActualNombre;
+  state.vRegFiltro = "";
 
   // Cargar inicio (irA ya llama a cargarInicioVendedor)
   irA("vInicio");
@@ -1518,19 +1578,17 @@ function setupBottomNav() {
       b.onclick = () => irAdmin(b.dataset.anav);
     });
   }
-  // Sidebar del vendedor (escritorio)
-  if ($("vendedorSidebar")) {
-    $("vendedorSidebar").querySelectorAll("button[data-nav]").forEach(b => {
-      b.onclick = () => irA(b.dataset.nav);
-    });
-  }
+  // Barra superior del vendedor (pestañas + "Cargar venta")
+  document.querySelectorAll(".vtop button[data-nav]").forEach(b => {
+    b.onclick = () => irA(b.dataset.nav);
+  });
 }
 
 function irA(pageId) {
   document.querySelectorAll(".v-page").forEach(p => p.classList.add("hidden"));
   $(pageId).classList.remove("hidden");
-  // Marcar activo en bottomnav Y en sidebar del vendedor
-  document.querySelectorAll(".bottomnav button[data-nav], #vendedorSidebar button[data-nav]").forEach(b => {
+  // Marcar activo en bottomnav Y en la barra superior del vendedor
+  document.querySelectorAll(".bottomnav button[data-nav], .vtop button[data-nav]").forEach(b => {
     b.classList.toggle("active", b.dataset.nav === pageId);
   });
 
@@ -1562,125 +1620,173 @@ async function cargarInicioVendedor() {
   if (state.usuario && state.usuario !== usuario) cargarInicioVendedor();
 }
 
+// ---- Ciclos de comisión ("Diciembre2026") como números para moverse entre ellos ----
+function _cicloValor(clave) {
+  const m = String(clave || "").match(/^([A-Za-zÁÉÍÓÚáéíóú]+)(\d{4})$/);
+  if (!m) return null;
+  const i = MESES_ES.indexOf(m[1]);
+  return i < 0 ? null : Number(m[2]) * 12 + i;
+}
+function _cicloMover(clave, n) {
+  const v = _cicloValor(clave);
+  if (v === null) return clave;
+  const w = v + n;
+  return MESES_ES[w % 12] + Math.floor(w / 12);
+}
+// "Diciembre2026" -> { mesAnio: "Diciembre 2026", rango: "19/11 al 18/12", hasta: Date }
+function _cicloDatos(clave) {
+  const v = _cicloValor(clave);
+  if (v === null) return { mesAnio: String(clave), rango: "", hasta: null };
+  const anio = Math.floor(v / 12), idx = v % 12;
+  const desde = new Date(anio, idx - 1, 19), hasta = new Date(anio, idx, 18);
+  const p2 = n => String(n).padStart(2, "0");
+  return {
+    mesAnio: MESES_ES[idx] + " " + anio,
+    rango: `${p2(desde.getDate())}/${p2(desde.getMonth() + 1)} al ${p2(hasta.getDate())}/${p2(hasta.getMonth() + 1)}`,
+    hasta
+  };
+}
+function _redondear2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
+
+// Totales de comisión de un conjunto de filas (cada fila = una cuota que cae en ese ciclo).
+// Total del ciclo = aprobado + pendiente; lo rechazado se informa aparte y no suma.
+function _totalesRegistros(filas) {
+  const t = { ap: 0, pe: 0, re: 0, ventasPe: new Set(), cuotasRe: 0,
+              nuevas: 0, nuevasAp: 0, nuevasPe: 0, nuevasRe: 0 };
+  filas.forEach(v => {
+    const com = Number(v.comisionCuota) || 0;
+    const esNueva = /^1\//.test(String(v.nroCuota || ""));
+    if (v.estado === "Aprobada")  t.ap += com;
+    if (v.estado === "Pendiente") { t.pe += com; t.ventasPe.add(v.idVenta || ("f" + v.fila + v.mes)); }
+    if (v.estado === "Rechazada") { t.re += com; t.cuotasRe++; }
+    if (esNueva && v.estado !== "Anulada") {
+      t.nuevas++;
+      if (v.estado === "Aprobada")  t.nuevasAp++;
+      if (v.estado === "Pendiente") t.nuevasPe++;
+      if (v.estado === "Rechazada") t.nuevasRe++;
+    }
+  });
+  t.ap = _redondear2(t.ap); t.pe = _redondear2(t.pe); t.re = _redondear2(t.re);
+  t.total = _redondear2(t.ap + t.pe);
+  return t;
+}
+
+// Nombre y avatar del vendedor en la barra superior.
+const ZONA_LABEL = { norte: "Zona Norte", centro: "Zona Centro", rgl: "RGL" };
+function _pintarUsuarioVendedor(u) {
+  const nombre = String(u.nombre || "").trim();
+  const ini = nombre.split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0]).join("").toUpperCase();
+  $("userAvatarV").textContent = ini || "?";
+  $("userBadgeV").textContent = nombre;
+  const zona = (u.zonas || []).map(z => ZONA_LABEL[z] || z).join(", ");
+  $("userBadgeVSide").textContent = [zona, u.localidad].filter(Boolean).join(" · ");
+}
+
 async function _cargarInicioVendedor() {
   const ciclo = cicloActualInfo();
   const usuarioAlPedir = state.usuario;
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  const diasCierre = Math.round((ciclo.hasta - hoy) / 86400000);
 
-  const periodoEl = $("vInicioPeriodo");
-  if (periodoEl) {
-    const p2 = n => String(n).padStart(2, "0");
-    const desdeStr = p2(ciclo.desde.getDate()) + "/" + p2(ciclo.desde.getMonth() + 1);
-    const hastaStr = p2(ciclo.hasta.getDate()) + "/" + p2(ciclo.hasta.getMonth() + 1);
-    periodoEl.textContent = `Comisiones de ${ciclo.mesAnio} · ventas del ${desdeStr} al ${hastaStr}`;
-  }
+  $("vInicioTitulo").textContent = "Comisiones de " + ciclo.mesAnio;
+  $("vInicioPeriodo").innerHTML = `Ventas del ${escapeHtml(_cicloDatos(ciclo.nombre).rango)}` +
+    (diasCierre > 0 ? ` · el ciclo cierra en <b>${diasCierre} día${diasCierre === 1 ? "" : "s"}</b>`
+                    : " · <b>hoy cierra el ciclo</b>");
 
-  // Una sola llamada: tipo "periodo" trae TODAS las filas del vendedor (cuotas 1, 2 y 3)
-  // en la hoja del ciclo actual, respetando zonas/RGL. Ya no se usa obtenerResumen acá:
-  // esos mismos datos salían de esta respuesta y obtenerResumen además ignora RGL.
+  // Una sola llamada: ciclo actual + los 2 siguientes (cuotas 2 y 3 ya cargadas).
+  // "periodo" trae todas las filas del vendedor en esas hojas, respetando zonas/RGL.
+  // Solo se piden ciclos que ya tienen hoja (state.meses), para no leer hojas inexistentes.
+  const ciclos = [ciclo.nombre, _cicloMover(ciclo.nombre, 1), _cicloMover(ciclo.nombre, 2)]
+    .filter((c, i) => i === 0 || (state.meses || []).includes(c));
   const rv = await api("obtenerMisRegistros", {
     vendedor: state.usuario.nombre,
     tipo: "periodo",
-    mesDesde: ciclo.nombre,
-    mesHasta: ciclo.nombre,
+    mesDesde: ciclos[0],
+    mesHasta: ciclos[ciclos.length - 1],
     zonas: state.usuario.zonas
   });
 
   if (state.usuario !== usuarioAlPedir) return false;  // cerró sesión mientras cargaba
   if (!rv.ok) { toast("Error cargando resumen", "err"); return false; }
 
-  const ventas = rv.ventas || [];
-  // Equipo o Plan según el catálogo (tipoProducto), no por palabras clave en el nombre.
-  // Si el producto ya no está en el catálogo, se cuenta como Equipo y se avisa en consola.
-  const tipoPorNombre = {};
-  (state.equipos || []).forEach(e => { tipoPorNombre[String(e.nombre || "").trim()] = e.tipoProducto || "Equipo"; });
-  const productosSinCatalogo = new Set();
+  const porCiclo = {};
+  ciclos.forEach(c => { porCiclo[c] = []; });
+  (rv.ventas || []).forEach(v => { if (porCiclo[v.mes]) porCiclo[v.mes].push(v); });
+  // Las mismas filas sirven para "Mis registros" sin volver a consultar.
+  const ts = Date.now();
+  ciclos.forEach(c => { state.vRegCache[c] = { ts, ventas: porCiclo[c] }; });
 
-  // Comisión aprobada/pendiente: TODAS las cuotas del ciclo (1, 2 y 3) — es lo que
-  // efectivamente se cobra en las comisiones de este período.
-  let comAprobada = 0, comPendiente = 0;
-  // Ventas, top equipos/planes y banners: solo cuota 1 (ventas nuevas del ciclo).
-  let cantidadVentas = 0, pendientesV = 0, rechazadasV = 0;
-  const equiposMap = {}, planesMap = {};
+  // --- Resumen del ciclo actual ---
+  const filas = porCiclo[ciclo.nombre];
+  const t = _totalesRegistros(filas);
+  $("kTotalCiclo").textContent = fmtMoneyDec(t.total);
+  $("kComAprobada").textContent = fmtMoneyDec(t.ap);
+  $("kComPendiente").textContent = fmtMoneyDec(t.pe);
+  $("kComRechazada").textContent = fmtMoneyDec(t.re);
+  const nPe = t.ventasPe.size;
+  $("kComPendienteSub").textContent = nPe ? `${nPe} venta${nPe === 1 ? "" : "s"} esperando revisión` : "Nada esperando revisión";
+  $("kComRechazadaSub").textContent = t.cuotasRe ? `No suma al total · ${t.cuotasRe} cuota${t.cuotasRe === 1 ? "" : "s"}` : "Sin rechazos este ciclo";
+  const base = t.ap + t.pe + t.re;
+  const pct = x => base > 0 ? (x / base * 100).toFixed(1) + "%" : "0%";
+  $("kBarAp").style.width = pct(t.ap);
+  $("kBarPe").style.width = pct(t.pe);
+  $("kBarRe").style.width = pct(t.re);
+  $("kVentasLinea").innerHTML = `Ventas nuevas este ciclo: <b>${t.nuevas}</b> · ${t.nuevasAp} aprobada${t.nuevasAp === 1 ? "" : "s"} · ${t.nuevasPe} pendiente${t.nuevasPe === 1 ? "" : "s"} · ${t.nuevasRe} rechazada${t.nuevasRe === 1 ? "" : "s"}`;
 
-  ventas.forEach(v => {
-    const esPrimera = String(v.nroCuota || "").startsWith("1/") || String(v.nroCuota || "") === "1/1";
-    const com = Number(v.comisionCuota || 0);
-    if (v.estado === "Aprobada") comAprobada += com;
-    if (v.estado === "Pendiente") comPendiente += com;
-
-    if (!esPrimera) return;
-    if (v.estado === "Pendiente") { pendientesV++; return; }
-    if (v.estado === "Rechazada") { rechazadasV++; return; }
-    if (v.estado !== "Aprobada") return;
-
-    cantidadVentas++;
-    const nombre = String(v.equipo || "").split(" · ")[0].trim();
-    if (!(nombre in tipoPorNombre)) productosSinCatalogo.add(nombre);
-    const esPlan = tipoPorNombre[nombre] === "Plan";
-    const map = esPlan ? planesMap : equiposMap;
-    if (!map[nombre]) map[nombre] = { uds: 0, com: 0 };
-    map[nombre].uds++;
-    map[nombre].com += Number(v.comisionTotal || 0);
+  // --- Próximas comisiones (ciclos +1 y +2) ---
+  let prox = "";
+  ciclos.slice(1).forEach(c => {
+    const tc = _totalesRegistros(porCiclo[c]);
+    if (tc.total <= 0) return;
+    prox += `<div class="vi-prox">
+      <div class="r"><span>${escapeHtml(_cicloDatos(c).mesAnio)}</span><b class="num">${fmtMoneyDec(tc.total)}</b></div>
+      <div class="d num">${fmtMoneyDec(tc.ap)} aprobado · ${fmtMoneyDec(tc.pe)} pendiente</div>
+    </div>`;
   });
+  $("kProximas").innerHTML = prox || '<div class="vi-ok">No tenés cuotas cargadas para los próximos ciclos.</div>';
 
-  if (productosSinCatalogo.size) {
-    console.warn("Productos vendidos que no están en el catálogo (se cuentan como Equipo):", [...productosSinCatalogo]);
+  // --- Requiere tu atención: ventas nuevas rechazadas (con motivo) + pendientes ---
+  state.inicioRechazadas = filas.filter(v => v.estado === "Rechazada" && /^1\//.test(String(v.nroCuota || "")));
+  let at = "";
+  state.inicioRechazadas.forEach((v, i) => {
+    const cli = _clienteNombreNro(v.cliente);
+    at += `<div class="vi-alert err">
+      <div class="k">Rechazada</div>
+      <div class="c">${escapeHtml(cli.nombre)}</div>
+      <div class="m">${escapeHtml(v.equipo)} · ${escapeHtml(String(v.fecha).slice(0, 5))}${cli.nro ? " · cliente " + escapeHtml(cli.nro) : ""}</div>
+      ${v.motivoRechazo ? `<div class="m" style="color:var(--ink)">“${escapeHtml(v.motivoRechazo)}”</div>` : ""}
+      <button class="vi-link" onclick="corregirRechazadaInicio(${i})">Ver y corregir</button>
+    </div>`;
+  });
+  if (nPe) {
+    at += `<div class="vi-alert warn" role="button" tabindex="0" onclick="irARegistros('Pendiente')" onkeydown="if(event.key==='Enter')irARegistros('Pendiente')">
+      <span><b>${nPe} pendiente${nPe === 1 ? "" : "s"}</b> de aprobación</span>
+      <span class="vi-link">Ver</span>
+    </div>`;
   }
+  $("kAtencion").innerHTML = at || '<div class="vi-ok">Todo en orden: no tenés ventas rechazadas ni pendientes.</div>';
 
-  // Banners
-  const bp = $("bannerPendientes"), br = $("bannerRechazadas");
-  if (pendientesV > 0) { bp.classList.remove("hidden"); $("bpNum").textContent = pendientesV; }
-  else bp.classList.add("hidden");
-  if (rechazadasV > 0) { br.classList.remove("hidden"); $("brNum").textContent = rechazadasV; }
-  else br.classList.add("hidden");
-
-  // KPI comisión aprobada
-  $("kComAprobada").textContent = fmtMoney(comAprobada);
-
-  // KPI comisión pendiente + barra
-  $("kComPendiente").textContent = fmtMoney(comPendiente);
-  const total = comAprobada + comPendiente;
-  if (total > 0) {
-    const pctAp = Math.round(comAprobada / total * 100);
-    $("kProgAprobada").style.width = pctAp + "%";
-    $("kProgPendiente").style.width = (100 - pctAp) + "%";
-  } else {
-    $("kProgAprobada").style.width = "0%";
-    $("kProgPendiente").style.width = "100%";
-  }
-  $("kProgLblAp").textContent = fmtMoney(comAprobada);
-  $("kProgLblPe").textContent = fmtMoney(comPendiente);
-
-  // KPI ventas
-  $("kVentas").textContent = cantidadVentas;
-
-  // Top equipos y planes
-  _renderTopProductos("kTopEquipos", equiposMap, "var(--accent-2)");
-  _renderTopProductos("kTopPlanes", planesMap, "var(--accent)");
-
-  // Ranking
   cargarRankingVendedor();
   return true;
 }
 
-function _renderTopProductos(containerId, map, color) {
-  const cont = $(containerId);
-  if (!cont) return;
-  const items = Object.entries(map).sort((a, b) => b[1].uds - a[1].uds).slice(0, 3);
-  if (!items.length) { cont.innerHTML = '<div class="vd-empty" style="padding:12px">Sin datos este mes</div>'; return; }
-  const maxUds = items[0][1].uds;
-  let html = "";
-  items.forEach(([nombre, d]) => {
-    const pct = Math.round(d.uds / maxUds * 100);
-    html += `<div class="vd-bar-row">
-      <div class="vd-bar-meta">
-        <span class="vd-bar-name">${escapeHtml(nombre)}</span>
-        <span class="vd-bar-val">${d.uds} ud${d.uds > 1 ? "s" : ""} · ${fmtMoney(d.com)}</span>
-      </div>
-      <div class="vd-bar-track"><div class="vd-bar-fill" style="width:${pct}%;background:${color}"></div></div>
-    </div>`;
-  });
-  cont.innerHTML = html;
+// "(73638) AGUIRRE Walter" -> { nombre: "AGUIRRE Walter", nro: "73638" }
+function _clienteNombreNro(cliente) {
+  const s = String(cliente || "").trim();
+  const m = s.match(/^\((\d+)\)\s*(.*)$/);
+  if (m) return { nombre: m[2] || m[1], nro: m[1] };
+  return { nombre: s || "—", nro: "" };
+}
+
+function corregirRechazadaInicio(i) {
+  const v = (state.inicioRechazadas || [])[i];
+  if (v) editarRegistroVendedor(v, v.mes);
+}
+
+function irARegistros(filtro) {
+  state.vRegCiclo = state.mesActualNombre;
+  state.vRegFiltro = filtro || "";
+  irA("vMisRegistros");
 }
 
 // ============================================================
@@ -1884,7 +1990,7 @@ function recalcularPreview() {
 
   // Mostrar preview
   $("commissionPreview").classList.remove("hidden");
-  $("cpTotal").textContent = fmtMoney(comisionTotal);
+  $("cpTotal").textContent = fmtMoneyDec(comisionTotal);
 
   // Ciclo 19-18 (igual al backend): la cuota 1 va al ciclo de la fecha de venta,
   // las siguientes avanzan un ciclo cada una — no el mes calendario de la fecha.
@@ -1897,12 +2003,12 @@ function recalcularPreview() {
     while (mesIdx > 11) { mesIdx -= 12; anio++; }
     const mesAnio = MESES_ES[mesIdx] + " " + anio;
     const etiqueta = cuotas > 1 ? `Comisiones de ${mesAnio} (cuota ${i + 1}/${cuotas})` : `Comisiones de ${mesAnio}`;
-    html += `<div class="cp-line"><span>${etiqueta}</span><span>${fmtMoney(comisionPorCuota)}</span></div>`;
+    html += `<div class="cp-line"><span>${etiqueta}</span><span>${fmtMoneyDec(comisionPorCuota)}</span></div>`;
   }
   $("cpBreakdown").innerHTML = html;
 }
 
-async function enviarVenta() {
+async function enviarVenta(confirmarDuplicado) {
   const fechaISO = $("fVFecha").value;
   const localidad = $("fVLocalidad").value;
   const cliente = $("fVCliente").value.trim();
@@ -1940,8 +2046,9 @@ async function enviarVenta() {
     // precio se ignora en backend (toma del catálogo)
   };
   if (escenarioId) datos.escenarioId = escenarioId;
+  if (confirmarDuplicado) datos.confirmarDuplicado = true;
 
-  const btn = $("vCargar").querySelector('button[onclick="enviarVenta()"]');
+  const btn = $("vCargar").querySelector('button[onclick^="enviarVenta"]');
   const orig = _btnBusy(btn);
   const r = await api("registrarVenta", datos);
   _btnReady(btn, orig);
@@ -1951,12 +2058,30 @@ async function enviarVenta() {
     const sufijoCuota = r.cantidadCuotas > 1
       ? ` · 1ª cuota en comisiones de ${cicloPrimeraCuota.mesAnio}`
       : ` · se liquida en comisiones de ${cicloPrimeraCuota.mesAnio}`;
-    toast(`Venta registrada. Comisión total: ${fmtMoney(r.comisionTotal)} (${r.cantidadCuotas} cuota/s)${sufijoCuota}`, "ok", 4500);
+    toast(`Venta registrada. Comisión total: ${fmtMoneyDec(r.comisionTotal)} (${r.cantidadCuotas} cuota/s)${sufijoCuota}`, "ok", 4500);
     prepararFormVenta();
     setTimeout(() => irA("vInicio"), 800);
+  } else if (r.requiereConfirmacion) {
+    mostrarConfirmacionTicketRepetido(r.coincidencias || []);
   } else {
     toast("Error: " + (r.error || "no se pudo registrar"), "err");
   }
+}
+
+// Modal de confirmación cuando registrarVenta devuelve requiereConfirmacion: mismo
+// ticket + mismo producto ya cargado en otra venta no rechazada.
+function mostrarConfirmacionTicketRepetido(coincidencias) {
+  const detalle = (coincidencias.length ? coincidencias : []).map(c =>
+    `Este ticket ya tiene cargado <strong>${escapeHtml(c.producto)}</strong> el ${escapeHtml(c.fechaVenta)} por ${escapeHtml(c.vendedor)} (${escapeHtml(c.estado)}).`
+  ).join("<br>");
+  abrirModal({
+    titulo: "Ticket repetido",
+    contenido: `<p>${detalle}</p><p>¿Es otra unidad?</p>`,
+    acciones: [
+      { txt: "Cancelar", clase: "btn-ghost", accion: cerrarModal },
+      { txt: "Sí, es otra unidad", clase: "btn-primary", accion: () => { cerrarModal(); enviarVenta(true); } }
+    ]
+  });
 }
 
 // ============================================================
@@ -1964,140 +2089,193 @@ async function enviarVenta() {
 // ============================================================
 function llenarSelectMeses(selectId, mesDefault) {
   const sel = $(selectId);
-  // Selects de "Cuotas a cobrar" del vendedor: texto visible "Comisiones Octubre 2026",
-  // value se mantiene igual ("Octubre2026") para no tocar lo que espera el backend.
-  // Los selects del admin (aMesSel/avMesSel) no se tocan.
-  const esComisionesVendedor = selectId === "vRegMesDesde" || selectId === "vRegMesHasta";
   sel.innerHTML = "";
   state.meses.forEach(m => {
     const o = document.createElement("option");
     o.value = m;
-    o.textContent = esComisionesVendedor ? _labelComisionesDesdeClave(m) : m;
+    o.textContent = m;
     if (m === mesDefault) o.selected = true;
     sel.appendChild(o);
   });
   sel.onchange = () => {
     if (selectId === "aMesSel") cargarDashboard();
     if (selectId === "avMesSel") cargarVentasAdmin();
-    if (selectId === "vRegMesDesde" || selectId === "vRegMesHasta") cargarMisRegistros();
   };
 }
 
-function cambiarTipoRegistro(tipo) {
-  state.regTipoActivo = tipo;
-  document.querySelectorAll("#vRegTabs button").forEach(b => {
-    b.classList.toggle("active", b.dataset.tipo === tipo);
-  });
-  $("vRegFechasGroup").classList.toggle("hidden", tipo === "cuota");
-  $("vRegMesesGroup").classList.toggle("hidden", tipo !== "cuota");
+// ============================================================
+// VENDEDOR - MIS REGISTROS (un ciclo a la vez)
+// ============================================================
+function moverCicloRegistros(n) {
+  state.vRegCiclo = _cicloMover(state.vRegCiclo || state.mesActualNombre, n);
+  state.vRegAbierta = "";
   cargarMisRegistros();
 }
 
-async function cargarMisRegistros() {
-  const tipo = state.regTipoActivo;
-  const miPeticion = ++state.misRegistrosReqId;
-  const cont = $("vListaRegistros");
-  cont.innerHTML = '<div class="loader"><div class="spinner"></div></div>';
-
-  const params = { vendedor: state.usuario.nombre, tipo, zonas: state.usuario.zonas };
-  if (tipo === "cuota") {
-    params.mesDesde = $("vRegMesDesde").value;
-    params.mesHasta = $("vRegMesHasta").value;
-  } else {
-    params.fechaDesde = ISOaDDMMYYYY($("vRegFechaDesde").value);
-    params.fechaHasta = ISOaDDMMYYYY($("vRegFechaHasta").value);
-  }
-
-  const r = await api("obtenerMisRegistros", params);
-
-  // Si mientras esperábamos la respuesta el vendedor ya cambió de pestaña/rango,
-  // esta respuesta quedó vieja: se descarta para no pisar la vista actual.
-  if (miPeticion !== state.misRegistrosReqId) return;
-
-  if (!r.ok) { cont.innerHTML = '<div class="empty">Error: ' + (r.error || "") + '</div>'; return; }
-
-  state.misRegistrosVentas = r.ventas || [];
-  renderMisRegistros();
+// Límites del selector: del ciclo más viejo al más nuevo que tienen hoja de ventas.
+function _limitesCicloRegistros() {
+  const vals = (state.meses || []).map(_cicloValor).filter(v => v !== null);
+  const actual = _cicloValor(state.mesActualNombre);
+  return {
+    min: vals.length ? Math.min(...vals, actual) : actual,
+    max: Math.max(...vals, actual)
+  };
 }
 
-function renderMisRegistros() {
-  const cont = $("vListaRegistros");
-  const filtroCliente = ($("vRegBuscarCliente").value || "").trim().toLowerCase();
+async function cargarMisRegistros() {
+  const ciclo = state.vRegCiclo || state.mesActualNombre;
+  state.vRegCiclo = ciclo;
+  const miPeticion = ++state.misRegistrosReqId;
+  const datos = _cicloDatos(ciclo);
+  $("vRegCicloLbl").textContent = `${datos.mesAnio}${datos.rango ? " · " + datos.rango : ""}`;
+  const lim = _limitesCicloRegistros(), v = _cicloValor(ciclo);
+  $("vRegPrev").disabled = v <= lim.min;
+  $("vRegNext").disabled = v >= lim.max;
 
-  let ventas = state.misRegistrosVentas || [];
-  if (filtroCliente) {
-    ventas = ventas.filter(v => String(v.cliente || "").toLowerCase().includes(filtroCliente));
-  }
-
-  if (ventas.length === 0) {
-    cont.innerHTML = '<div class="empty"><span class="icon">📭</span>' +
-      (filtroCliente ? "Sin registros para ese cliente" : "Sin registros en este rango") + '</div>';
+  const cache = state.vRegCache[ciclo];
+  if (cache && (Date.now() - cache.ts) < INICIO_TTL_MS) {
+    state.misRegistrosVentas = cache.ventas;
+    renderMisRegistros();
     return;
   }
 
-  // Agrupar por idVenta (las cuotas hermanas se muestran juntas)
-  const grupos = {};
-  ventas.forEach(v => {
-    const k = v.idVenta || ("solo_" + v.planilla + "_" + v.mes + "_" + v.fila);
-    if (!grupos[k]) grupos[k] = [];
-    grupos[k].push(v);
+  $("vListaRegistros").innerHTML = '<div class="loader"><div class="spinner"></div></div>';
+  $("vRegResumen").innerHTML = "";
+  const r = await api("obtenerMisRegistros", {
+    vendedor: state.usuario.nombre, tipo: "periodo",
+    mesDesde: ciclo, mesHasta: ciclo, zonas: state.usuario.zonas
   });
 
-  let html = "";
-  Object.values(grupos).forEach(cuotas => {
-    cuotas.sort((a, b) => (a.nroCuota || "").localeCompare(b.nroCuota || ""));
-    const principal = cuotas[0];  // cuota más temprana del grupo dentro de este rango
-    const estadoClase = principal.estado.toLowerCase();
-    const etiquetaTipo = principal.tipoRegistro === "nueva" ? "Nueva" : "Cuota " + principal.tipoRegistro;
+  // Si mientras esperábamos el vendedor ya cambió de ciclo, esta respuesta quedó vieja.
+  if (miPeticion !== state.misRegistrosReqId) return;
+  if (!r.ok) {
+    $("vListaRegistros").innerHTML = '<div class="vr-empty">Error: ' + escapeHtml(r.error || "") + '</div>';
+    return;
+  }
+  state.misRegistrosVentas = r.ventas || [];
+  state.vRegCache[ciclo] = { ts: Date.now(), ventas: state.misRegistrosVentas };
+  renderMisRegistros();
+}
 
-    let cuotasHtml = "";
-    if (cuotas.length > 1) {
-      cuotasHtml = '<div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);font-size:12px;color:var(--text-dim)">';
-      cuotas.forEach(c => {
-        cuotasHtml += `<div class="cp-line" style="padding:2px 0"><span>${c.nroCuota} — ${c.fecha}</span><span style="color:var(--accent)">${fmtMoney(c.comisionCuota)}</span></div>`;
-      });
-      cuotasHtml += '</div>';
-    }
+function filtrarEstadoRegistros(estado) {
+  state.vRegFiltro = estado;
+  state.vRegAbierta = "";
+  renderMisRegistros();
+}
 
-    let acciones = "";
-    if (principal.estado === "Rechazada" || principal.estado === "Pendiente") {
-      acciones = `
-        <button class="btn btn-secondary btn-sm" onclick='editarRegistroVendedor(${JSON.stringify(principal).replace(/'/g, "&apos;")}, "${principal.mes}")'>Editar</button>
-        <button class="btn btn-danger btn-sm" onclick="borrarRegistroVendedor(this,${principal.fila},'${principal.mes}','${principal.planilla}','${escapeHtml(String(principal.idVenta || ""))}')">Borrar</button>
-      `;
-    }
+function _claveRegistro(v) { return String(v.idVenta || (v.planilla + "_" + v.mes + "_" + v.fila)); }
 
-    html += `
-      <div class="venta-card ${estadoClase}">
-        <div class="vc-top">
-          <div>
-            <div class="vc-equipo">${principal.equipo}</div>
-            <div class="vc-fecha">${principal.fecha} · ${principal.localidad || "—"}</div>
-          </div>
-          <div style="display:flex;gap:6px;align-items:center;flex-shrink:0">
-            <span class="prod-badge">${etiquetaTipo}</span>
-            <span class="estado-badge ${estadoClase}">${principal.estado}</span>
-          </div>
-        </div>
-        <div class="vc-meta">
-          <span>Cliente: <strong>${principal.cliente || "—"}</strong></span>
-          <span>Forma: <strong>${principal.formaPago}</strong></span>
-          <span>Precio: <strong>${fmtMoney(principal.precioVenta)}</strong></span>
-        </div>
-        <div class="vc-link">🔗 <a href="${principal.link}" target="_blank">${principal.link}</a></div>
-        ${cuotasHtml}
-        <div class="vc-foot">
-          <div>
-            <div class="vc-cuota">Comisión total venta</div>
-            <div class="vc-comision">${fmtMoney(principal.comisionTotal)}</div>
-          </div>
-          <div class="vc-actions">${acciones}</div>
-        </div>
-        ${principal.motivoRechazo ? `<div class="vc-motivo"><strong>Motivo del rechazo:</strong> ${principal.motivoRechazo}</div>` : ""}
-      </div>`;
+function renderMisRegistros() {
+  const todas = (state.misRegistrosVentas || []).slice()
+    .sort((a, b) => _fechaOrden(b.fecha) - _fechaOrden(a.fecha));
+
+  // Resumen del ciclo (sobre todas las filas, sin filtros)
+  const t = _totalesRegistros(todas);
+  $("vRegResumen").innerHTML = `
+    <div><span style="font-size:13px;color:var(--text-dim)">Total del ciclo </span><b style="font-size:18px">${fmtMoneyDec(t.total)}</b></div>
+    <div style="font-size:14px;color:var(--ok)">Aprobado <b>${fmtMoneyDec(t.ap)}</b></div>
+    <div style="font-size:14px;color:var(--warn)">Pendiente <b>${fmtMoneyDec(t.pe)}</b></div>
+    <div style="font-size:14px;color:var(--err)">Rechazado <b>${fmtMoneyDec(t.re)}</b></div>`;
+
+  // Chips por estado con cantidades
+  const cuenta = e => todas.filter(v => v.estado === e).length;
+  const chips = [["", "Todas", todas.length, ""], ["Aprobada", "Aprobadas", cuenta("Aprobada"), "c-ap"],
+                 ["Pendiente", "Pendientes", cuenta("Pendiente"), "c-pe"], ["Rechazada", "Rechazadas", cuenta("Rechazada"), "c-re"]];
+  if (cuenta("Anulada")) chips.push(["Anulada", "Anuladas", cuenta("Anulada"), ""]);
+  $("vRegChips").innerHTML = chips.map(([e, txt, n, cls]) =>
+    `<button class="${cls}${state.vRegFiltro === e ? " active" : ""}" onclick="filtrarEstadoRegistros('${e}')">${txt} · ${n}</button>`).join("");
+
+  // Filtros
+  const q = ($("vRegBuscarCliente").value || "").trim().toLowerCase();
+  let ventas = todas;
+  if (state.vRegFiltro) ventas = ventas.filter(v => v.estado === state.vRegFiltro);
+  if (q) ventas = ventas.filter(v => String(v.cliente || "").toLowerCase().includes(q));
+  state.vRegVista = ventas;
+
+  const cont = $("vListaRegistros");
+  if (!ventas.length) {
+    cont.innerHTML = '<div class="vr-empty">' +
+      (q ? "Sin registros para esa búsqueda" : todas.length ? "No hay registros con ese estado" : "No tenés registros en este ciclo") + '</div>';
+    return;
+  }
+
+  let html = `<table class="vr-tabla"><thead><tr>
+      <th>Fecha venta</th><th>Cliente</th><th>Producto</th><th>Cuota</th><th class="r">Comisión</th><th>Estado</th>
+    </tr></thead><tbody>`;
+  ventas.forEach((v, i) => {
+    const cli = _clienteNombreNro(v.cliente);
+    const est = String(v.estado || "Pendiente");
+    const abierta = state.vRegAbierta === _claveRegistro(v);
+    const nc = String(v.nroCuota || "");
+    const cuotaTxt = nc === "1/1" ? "Contado" : nc.replace("/", " de ");
+    html += `<tr class="fila${abierta ? " abierta" : ""}" onclick="toggleRegistro(${i})">
+      <td class="num">${escapeHtml(String(v.fecha).slice(0, 5))}</td>
+      <td>${escapeHtml(cli.nombre)}${cli.nro ? `<div class="vr-sub">${escapeHtml(cli.nro)}</div>` : ""}
+        ${est === "Rechazada" && v.motivoRechazo ? `<div class="vr-mot">Motivo: “${escapeHtml(v.motivoRechazo)}”</div>` : ""}</td>
+      <td>${escapeHtml(v.equipo)}</td>
+      <td>${escapeHtml(cuotaTxt)}</td>
+      <td class="r num${est === "Rechazada" ? " vr-tach" : ""}">${fmtMoneyDec(v.comisionCuota)}</td>
+      <td><span class="vr-badge ${escapeHtml(est.toLowerCase())}">${escapeHtml(est)}</span></td>
+    </tr>`;
+    if (abierta) html += `<tr class="det"><td colspan="6" style="padding:0 14px 16px">${_detalleRegistro(v, i)}</td></tr>`;
   });
-
+  html += `</tbody></table>
+    <div class="vr-empty" style="padding:12px 16px;text-align:left;font-size:13px">${ventas.length} registro${ventas.length === 1 ? "" : "s"} · tocá una fila para ver sus cuotas</div>`;
   cont.innerHTML = html;
+}
+
+function _fechaOrden(f) {
+  const m = String(f || "").match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+  return m ? Number(m[3] + m[2] + m[1]) : 0;
+}
+
+function toggleRegistro(i) {
+  const v = state.vRegVista[i];
+  if (!v) return;
+  const k = _claveRegistro(v);
+  state.vRegAbierta = state.vRegAbierta === k ? "" : k;
+  renderMisRegistros();
+}
+
+// Detalle de una venta: todas sus cuotas y en qué ciclo cae cada una (cuota j = ciclo de
+// esta fila + (j - k)), más datos del ticket y acciones si está pendiente o rechazada.
+function _detalleRegistro(v, i) {
+  const m = String(v.nroCuota || "").match(/^(\d+)\/(\d+)$/);
+  const k = m ? Number(m[1]) : 1, n = m ? Number(m[2]) : 1;
+  let cuotas = "";
+  for (let j = 1; j <= n; j++) {
+    const c = _cicloMover(v.mes, j - k);
+    const esta = j === k;
+    cuotas += `<div class="${esta ? "esta" : ""}"><b>${j} de ${n}</b> · ${escapeHtml(_cicloDatos(c).mesAnio)}
+      <div class="num">${fmtMoneyDec(v.comisionCuota)}${esta ? " · este ciclo" : ""}</div></div>`;
+  }
+  const link = /^https?:\/\//i.test(String(v.link || "")) ? v.link : "";
+  const acciones = (v.estado === "Rechazada" || v.estado === "Pendiente")
+    ? `<div class="acc">
+         <button class="btn btn-secondary btn-sm" onclick="event.stopPropagation();editarRegistroIdx(${i})">Editar</button>
+         <button class="btn btn-danger btn-sm" onclick="event.stopPropagation();borrarRegistroIdx(this,${i})">Borrar</button>
+       </div>` : "";
+  return `<div class="vr-det">
+    <div class="cuotas">
+      <div class="lbl">Cuotas de esta venta · comisión total <span class="num" style="color:var(--ink)">${fmtMoneyDec(v.comisionTotal)}</span></div>
+      <div class="vr-cuotas">${cuotas}</div>
+    </div>
+    <div class="info">
+      <span>${escapeHtml(v.fecha)} · ${escapeHtml(v.localidad || "—")}</span>
+      <span>${escapeHtml(v.formaPago || "")} · precio ${fmtMoneyDec(v.precioVenta)}</span>
+      ${link ? `<a href="${escapeHtml(link)}" target="_blank" rel="noopener">Ver ticket en Aria</a>` : ""}
+      ${acciones}
+    </div>
+  </div>`;
+}
+
+function editarRegistroIdx(i) {
+  const v = state.vRegVista[i];
+  if (v) editarRegistroVendedor(v, v.mes);
+}
+function borrarRegistroIdx(btn, i) {
+  const v = state.vRegVista[i];
+  if (v) borrarRegistroVendedor(btn, v.fila, v.mes, v.planilla, String(v.idVenta || ""));
 }
 
 function editarVentaModal(venta, mes) {
@@ -2683,49 +2861,32 @@ async function cargarRankingVendedor() {
   if (!cont) return;
 
   const zonas = state.usuario ? (state.usuario.zonas || []) : [];
-  // Una sola llamada: ranking del ciclo actual + ciclo anterior real (el backend
-  // calcula el mes anterior y cachea ambos 5 min).
-  const rActual = await api("obtenerRanking", { mes: state.mesActualNombre, zonas, incluirAnterior: true });
-  const rankingAnt = (rActual.ok && rActual.rankingAnt) || [];
+  const zonaTxt = zonas.map(z => ZONA_LABEL[z] || z).join(" · ");
+  $("vRankingTitulo").textContent = zonaTxt ? "Ranking " + zonaTxt : "Ranking";
 
-  if (!rActual.ok || !rActual.ranking || !rActual.ranking.length) {
-    cont.innerHTML = '<div class="vd-empty" style="padding:18px">Todavía no hay ventas aprobadas este mes</div>';
+  // El backend filtra por la zona del vendedor y cachea 5 min.
+  const r = await api("obtenerRanking", { mes: state.mesActualNombre, zonas });
+  const ranking = (r.ok && r.ranking) || [];
+  if (!ranking.length) {
+    cont.innerHTML = '<div class="vi-ok">Todavía no hay ventas aprobadas este ciclo.</div>';
     return;
   }
 
-  const top5 = rActual.ranking.slice(0, 5);
-  const medallas = ["🥇", "🥈", "🥉"];
-  const posAnt = {};
-  rankingAnt.forEach((v, i) => { posAnt[v.vendedor] = { pos: i + 1, ventas: v.ventas }; });
-
-  let html = `<div class="vd-rank-hdr">
-    <div></div><div>Vendedor</div><div style="text-align:right">Este mes</div><div style="text-align:right">Mes ant.</div><div>Movim.</div>
-  </div>`;
-
-  top5.forEach((v, i) => {
-    const posActual = i + 1;
-    const antData = posAnt[v.vendedor];
-    const ventasAnt = antData ? antData.ventas + " v." : "—";
-    const esYo = v.vendedor === state.usuario.nombre;
-
-    let movHtml = '<span class="mv-eq">nuevo</span>';
-    if (antData) {
-      const diff = antData.pos - posActual;
-      if (diff > 0) movHtml = `<span class="mv-up">▲ ${diff}°</span>`;
-      else if (diff < 0) movHtml = `<span class="mv-dn">▼ ${Math.abs(diff)}°</span>`;
-      else movHtml = '<span class="mv-eq">= igual</span>';
-    }
-
-    const medal = i < 3 ? medallas[i] : '<span style="font-size:12px;color:var(--text-mute)">' + posActual + '°</span>';
-    html += `<div class="vd-rank-row${esYo ? " vd-rank-yo" : ""}">
-      <div class="vd-rank-pos">${medal}</div>
-      <div class="vd-rank-name${esYo ? " vd-yo" : ""}">${escapeHtml(v.vendedor)}</div>
-      <div class="vd-rank-col${esYo ? " vd-yo" : ""}">${v.ventas} v.</div>
-      <div class="vd-rank-col">${ventasAnt}</div>
-      <div class="vd-rank-mov">${movHtml}</div>
+  const yo = state.usuario.nombre;
+  const fila = (v, pos) => `<div class="vi-rk${v.vendedor === yo ? " yo" : ""}">
+      <span class="p">${pos}°</span>
+      <span class="n">${escapeHtml(v.vendedor)}${v.vendedor === yo ? " (vos)" : ""}</span>
+      <span class="num">${v.ventas}</span>
     </div>`;
-  });
 
+  let html = "";
+  ranking.slice(0, 3).forEach((v, i) => { html += fila(v, i + 1); });
+  const miPos = ranking.findIndex(v => v.vendedor === yo);
+  if (miPos >= 3) {
+    html += '<div class="vi-rk-sep"></div>' + fila(ranking[miPos], miPos + 1);
+  } else if (miPos < 0) {
+    html += '<div class="vi-ok">Todavía no tenés ventas aprobadas en este ciclo.</div>';
+  }
   cont.innerHTML = html;
 }
 
@@ -2829,6 +2990,9 @@ function filtrarYRenderPendientes() {
   filas.forEach(({v}, idx) => {
     const d = v.datos;
     const idv = escapeHtml(String(d[17] || ""));
+    const alertaHtml = v.alertaTicket
+      ? `<span class="badge-alerta" onclick="mostrarAlertaTicket(${idx})">⚠ Ticket repetido</span>`
+      : "";
     html += `
       <div class="venta-card pendiente">
         <div class="vc-top">
@@ -2838,6 +3002,7 @@ function filtrarYRenderPendientes() {
           </div>
           <span class="estado-badge pendiente">Pendiente</span>
         </div>
+        ${alertaHtml}
         <div class="vc-meta">
           <span>Cliente: <strong>${d[4] || "—"}</strong></span>
           <span>Forma: <strong>${d[7]}</strong></span>
@@ -2860,6 +3025,22 @@ function filtrarYRenderPendientes() {
       </div>`;
   });
   cont.innerHTML = html;
+}
+
+// Detalle del badge "⚠ Ticket repetido" de una pendiente (idx = índice en
+// state.pendientesAdminRows, igual criterio que editarVentaAdmin/eliminarVentaAdmin).
+function mostrarAlertaTicket(idx) {
+  const v = (state.pendientesAdminRows || [])[idx];
+  const alerta = v && v.alertaTicket;
+  if (!alerta) return;
+  const detalle = (alerta.otras || []).map(o =>
+    `${escapeHtml(o.producto)} el ${escapeHtml(o.fechaVenta)} por ${escapeHtml(o.vendedor)} (${escapeHtml(o.estado)})`
+  ).join("<br>");
+  abrirModal({
+    titulo: alerta.tipo === "mismo producto" ? "Ticket repetido — mismo producto" : "Ticket repetido — otro producto",
+    contenido: `<p>Este mismo ticket también aparece en:</p><p>${detalle}</p>`,
+    acciones: [{ txt: "Cerrar", clase: "btn-ghost", accion: cerrarModal }]
+  });
 }
 
 async function aprobarVenta(fila, mes, planilla, idVenta) {
@@ -3493,7 +3674,7 @@ async function editarVentaAdmin(idx, fuente) {
       <div class="form-row">
         <div class="form-group">
           <label>Fecha venta</label>
-          <input type="date" id="eaFecha" value="${ddmmyyyyToISO(d[0])}">
+          <input type="date" id="eaFecha" min="2026-05-01" value="${ddmmyyyyToISO(d[0])}">
         </div>
         <div class="form-group">
           <label>Forma de pago</label>
