@@ -3,73 +3,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#050d1a">
+<meta name="theme-color" content="#1976d2">
 <title>SS Comercial</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+/* ============================================================
+   TEMA SSOP (SS Servicios Operations Platform)
+   Mismos tokens que frontend/src/theme de SSOP (MUI, paleta "Mantis"):
+   primario #1976d2, fondo #eeeeee / tarjetas blancas, Public Sans,
+   botones radio 8, tarjetas radio 12. Modo oscuro: fondo negro puro.
+   Para integrarlo a SSOP, alcanza con mapear estas variables al tema MUI.
+   ============================================================ */
 :root{
-  --bg:#f7f6f3;
+  --bg:#eeeeee;
   --surface:#ffffff;
-  --surface-2:#f0eee8;
-  --surface-3:#eaf0f6;
-  --ink:#1a1a1a;
-  --ink-2:#4a4843;
-  --border:#e6e4dd;
-  --border-strong:#c9c6bc;
-  --accent:#1f3a5f;
-  --accent-2:#3d5a7f;
-  --accent-dark:#16293f;
-  --accent-soft:#eaf0f6;
-  --text:#1a1a1a;
-  --text-dim:#6b6862;
-  --text-mute:#8a8678;
-  --ok:#2d6a4f;
-  --ok-soft:#e3efe8;
-  --warn:#a35200;
-  --warn-soft:#fbeedc;
-  --err:#8b2e2e;
-  --err-soft:#f5e3e3;
-  --pending:#a35200;
+  --surface-2:#f5f5f5;
+  --surface-3:#e3f2fd;
+  --ink:#202020;
+  --ink-2:#505050;
+  --border:#e0e0e0;
+  --border-strong:#c0c0c0;
+  --accent:#1976d2;
+  --accent-2:#1565c0;
+  --accent-dark:#0d47a1;
+  --accent-soft:#e3f2fd;
+  --text:#202020;
+  --text-dim:#606060;
+  --text-mute:#707070;
+  --ok:#2e7d32;
+  --ok-soft:#e8f5e9;
+  --warn:#8a4b00;
+  --warn-soft:#fff3e0;
+  --err:#c62828;
+  --err-soft:#fdecea;
+  --pending:#8a4b00;
 
-  --r-sm:3px;
-  --r-md:3px;
-  --r-lg:4px;
+  --r-sm:8px;
+  --r-md:8px;
+  --r-lg:12px;
 
-  --font-display:'Georgia','Times New Roman',serif;
-  --font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-  --serif:'Georgia','Times New Roman',serif;
-  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --font-display:"Public Sans","Roboto","Helvetica","Arial",sans-serif;
+  --font-body:"Public Sans","Roboto","Helvetica","Arial",sans-serif;
+  --serif:"Public Sans","Roboto","Helvetica","Arial",sans-serif;
+  --sans:"Public Sans","Roboto","Helvetica","Arial",sans-serif;
 
-  --shadow-1:0 1px 3px rgba(26,26,26,.06);
-  --shadow-2:0 4px 14px rgba(26,26,26,.10);
+  --shadow-1:0 1px 2px rgba(0,0,0,.08);
+  --shadow-2:0 8px 24px rgba(0,0,0,.14);
+  --selected:rgba(0,0,0,.08);
+  --hover:rgba(0,0,0,.04);
 }
 body.dark-mode{
-  --bg:#0f1520;
-  --surface:#16202e;
-  --surface-2:#1c2a3a;
-  --surface-3:#192638;
-  --ink:#e2dfd8;
-  --ink-2:#a8a49d;
-  --border:#263547;
-  --border-strong:#344d63;
-  --accent:#6b9fd4;
-  --accent-2:#8ab4dc;
-  --accent-dark:#4d80b0;
-  --accent-soft:#162030;
-  --text:#e2dfd8;
-  --text-dim:#9a9790;
-  --text-mute:#6a6760;
-  --ok:#4cae82;
-  --ok-soft:#122a1c;
-  --warn:#e0874a;
-  --warn-soft:#2d1f0e;
-  --err:#d4635e;
-  --err-soft:#2d1315;
-  --pending:#e0874a;
-  --shadow-1:0 1px 3px rgba(0,0,0,.35);
-  --shadow-2:0 4px 14px rgba(0,0,0,.45);
+  --bg:#000000;
+  --surface:#0a0a0a;
+  --surface-2:#141414;
+  --surface-3:#0d2137;
+  --ink:#ededed;
+  --ink-2:#c4c4c4;
+  --border:#262626;
+  --border-strong:#404040;
+  --accent:#1e88e5;
+  --accent-2:#64b5f6;
+  --accent-dark:#1565c0;
+  --accent-soft:#0d2137;
+  --text:#ededed;
+  --text-dim:#a3a3a3;
+  --text-mute:#8a8a8a;
+  --ok:#81c784;
+  --ok-soft:#0d2612;
+  --warn:#ffb74d;
+  --warn-soft:#2b1d08;
+  --err:#ef9a9a;
+  --err-soft:#2c0d0b;
+  --pending:#ffb74d;
+  --shadow-1:0 1px 2px rgba(0,0,0,.6);
+  --shadow-2:0 8px 24px rgba(0,0,0,.7);
+  --selected:rgba(255,255,255,.12);
+  --hover:rgba(255,255,255,.06);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -647,8 +658,8 @@ body.dark-mode .vi-alert.warn{border-color:#4a3418;background:var(--warn-soft)}
 .vr-chips button.c-ap{color:var(--ok)}.vr-chips button.c-pe{color:var(--warn)}.vr-chips button.c-re{color:var(--err)}
 .vr-chips button.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
 .vr-tabla-wrap{padding:0;overflow-x:auto}
-.vr-tabla{width:100%;border-collapse:collapse;min-width:720px}
-.vr-tabla th,.vr-tabla td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);font-size:14px;vertical-align:top}
+.vr-tabla{width:100%;border-collapse:collapse;min-width:960px}
+.vr-tabla th,.vr-tabla td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);font-size:14px;vertical-align:middle}
 .vr-tabla th{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--text-dim);font-weight:600;background:var(--surface-2)}
 .vr-tabla td.r,.vr-tabla th.r{text-align:right}
 .vr-tabla tbody tr.fila{cursor:pointer}
@@ -672,6 +683,21 @@ body.dark-mode .vi-alert.warn{border-color:#4a3418;background:var(--warn-soft)}
 .vr-det .info{display:flex;flex-direction:column;gap:6px;font-size:13px;min-width:200px}
 .vr-det .acc{display:flex;gap:8px;margin-top:4px}
 .vr-empty{padding:40px 16px;text-align:center;color:var(--text-mute);font-size:14px}
+.vr-acc{display:flex;gap:8px;justify-content:flex-end;white-space:nowrap}
+.vr-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1.5px solid;font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;box-sizing:border-box;background:var(--surface)}
+.vr-btn svg{flex-shrink:0}
+.vr-btn.tk{color:var(--ink-2);border-color:var(--border-strong)}
+.vr-btn.tk:hover{border-color:var(--ink-2)}
+.vr-btn.ed{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.vr-btn.ed:hover{background:var(--accent);color:#fff}
+.vr-btn.el{color:var(--err);border-color:#d9b3b3;background:var(--err-soft)}
+.vr-btn.el:hover{background:var(--err);border-color:var(--err);color:#fff}
+.vr-btn.tk.off{opacity:.4;cursor:default;pointer-events:none}
+.vr-conf p{margin:0 0 10px;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.vr-conf b{color:var(--ink)}
+.vr-conf .aviso{font-size:13px;border-radius:8px;padding:10px 12px;margin:0}
+.vr-conf .aviso.err{color:var(--err);background:var(--err-soft)}
+.vr-conf .aviso.info{color:var(--ink-2);background:var(--surface-2)}
 /* --- Cargar venta v2.6 --- */
 .vc-grid{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
 .vc-form{flex:999 1 560px;min-width:0;padding:24px 26px;display:flex;flex-direction:column;gap:22px}
@@ -705,6 +731,180 @@ body.dark-mode .vi-alert.warn{border-color:#4a3418;background:var(--warn-soft)}
 #commissionPreview.hidden+.vc-vacio{display:block}
 .vc-nota{font-size:12px;color:var(--text-dim);border-top:1px solid var(--border);padding-top:12px}
 @media (max-width:900px){.vc-3{grid-template-columns:1fr}.vc-resumen{max-width:none;position:static}}
+
+/* ============================================================
+   TEMA SSOP — componentes (sobrescribe estilos anteriores)
+   ============================================================ */
+body{font-size:14px;-webkit-font-smoothing:antialiased}
+/* Etiquetas en mayúsculas espaciadas -> texto normal, como MUI */
+.header-user,.sidebar-header .tagline,.kpi-label,.kpi-mini .l,.hero-label,.vd-kpis .l,.chart-box h3,.an-label,
+.form-group>label,.estado-badge,.badge-alerta,.prod-badge,thead th,.commission-preview .label,.vc-cuota,.cp-title,
+.rol-badge,.vd-rank-hdr,.login-brand-tag,.vi-lbl,.vr-tabla th{text-transform:none;letter-spacing:0}
+.kpi-label,.hero-label,.kpi-mini .l,.vd-kpis .l,.form-group>label,thead th{font-size:12.5px;font-weight:600;color:var(--text-dim)}
+thead th{font-weight:700;background:var(--surface-2)}
+.estado-badge,.badge-alerta,.prod-badge,.rol-badge{border-radius:6px;font-weight:600;font-size:12px}
+/* Botones MUI: radio 8, sin mayúsculas, peso 600, sin sombra */
+.btn{text-transform:none;letter-spacing:0;font-weight:600;border-radius:8px;font-family:var(--sans);box-shadow:none}
+.btn-sm{font-size:13px}
+input,select,textarea{border-radius:8px;font-family:var(--sans)}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.modal{border-radius:12px}
+.modal-title{font-family:var(--sans);font-weight:700}
+/* Títulos: Public Sans en negrita en lugar de serif */
+.wordmark,.login-wm,.login-form-title,.page-title,.vi-title,.vi-total,.vc-total{font-family:var(--sans)}
+.vi-title{font-weight:700;font-size:24px;letter-spacing:-0.01em}
+.vi-total{font-weight:700;font-size:40px;letter-spacing:-0.02em}
+.vc-total{font-weight:700;font-size:34px;letter-spacing:-0.02em}
+.vi-lbl{font-size:13px;font-weight:600;color:var(--text-dim)}
+.login-form-title{font-weight:700}
+/* Tarjetas MUI: radio 12, borde divider, sombra mínima */
+.vcard{border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.vi-box,.vi-alert,.vr-det,.vr-cuotas>div,.vc-cuotas>div{border-radius:10px}
+/* Barra superior estilo SSOP (AppBar 56 px, fondo papel, borde inferior) */
+.vtop-in{max-width:1180px;min-height:56px;padding:8px 24px;gap:8px 16px}
+.ssop-brand{display:flex;align-items:center;gap:10px;margin-right:8px;white-space:nowrap}
+.ssop-brand img{display:block;width:28px;height:28px}
+.ssop-brand span{font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-0.01em}
+.ssop-brand b{color:var(--accent);font-weight:800}
+.vtabs{background:transparent;padding:0;gap:4px;border-radius:0}
+.vtabs button{border-radius:8px;padding:7px 14px;font-weight:600;color:var(--text-dim);font-size:14px}
+.vtabs button:hover{background:var(--hover);color:var(--ink)}
+.vtabs button.active{background:var(--selected);color:var(--accent);font-weight:700;box-shadow:none}
+.vbtn-cargar{border-radius:8px;padding:9px 18px}
+.vbtn-cargar.active{box-shadow:0 0 0 3px var(--accent-soft)}
+.vuser-av{background:var(--accent);color:#fff;width:32px;height:32px;font-size:12px}
+.vtop .vicon{border-color:transparent;background:transparent}
+.vtop .vicon:hover{background:var(--hover)}
+.vendedor-v2 .content{max-width:1180px;padding:24px 24px 40px}
+/* Controles tipo píldora -> radio 8 (MUI) */
+.vseg,.vr-ciclo{border-radius:10px}
+.vseg .tipo-venta-card,.vr-ciclo button{border-radius:8px}
+.vr-filtros input,.vr-chips button,.vr-btn,.vc-pills button,.vc-acciones .btn{border-radius:8px}
+.vr-badge{border-radius:6px}
+.vi-rk.yo{border-radius:8px}
+.vr-tabla th{font-size:13px;font-weight:700;color:var(--text-dim)}
+.vr-tabla-wrap{border-radius:12px}
+.vi-bar .pe{background:#ff9800}
+body.dark-mode .vi-bar .pe{background:#ffb74d}
+/* Login: tarjeta MUI */
+.login-card{border-radius:16px;overflow:hidden}
+.vr-det .lbl,.vi-alert .k{text-transform:none;letter-spacing:0;font-size:12.5px}
+.login-logo{display:block;width:52px;height:52px;margin-bottom:18px;filter:brightness(0) invert(1)}
+.login-wm{font-weight:700;font-size:26px;line-height:1.2}
+.login-wm .ss{display:block;color:rgba(255,255,255,.75);font-weight:600;font-size:16px}
+.login-wm .co{color:#fff}
+.login-brand-tag{font-size:13px;color:rgba(255,255,255,.75);margin-top:6px}
+/* ============================================================
+   PANEL SUPERVISOR v2.6 (estilo SSOP)
+   ============================================================ */
+.admin-v2 .content{max-width:1240px;margin:0 auto;padding:24px 24px 40px}
+.vtabs button{display:inline-flex;align-items:center;gap:7px}
+.vtabs button svg{flex-shrink:0}
+.anav-badge{margin-left:2px;padding:1px 7px;border-radius:6px;background:#ff9800;color:#fff;font-size:11px;font-weight:700}
+.acfg-btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink-2);font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.acfg-btn:hover{background:var(--hover)}
+.acfg-btn.active{background:var(--selected);border-color:transparent;color:var(--accent);font-weight:700}
+@media (max-width:768px){.acfg-btn span{display:none}.acfg-btn{padding:0 9px}.admin-v2 .content{padding:16px 14px 84px}}
+.d-controles{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.d-controles select{width:auto;height:38px;padding:0 12px}
+.d-seg{display:flex;gap:4px;padding:3px;border-radius:10px;background:var(--surface);border:1px solid var(--border)}
+.d-seg button{border:0;padding:6px 12px;border-radius:8px;background:transparent;color:var(--text-dim);font-family:var(--sans);font-weight:600;font-size:13px;cursor:pointer}
+.d-seg button:hover{color:var(--ink)}
+.d-seg button.active{background:var(--selected);color:var(--accent);font-weight:700}
+.d-refresh{width:38px;height:38px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink-2);font-size:17px;cursor:pointer}
+.d-refresh:hover{background:var(--hover)}
+.d-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.d-kpi{padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.d-kpi .t{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--text-dim)}
+.d-kpi .v{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.d-kpi .v b{font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-0.01em}
+.d-kpi .v b.warn{color:var(--warn)}
+.d-kpi .s{font-size:12px;color:var(--text-dim)}
+.d-chip{display:inline-flex;align-items:center;gap:2px;padding:2px 7px;border-radius:6px;font-size:12px;font-weight:700;white-space:nowrap}
+.d-chip.up{background:var(--ok-soft);color:var(--ok)}
+.d-chip.down{background:var(--err-soft);color:var(--err)}
+.d-chip.flat{background:var(--surface-2);color:var(--text-dim)}
+.d-row{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;align-items:start;margin-bottom:16px}
+.d-lat{display:flex;flex-direction:column;gap:16px}
+.d-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+.d-h h2{margin:0}
+.d-h span{font-size:12px;color:var(--text-dim)}
+.d-bars{display:flex;align-items:flex-end;gap:14px;height:210px;padding-top:6px}
+.d-bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+.d-bar .val{font-size:12px;font-weight:600;color:var(--ink-2)}
+.d-bar .col{width:100%;max-width:56px;border-radius:8px 8px 0 0;background:#90caf9;min-height:2px}
+.d-bar.actual .col{background:repeating-linear-gradient(45deg,#1976d2,#1976d2 6px,#4c8df5 6px,#4c8df5 12px)}
+.d-bar.actual .val{color:var(--accent)}
+.d-bar .lab{font-size:12px;color:var(--text-dim)}
+body.dark-mode .d-bar .col{background:#1e3a5c}
+.d-alerta{display:flex;gap:10px;padding:10px 12px;border-radius:10px;margin-bottom:8px}
+.d-alerta:last-child{margin-bottom:0}
+.d-alerta.err{background:var(--err-soft)}.d-alerta.err .i{color:var(--err)}
+.d-alerta.warn{background:var(--warn-soft)}.d-alerta.warn .i{color:var(--warn)}
+.d-alerta.info{background:var(--surface-2)}.d-alerta.info .i{color:var(--text-dim)}
+.d-alerta .i{margin-top:2px;flex-shrink:0}
+.d-alerta b{display:block;font-size:13.5px;font-weight:600;color:var(--ink)}
+.d-alerta span{font-size:12px;color:var(--ink-2)}
+.d-vend{padding:0;overflow:hidden}
+.d-vend .d-h{padding:16px 18px 0;flex-wrap:wrap}
+.d-vend .d-seg button{padding:5px 10px;font-size:12.5px}
+.d-tabla{width:100%;border-collapse:collapse}
+.d-tabla th,.d-tabla td{padding:10px 12px;border-bottom:1px solid var(--border);font-size:13.5px;text-align:left;vertical-align:middle}
+.d-tabla th{font-size:12.5px;font-weight:700;color:var(--text-dim);background:var(--surface-2)}
+.d-tabla .r{text-align:right}.d-tabla .c{text-align:center}
+.d-tabla tr.grupo td{background:var(--surface-2);font-size:12.5px;font-weight:700;color:var(--accent);padding:7px 12px}
+.d-tabla tr.baja td{color:var(--text-dim)}
+.d-tabla .pos{width:30px;font-weight:700;color:var(--text-dim)}
+.d-tabla .sub{font-size:12px;color:var(--text-dim)}
+.d-tag{display:inline-block;margin-top:3px;padding:1px 7px;border-radius:6px;background:var(--surface-2);color:var(--ink-2);font-size:11.5px;font-weight:600}
+.d-pend{padding:2px 8px;border-radius:6px;background:var(--warn-soft);color:var(--warn);font-size:12px;font-weight:700}
+.d-hbar{display:grid;grid-template-columns:minmax(0,130px) 1fr 30px;align-items:center;gap:10px;font-size:13px;margin-bottom:8px}
+.d-hbar .tr{height:8px;border-radius:999px;background:var(--surface-2)}
+.d-hbar .fi{height:8px;border-radius:999px;background:var(--accent)}
+.d-hbar.prod{grid-template-columns:1fr 30px}
+.d-hbar.prod .nm{display:flex;flex-direction:column;gap:4px;min-width:0}
+.d-hbar.prod .fi{background:#9c27b0}
+.d-hbar b{text-align:right}
+.d-fp{display:flex;height:14px;border-radius:999px;overflow:hidden;margin-bottom:8px}
+.d-fp-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
+.d-empty{font-size:13px;color:var(--text-dim);padding:6px 0}
+@media (max-width:1000px){.d-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.d-row{grid-template-columns:1fr}}
+/* Pendientes */
+.ap-count{display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 9px;border-radius:8px;border:1.5px solid var(--accent);color:var(--accent);font-weight:700;font-size:13px}
+.ap-count:empty{display:none}
+.ap-filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.ap-filtros input[type=search]{flex:1 1 240px;height:38px;padding:0 14px}
+.ap-filtros select{width:auto;height:38px;padding:0 12px;max-width:220px}
+.ap-fecha{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-dim);font-weight:600}
+.ap-fecha input{width:auto;height:38px;padding:0 10px}
+.ap-dup{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:2px 8px;border-radius:6px;background:var(--warn-soft);color:var(--warn);font-size:12px;font-weight:600;cursor:pointer;border:0;font-family:var(--sans)}
+.vr-btn.ok{color:#fff;border-color:var(--ok);background:var(--ok)}
+.vr-btn.ok:hover{filter:brightness(1.1)}
+body.dark-mode .vr-btn.ok{color:#0a0a0a}
+/* Configuración */
+.cfg-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:16px}
+.cfg-tabs button{border:0;background:transparent;padding:10px 4px;margin-right:22px;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--text-dim);border-bottom:2px solid transparent;cursor:pointer}
+.cfg-tabs button.active{color:var(--accent);font-weight:700;border-bottom-color:var(--accent)}
+.cfg-acc{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.cfg-acc .d-seg{margin-right:auto}
+.usr-baja-nota{font-size:13px;color:var(--text-dim);margin:0 0 12px}
+.usr-baja td{color:var(--text-dim)}
+.usr-baja td strong{color:var(--ink-2)}
+.hist-tabla{width:100%;border-collapse:collapse;font-size:13px}
+.hist-tabla th,.hist-tabla td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+.hist-tabla th:first-child,.hist-tabla td:first-child{text-align:left}
+.hist-tabla th{font-size:12px;color:var(--text-dim);font-weight:600}
+.hist-tabla tr.fut td{color:var(--text-dim)}
+.hist-tabla tr.tot td{font-weight:700;border-bottom:0}
+.hist-tabla small{display:block;font-size:11px;color:var(--text-dim);font-weight:400}
+.admin-v2 .vtop-in{max-width:1290px;gap:8px 12px}
+.admin-v2 .ssop-brand{margin-right:4px}
+.admin-v2 .vtabs button{padding:7px 11px}
+.admin-v2 .vuser-txt{max-width:170px}
+.admin-v2 .vuser-txt .n,.admin-v2 .vuser-txt .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:1100px){.admin-v2 .vtop-in{flex-wrap:nowrap}}
+@media (max-width:1250px){.admin-v2 .vuser-txt{display:none}}
+body.dark-mode .d-bar.actual .col{background:repeating-linear-gradient(45deg,#1e88e5,#1e88e5 6px,#1565c0 6px,#1565c0 12px)}
 </style>
 </head>
 <body>
@@ -717,7 +917,8 @@ body.dark-mode .vi-alert.warn{border-color:#4a3418;background:var(--warn-soft)}
   <div class="login-wrap">
     <div class="login-card">
       <div class="login-brand-side">
-        <div class="login-wm"><span class="ss">SSServicios</span> <span class="co">COMERCIAL</span></div>
+        <img class="login-logo" src="data:image/png;base64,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" alt="" width="52" height="52">
+        <div class="login-wm"><span class="ss">SS Servicios</span> <span class="co">Comercial</span></div>
         <div class="login-brand-tag">Gestión de comisiones</div>
       </div>
       <div class="login-form-side">
@@ -745,7 +946,7 @@ body.dark-mode .vi-alert.warn{border-color:#4a3418;background:var(--warn-soft)}
 <div id="screenVendedor" class="app vendedor-v2 hidden">
   <header class="vtop">
     <div class="vtop-in">
-      <div class="wordmark"><span class="ss">SS</span> <span class="co">COMERCIAL</span></div>
+      <div class="ssop-brand"><img src="data:image/png;base64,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" alt="" width="28" height="28"><span><b>SS</b> Comercial</span></div>
       <nav class="vtabs" id="vendedorTabs" aria-label="Secciones">
         <button data-nav="vInicio" class="active">Inicio</button>
         <button data-nav="vMisRegistros">Mis registros</button>
@@ -958,185 +1159,78 @@ body.dark-mode .vi-alert.warn{border-color:#4a3418;background:var(--warn-soft)}
 <!-- ============================================================
      APP ADMIN
      ============================================================ -->
-<div id="screenAdmin" class="app admin-desktop hidden">
-  <div class="admin-layout" id="adminLayoutMobile">
-    <!-- En mobile NO mostramos sidebar, en escritorio sí -->
-    <aside class="sidebar hidden" id="adminSidebar">
-      <div class="sidebar-header">
-        <div class="wordmark">
-          <span class="ss">SS</span> <span class="co">COMERCIAL</span>
-        </div>
-        <div class="tagline">PANEL ADMIN</div>
-      </div>
-      <nav>
-        <button data-anav="aDashboard" class="active">📊 Dashboard</button>
-        <button data-anav="aPendientes">⏳ Pendientes <span id="adNumPend" class="estado-badge pendiente hidden" style="margin-left:auto">0</span></button>
-        <button data-anav="aVentas">💼 Ventas</button>
-        <button data-anav="aEquipos">📦 Catálogo</button>
-        <button data-anav="aVendedores">👤 Usuarios</button>
-        <button data-anav="aCertificacion">📥 Certificación</button>
+<div id="screenAdmin" class="app admin-v2 hidden">
+  <header class="vtop">
+    <div class="vtop-in">
+      <div class="ssop-brand"><img src="data:image/png;base64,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" alt="" width="28" height="28"><span><b>SS</b> Comercial</span></div>
+      <nav class="vtabs" aria-label="Secciones del panel">
+        <button data-anav="aDashboard" class="active"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>Dashboard</button>
+        <button data-anav="aPendientes"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"></path></svg>Pendientes<span id="adNumPend" class="anav-badge hidden">0</span></button>
+        <button data-anav="aVentas"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13"></path><path d="M8 12h13"></path><path d="M8 18h13"></path><path d="M3 6h.01"></path><path d="M3 12h.01"></path><path d="M3 18h.01"></path></svg>Ventas</button>
+        <button data-anav="aCertificacion"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>Certificación</button>
       </nav>
-      <div class="sidebar-foot">
-        <div class="sidebar-user-info hidden" id="adminSidebarUser">
-          <span class="sidebar-user-name" id="adminSidebarNombre"></span>
-          <span class="rol-badge" id="adminSidebarRol"></span>
+      <div class="vtop-sp"></div>
+      <button class="acfg-btn" id="btnConfig" onclick="irAdmin('aVendedores')" title="Usuarios y catálogo de productos"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path></svg><span>Configuración</span></button>
+      <div class="vuser">
+        <span class="vuser-av" id="adminAvatar" aria-hidden="true"></span>
+        <div class="vuser-txt">
+          <span class="n" id="adminSidebarNombre"></span>
+          <span class="s" id="adminRolTxt"></span>
         </div>
-        <button class="btn-theme" style="width:100%;margin-top:6px;margin-bottom:6px" onclick="toggleTheme()">☾ Oscuro</button>
-        <button class="btn-logout" style="width:100%" onclick="cerrarSesion()">Cerrar sesión</button>
+        <button class="btn-theme vicon" onclick="toggleTheme()" title="Cambiar tema" aria-label="Cambiar tema">☾</button>
+        <button class="vicon" onclick="cerrarSesion()" title="Cerrar sesión" aria-label="Cerrar sesión">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="M16 17l5-5-5-5"></path><path d="M21 12H9"></path></svg>
+        </button>
       </div>
-    </aside>
-
-    <div class="admin-main">
-      <div class="header" id="adminHeaderMobile">
-        <div class="wordmark">
-          <span class="ss">SS</span> <span class="co">COMERCIAL</span>
-        </div>
-        <div class="flex-gap">
-          <span class="header-user" id="adminHeaderUser"></span>
-          <button class="btn-theme" onclick="toggleTheme()" title="Cambiar tema">☾</button>
-          <button class="btn-logout" onclick="cerrarSesion()">Salir</button>
-        </div>
-      </div>
+    </div>
+  </header>
 
       <div class="content">
         <!-- DASHBOARD -->
         <div id="aDashboard" class="a-page">
-          <div class="page-title">
-            <span class="accent-bar"></span><span>Dashboard</span>
-          </div>
-
-          <div class="mes-selector">
-            <select id="aMesSel"></select>
-            <button class="btn btn-secondary btn-sm" onclick="cargarDashboard()">Actualizar</button>
-          </div>
-
-          <!-- ===== BLOQUES CLAVE (presentación) ===== -->
-          <!-- Hero comisión + Ventas/Pendientes -->
-          <div class="hero-grid">
-            <div class="hero-card">
-              <div class="hero-label">Comisión total · este mes</div>
-              <div class="hero-value-row">
-                <span class="hero-value" id="dHeroComision">$0</span>
-                <span class="var-chip var-flat" id="dHeroVar">—</span>
-              </div>
-              <div class="hero-spark" id="dHeroSpark"></div>
+          <div class="vi-head">
+            <div>
+              <h1 class="vi-title">Dashboard</h1>
+              <div class="vi-sub" id="dSub"></div>
             </div>
-            <div class="hero-side">
-              <div class="kpi-mini">
-                <div class="l">Ventas</div>
-                <div style="display:flex;align-items:baseline;gap:8px">
-                  <span class="v" id="dVentas">0</span>
-                  <span class="var-inline flat" id="dVentasVar">—</span>
-                </div>
-              </div>
-              <div class="kpi-mini">
-                <div class="l">Pendientes</div>
-                <div style="display:flex;align-items:baseline;gap:8px">
-                  <span class="v" id="dPend" style="color:var(--orange,#f0993f)">0</span>
-                  <span class="s">por revisar</span>
-                </div>
-              </div>
+            <div class="d-controles">
+              <div class="d-seg hidden" id="dZonas" role="group" aria-label="Zona"></div>
+              <select id="aMesSel" aria-label="Ciclo de comisiones"></select>
+              <button class="d-refresh" onclick="cargarDashboard()" title="Actualizar" aria-label="Actualizar">⟳</button>
             </div>
           </div>
-
-          <!-- Fila KPIs: ticket / forma pago / localidad -->
-          <div class="kpi-grid three" style="margin-bottom:14px">
-            <div class="kpi-mini">
-              <div class="l">🧾 Ticket promedio</div>
-              <div class="v" id="dTicket">$0</div>
-              <div class="s" id="dTicketVar">—</div>
-            </div>
-            <div class="kpi-mini">
-              <div class="l">💳 Forma de pago top</div>
-              <div class="v accent" id="dFormaPagoTop">—</div>
-              <div class="s" id="dFormaPagoPct">—</div>
-            </div>
-            <div class="kpi-mini">
-              <div class="l">📍 Localidad top</div>
-              <div class="v" id="dLocalidadTop">—</div>
-              <div class="s" id="dLocalidadSub">—</div>
-            </div>
+          <div class="d-kpis" id="dKpis"></div>
+          <div class="d-row">
+            <section class="vcard" id="dEvol"></section>
+            <section class="vcard" id="dAlertas"></section>
           </div>
-
-          <!-- Evolución del equipo -->
-          <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-              <div class="card-title" style="margin:0">📈 Evolución del equipo</div>
-              <span style="font-size:10px;color:var(--text-mute)">click en una fila para ver detalle</span>
-            </div>
-            <div style="overflow-x:auto">
-              <table class="tabla-equipo">
-                <thead>
-                  <tr>
-                    <th>Vendedor</th>
-                    <th class="c">Tendencia</th>
-                    <th class="r">Ventas</th>
-                    <th class="r">$ prom.</th>
-                    <th class="r">Comisión</th>
-                    <th class="r">Δ</th>
-                  </tr>
-                </thead>
-                <tbody id="dTablaEquipo"></tbody>
-              </table>
-            </div>
-            <div class="ver-todos hidden" id="dVerTodos" onclick="toggleVerTodosVendedores()"></div>
-          </div>
-
-          <!-- Detalle del vendedor seleccionado -->
-          <div class="vend-detalle" id="dVendDetalle">
-            <div class="vd-empty">Seleccioná un vendedor en la tabla para ver su detalle</div>
-          </div>
-
-          <!-- ===== ANÁLISIS DETALLADO (fuera de presentación) ===== -->
-          <div class="analisis-detallado">
-            <div class="dashboard-grid">
-              <div class="chart-box">
-                <h3>Forma de pago</h3>
-                <div class="bar-chart" id="barFormaPago"></div>
-              </div>
-              <div class="chart-box">
-                <h3>Equipos más vendidos</h3>
-                <div class="bar-chart" id="barEquipos"></div>
-              </div>
-              <div class="chart-box">
-                <h3>Planes más vendidos</h3>
-                <div class="bar-chart" id="barPlanes"></div>
-              </div>
-              <div class="chart-box">
-                <h3>Comisiones por vendedor</h3>
-                <div class="bar-chart" id="barVendedores"></div>
-              </div>
-            </div>
-
-            <div class="card">
-              <div class="card-title">📍 Ranking de localidades</div>
-              <div class="loc-grid" id="dRankingLoc"></div>
+          <div class="d-row">
+            <section class="vcard d-vend" id="dVendedores"></section>
+            <div class="d-lat">
+              <section class="vcard" id="dLocs"></section>
+              <section class="vcard" id="dFormaPago"></section>
+              <section class="vcard" id="dProductos"></section>
             </div>
           </div>
         </div>
 
         <!-- PENDIENTES -->
         <div id="aPendientes" class="a-page hidden">
-          <div class="page-title"><span class="accent-bar"></span><span>Pendientes de aprobación</span></div>
-          <div class="form-row" style="margin-bottom:4px">
-            <div class="form-group">
-              <label>Fecha desde</label>
-              <input type="date" id="apFechaDesde">
-            </div>
-            <div class="form-group">
-              <label>Fecha hasta</label>
-              <input type="date" id="apFechaHasta">
+          <div class="vi-head">
+            <div>
+              <h1 class="vi-title">Pendientes de aprobación <span class="ap-count" id="apCount"></span></h1>
+              <div class="vi-sub" id="apSub">Cada venta se aprueba de a una · más nuevas primero</div>
             </div>
           </div>
-          <div class="mes-selector" style="margin-bottom:16px">
-            <select id="apLocalidadFil" onchange="filtrarYRenderPendientes()" style="flex:1;min-width:160px;padding:8px 10px;font-size:13px">
-              <option value="">Todas las localidades</option>
-            </select>
-            <button class="btn btn-secondary btn-sm" onclick="cargarPendientes()">Actualizar</button>
+          <div class="ap-filtros">
+            <input type="search" id="apBuscar" placeholder="Buscar vendedor o cliente" aria-label="Buscar vendedor o cliente" oninput="filtrarYRenderPendientes()">
+            <select id="apLocalidadFil" onchange="filtrarYRenderPendientes()" aria-label="Localidad"></select>
+            <select id="apVendedorFil" onchange="filtrarYRenderPendientes()" aria-label="Vendedor"></select>
+            <label class="ap-fecha">Desde <input type="date" id="apFechaDesde" onchange="cargarPendientes()"></label>
+            <label class="ap-fecha">Hasta <input type="date" id="apFechaHasta" onchange="cargarPendientes()"></label>
+            <button class="d-refresh" onclick="cargarPendientes()" title="Actualizar" aria-label="Actualizar">⟳</button>
           </div>
-          <div id="aListaPendientes">
-            <div class="loader"><div class="spinner"></div></div>
-          </div>
+          <div id="aListaPendientes" class="vcard vr-tabla-wrap"></div>
         </div>
 
         <!-- VENTAS -->
@@ -1165,8 +1259,9 @@ body.dark-mode .vi-alert.warn{border-color:#4a3418;background:var(--warn-soft)}
 
         <!-- EQUIPOS / CATÁLOGO -->
         <div id="aEquipos" class="a-page hidden">
-          <div class="page-title"><span class="accent-bar"></span><span>Catálogo (Equipos y Planes)</span></div>
-          <button class="btn btn-primary btn-block mb" onclick="abrirModalEquipo()">➕ Agregar producto</button>
+          <div class="vi-head" style="margin-bottom:12px"><div><h1 class="vi-title">Configuración</h1><div class="vi-sub">Usuarios de la app y catálogo de productos</div></div></div>
+          <div class="cfg-tabs" role="tablist"><button role="tab" data-cfg="aVendedores" onclick="irAdmin('aVendedores')">Usuarios</button><button role="tab" data-cfg="aEquipos" onclick="irAdmin('aEquipos')">Catálogo de productos</button></div>
+          <div class="cfg-acc"><button class="btn btn-primary" onclick="abrirModalEquipo()">+ Agregar producto</button></div>
           <div id="aListaEquipos">
             <div class="loader"><div class="spinner"></div></div>
           </div>
@@ -1174,8 +1269,9 @@ body.dark-mode .vi-alert.warn{border-color:#4a3418;background:var(--warn-soft)}
 
         <!-- VENDEDORES -->
         <div id="aVendedores" class="a-page hidden">
-          <div class="page-title"><span class="accent-bar"></span><span>Usuarios</span></div>
-          <button class="btn btn-primary btn-block mb" onclick="abrirModalVendedor(null)">➕ Agregar usuario</button>
+          <div class="vi-head" style="margin-bottom:12px"><div><h1 class="vi-title">Configuración</h1><div class="vi-sub">Usuarios de la app y catálogo de productos</div></div></div>
+          <div class="cfg-tabs" role="tablist"><button role="tab" data-cfg="aVendedores" onclick="irAdmin('aVendedores')">Usuarios</button><button role="tab" data-cfg="aEquipos" onclick="irAdmin('aEquipos')">Catálogo de productos</button></div>
+          <div class="cfg-acc"><div id="usrVista" class="d-seg hidden" role="tablist"></div><button class="btn btn-primary" onclick="abrirModalVendedor(null)">+ Nuevo usuario</button></div>
           <div id="aListaVendedores">
             <div class="loader"><div class="spinner"></div></div>
           </div>
@@ -1237,8 +1333,6 @@ body.dark-mode .vi-alert.warn{border-color:#4a3418;background:var(--warn-soft)}
           <span class="icon">📥</span>Certif.
         </button>
       </div>
-    </div>
-  </div>
 </div>
 
 <!-- Contenedor de toasts -->
@@ -1517,21 +1611,26 @@ async function hacerLogin() {
     delete r.catalogos;
     state.usuario = r;
     iniciarControlSesion();
+    _guardarSesion();
     if (pinInput) pinInput.value = "";
     if (errEl) errEl.classList.add("hidden");
-
-    const esAdmin = r.rol === "supervisor" || r.rol === "gerente" || r.rol === "desarrollador";
-    if (esAdmin) {
-      mostrarPantalla("screenAdmin");
-      initAdmin();
-    } else {
-      mostrarPantalla("screenVendedor");
-      _pintarUsuarioVendedor(r);
-      initVendedor();
-    }
+    _entrarApp(r, "");
   } else {
     showLoginError(r.error || "Error de login");
     if (pinInput) pinInput.value = "";
+  }
+}
+
+// Abre la pantalla que corresponde al rol (login normal o sesión recuperada al recargar).
+function _entrarApp(u, paginaVendedor) {
+  const esAdmin = u.rol === "supervisor" || u.rol === "gerente" || u.rol === "desarrollador";
+  if (esAdmin) {
+    mostrarPantalla("screenAdmin");
+    initAdmin();
+  } else {
+    mostrarPantalla("screenVendedor");
+    _pintarUsuarioVendedor(u);
+    initVendedor(paginaVendedor);
   }
 }
 
@@ -1543,6 +1642,7 @@ function mostrarPantalla(id) {
 
 function cerrarSesion() {
   cerrarModal();
+  _borrarSesion();
   state.usuario = null;
   state.sesionActividadTs = 0;
   state.sesionDia = "";
@@ -1593,7 +1693,7 @@ async function cargarCatalogos() {
   if (eqR.ok && locR.ok && mesR.ok) lsSet("catalogos", nuevo);
 }
 
-async function initVendedor() {
+async function initVendedor(paginaInicial) {
   await cargarCatalogos();
 
   state.mesActualNombre = nombreMesActual();
@@ -1605,8 +1705,8 @@ async function initVendedor() {
   state.vRegCiclo = state.mesActualNombre;
   state.vRegFiltro = "";
 
-  // Cargar inicio (irA ya llama a cargarInicioVendedor)
-  irA("vInicio");
+  // Página inicial: Inicio, o la que tenía abierta antes de recargar (irA ya carga sus datos)
+  irA(["vInicio", "vMisRegistros", "vCargar"].includes(paginaInicial) ? paginaInicial : "vInicio");
   setupBottomNav();
 }
 
@@ -1617,11 +1717,10 @@ function setupBottomNav() {
   document.querySelectorAll(".bottomnav button[data-anav]").forEach(b => {
     b.onclick = () => irAdmin(b.dataset.anav);
   });
-  if ($("adminSidebar")) {
-    $("adminSidebar").querySelectorAll("button[data-anav]").forEach(b => {
-      b.onclick = () => irAdmin(b.dataset.anav);
-    });
-  }
+  // Barra superior del panel (secciones)
+  document.querySelectorAll(".vtop button[data-anav]").forEach(b => {
+    b.onclick = () => irAdmin(b.dataset.anav);
+  });
   // Barra superior del vendedor (pestañas + "Cargar venta")
   document.querySelectorAll(".vtop button[data-nav]").forEach(b => {
     b.onclick = () => irA(b.dataset.nav);
@@ -1636,6 +1735,8 @@ function irA(pageId) {
     b.classList.toggle("active", b.dataset.nav === pageId);
   });
 
+  state.vPagina = pageId;
+  _guardarSesion();
   if (pageId === "vInicio") cargarInicioVendedor();
   if (pageId === "vCargar") prepararFormVenta();
   if (pageId === "vMisRegistros") cargarMisRegistros();
@@ -1824,7 +1925,7 @@ function _clienteNombreNro(cliente) {
 
 function corregirRechazadaInicio(i) {
   const v = (state.inicioRechazadas || [])[i];
-  if (v) editarRegistroVendedor(v, v.mes);
+  if (v) confirmarEditarVenta(v);
 }
 
 function irARegistros(filtro) {
@@ -2210,7 +2311,7 @@ function llenarSelectMeses(selectId, mesDefault) {
   state.meses.forEach(m => {
     const o = document.createElement("option");
     o.value = m;
-    o.textContent = m;
+    o.textContent = String(m).replace(/(\D)(\d{4})$/, "$1 $2");
     if (m === mesDefault) o.selected = true;
     sel.appendChild(o);
   });
@@ -2317,7 +2418,7 @@ function renderMisRegistros() {
   }
 
   let html = `<table class="vr-tabla"><thead><tr>
-      <th>Fecha venta</th><th>Cliente</th><th>Producto</th><th>Cuota</th><th class="r">Comisión</th><th>Estado</th>
+      <th>Fecha</th><th>Cliente</th><th>Producto</th><th>Cuota</th><th class="r">Comisión</th><th>Estado</th><th class="r">Acciones</th>
     </tr></thead><tbody>`;
   ventas.forEach((v, i) => {
     const cli = _clienteNombreNro(v.cliente);
@@ -2333,11 +2434,12 @@ function renderMisRegistros() {
       <td>${escapeHtml(cuotaTxt)}</td>
       <td class="r num${est === "Rechazada" ? " vr-tach" : ""}">${fmtMoneyDec(v.comisionCuota)}</td>
       <td><span class="vr-badge ${escapeHtml(est.toLowerCase())}">${escapeHtml(est)}</span></td>
+      <td>${_accionesRegistro(v, i)}</td>
     </tr>`;
-    if (abierta) html += `<tr class="det"><td colspan="6" style="padding:0 14px 16px">${_detalleRegistro(v, i)}</td></tr>`;
+    if (abierta) html += `<tr class="det"><td colspan="7" style="padding:0 14px 16px">${_detalleRegistro(v, i)}</td></tr>`;
   });
   html += `</tbody></table>
-    <div class="vr-empty" style="padding:12px 16px;text-align:left;font-size:13px">${ventas.length} registro${ventas.length === 1 ? "" : "s"} · tocá una fila para ver sus cuotas</div>`;
+    <div class="vr-empty" style="padding:12px 16px;text-align:left;font-size:13px">${ventas.length} registro${ventas.length === 1 ? "" : "s"} · tocá una fila para ver en qué ciclo cae cada cuota</div>`;
   cont.innerHTML = html;
 }
 
@@ -2366,12 +2468,6 @@ function _detalleRegistro(v, i) {
     cuotas += `<div class="${esta ? "esta" : ""}"><b>${j} de ${n}</b> · ${escapeHtml(_cicloDatos(c).mesAnio)}
       <div class="num">${fmtMoneyDec(v.comisionCuota)}${esta ? " · este ciclo" : ""}</div></div>`;
   }
-  const link = /^https?:\/\//i.test(String(v.link || "")) ? v.link : "";
-  const acciones = (v.estado === "Rechazada" || v.estado === "Pendiente")
-    ? `<div class="acc">
-         <button class="btn btn-secondary btn-sm" onclick="event.stopPropagation();editarRegistroIdx(${i})">Editar</button>
-         <button class="btn btn-danger btn-sm" onclick="event.stopPropagation();borrarRegistroIdx(this,${i})">Borrar</button>
-       </div>` : "";
   return `<div class="vr-det">
     <div class="cuotas">
       <div class="lbl">Cuotas de esta venta · comisión total <span class="num" style="color:var(--ink)">${fmtMoneyDec(v.comisionTotal)}</span></div>
@@ -2380,19 +2476,78 @@ function _detalleRegistro(v, i) {
     <div class="info">
       <span>${escapeHtml(v.fecha)} · ${escapeHtml(v.localidad || "—")}</span>
       <span>${escapeHtml(v.formaPago || "")} · precio ${fmtMoneyDec(v.precioVenta)}</span>
-      ${link ? `<a href="${escapeHtml(link)}" target="_blank" rel="noopener">Ver ticket en Aria</a>` : ""}
-      ${acciones}
     </div>
   </div>`;
 }
 
+const _ICO_TICKET = '<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><path d="M15 3h6v6"></path><path d="M10 14L21 3"></path></svg>';
+const _ICO_EDITAR = '<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>';
+const _ICO_ELIMINAR = '<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path></svg>';
+
+// Botones de cada fila: "Ver ticket" siempre (sin confirmación); "Editar" y "Eliminar" solo en
+// pendientes y rechazadas, y los dos piden confirmación. stopPropagation: no abren el detalle.
+function _accionesRegistro(v, i) {
+  const link = /^https?:\/\//i.test(String(v.link || "")) ? v.link : "";
+  let html = link
+    ? `<a class="vr-btn tk" href="${escapeHtml(link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${_ICO_TICKET}Ver ticket</a>`
+    : `<span class="vr-btn tk off" title="Sin link de ticket">${_ICO_TICKET}Ver ticket</span>`;
+  if (v.estado === "Pendiente" || v.estado === "Rechazada") {
+    html += `<button class="vr-btn ed" onclick="event.stopPropagation();editarRegistroIdx(${i})">${_ICO_EDITAR}Editar</button>`;
+    html += `<button class="vr-btn el" onclick="event.stopPropagation();borrarRegistroIdx(this,${i})">${_ICO_ELIMINAR}Eliminar</button>`;
+  }
+  return `<div class="vr-acc">${html}</div>`;
+}
+
+// Texto de la venta para las confirmaciones: producto, cliente, cuotas y comisión total.
+function _descVenta(v) {
+  const cli = _clienteNombreNro(v.cliente);
+  const m = String(v.nroCuota || "").match(/^\d+\/(\d+)$/);
+  const n = m ? Number(m[1]) : 1;
+  return {
+    producto: escapeHtml(v.equipo || "la venta"),
+    cliente: escapeHtml(cli.nro || cli.nombre),
+    n,
+    comision: fmtMoneyDec(v.comisionTotal)
+  };
+}
+
+function confirmarEditarVenta(v) {
+  const d = _descVenta(v);
+  abrirModal({
+    titulo: "¿Editar esta venta?",
+    contenido: `<div class="vr-conf">
+      <p>Vas a modificar <b>${d.producto}</b> del cliente <b>${d.cliente}</b>.</p>
+      <p class="aviso info">Al guardar los cambios, la venta vuelve a <b>Pendiente</b> hasta que tu supervisor la apruebe.</p>
+    </div>`,
+    acciones: [
+      { txt: "Cancelar", clase: "btn-ghost", accion: cerrarModal },
+      { txt: "Sí, editar", clase: "btn-primary", accion: () => { cerrarModal(); editarRegistroVendedor(v, v.mes); } }
+    ]
+  });
+}
+
 function editarRegistroIdx(i) {
   const v = state.vRegVista[i];
-  if (v) editarRegistroVendedor(v, v.mes);
+  if (v) confirmarEditarVenta(v);
 }
 function borrarRegistroIdx(btn, i) {
   const v = state.vRegVista[i];
-  if (v) borrarRegistroVendedor(btn, v.fila, v.mes, v.planilla, String(v.idVenta || ""));
+  if (!v) return;
+  const d = _descVenta(v);
+  abrirModal({
+    titulo: "¿Eliminar esta venta?",
+    contenido: `<div class="vr-conf">
+      <p>Se ${d.n > 1 ? `eliminan las <b>${d.n} cuotas</b>` : "elimina la venta"} de <b>${d.producto}</b> del cliente <b>${d.cliente}</b>, con <b>${d.comision}</b> de comisión.</p>
+      <p class="aviso err">Esta acción no se puede deshacer.</p>
+    </div>`,
+    acciones: [
+      { txt: "Cancelar", clase: "btn-ghost", accion: cerrarModal },
+      { txt: "Sí, eliminar", clase: "btn-danger", accion: () => {
+          cerrarModal();
+          borrarRegistroVendedor(btn, v.fila, v.mes, v.planilla, String(v.idVenta || ""), true);
+        } }
+    ]
+  });
 }
 
 function editarVentaModal(venta, mes) {
@@ -2541,17 +2696,17 @@ async function initAdmin() {
 
   llenarSelectMeses("aMesSel", state.mesActualNombre);
   llenarSelectMeses("avMesSel", state.mesActualNombre);
-  // Nombre y rol en header mobile y sidebar desktop
-  const headerUser = $("adminHeaderUser");
-  if (headerUser) headerUser.textContent = state.usuario.nombre.toUpperCase();
-  const sidebarUser = $("adminSidebarUser");
-  if (sidebarUser) {
-    $("adminSidebarNombre").textContent = state.usuario.nombre;
-    const rolEl = $("adminSidebarRol");
-    rolEl.textContent = state.usuario.rol;
-    rolEl.className = "rol-badge " + state.usuario.rol;
-    sidebarUser.classList.remove("hidden");
-  }
+  // Usuario en la barra superior: nombre, rol y zonas
+  const u = state.usuario;
+  $("adminSidebarNombre").textContent = u.nombre;
+  const rolTxt = { supervisor: "Supervisor/a", gerente: "Gerente", desarrollador: "Desarrollador" }[u.rol] || u.rol;
+  const zTxt = (u.zonas || []).map(z => (ZONA_LABEL[z] || z).replace("Zona ", "")).join(", ");
+  $("adminRolTxt").textContent = rolTxt + (zTxt ? " · " + zTxt : "");
+  $("adminAvatar").textContent = String(u.nombre || "?").split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join("").toUpperCase();
+  state.dashZona = "";
+  state.dashOrden = "comision";
+  state.dashData = null;
+  state.pendientesAdminCache = null;
 
   setupAdminLayout();
   setupBottomNav();
@@ -2593,15 +2748,15 @@ async function initAdmin() {
   }
 
   irAdmin("aDashboard");
+  // Lista de pendientes en segundo plano: contador de la barra y datos del Dashboard
+  cargarPendientes();
 }
 
 function setupAdminLayout() {
-  // Mostrar sidebar en escritorio, bottomnav en mobile
+  // Barra superior siempre; bottomnav solo en pantallas chicas
   const aplicar = () => {
-    const desktop = window.innerWidth >= 1024;
-    $("adminSidebar").classList.toggle("hidden", !desktop);
+    const desktop = window.innerWidth > 768;
     $("adminBottomNav").classList.toggle("hidden", desktop);
-    $("adminHeaderMobile").classList.toggle("hidden", desktop);
   };
   aplicar();
   window.addEventListener("resize", aplicar);
@@ -2613,6 +2768,9 @@ function irAdmin(pageId) {
   document.querySelectorAll("[data-anav]").forEach(b => {
     b.classList.toggle("active", b.dataset.anav === pageId);
   });
+  const enConfig = pageId === "aVendedores" || pageId === "aEquipos";
+  $("btnConfig").classList.toggle("active", enConfig);
+  document.querySelectorAll(".cfg-tabs button").forEach(b => b.classList.toggle("active", b.dataset.cfg === pageId));
 
   if (pageId === "aDashboard")   cargarDashboard();
   if (pageId === "aPendientes")  cargarPendientes();
@@ -2660,8 +2818,9 @@ function varChip(v) {
 
 async function cargarDashboard() {
   const mes = $("aMesSel").value || state.mesActualNombre;
-  const zonas = state.usuario ? (state.usuario.zonas || []) : [];
-  const claveLS = "dash_" + mes + "_" + (zonas.length ? zonas.slice().sort().join(",") : "todas");
+  const zonas = state.usuario ? _zonasDash() : [];
+  _pintarZonasDash();
+  const claveLS = "dash2_" + mes + "_" + (zonas.length ? zonas.slice().sort().join(",") : "todas");
   const reqId = ++state.dashReqId;
 
   // Mostrar al instante el último dashboard guardado en este equipo
@@ -2695,282 +2854,236 @@ function _avisoDashboard(visible) {
   el.classList.toggle("hidden", !visible);
 }
 
+// ============================================================
+// ADMIN - DASHBOARD v2.6
+// ============================================================
+// Todo sale de una sola llamada a obtenerAnalisis (por ciclo y zona) más la lista de
+// pendientes que ya carga el panel. Comisión = solo lo aprobado (así lo calcula el
+// backend); lo pendiente se informa aparte.
+const _ICO_ALERTA = '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>';
+
+function _zonasDash() {
+  const z = (state.usuario && state.usuario.zonas) || [];
+  return state.dashZona ? [state.dashZona] : z;
+}
+function elegirZonaDash(z) {
+  state.dashZona = z;
+  cargarDashboard();
+}
+function ordenarDash(o) {
+  state.dashOrden = o;
+  if (state.dashData) renderDashboard(state.dashData);
+}
+function _pintarZonasDash() {
+  const cont = $("dZonas");
+  const zonas = (state.usuario && state.usuario.zonas) || [];
+  if (zonas.length < 2) { cont.classList.add("hidden"); return; }
+  const ops = [["", "Todas"]].concat(zonas.map(z => [z, (ZONA_LABEL[z] || z).replace("Zona ", "")]));
+  cont.innerHTML = ops.map(([z, t]) =>
+    `<button type="button" class="${(state.dashZona || "") === z ? "active" : ""}" onclick="elegirZonaDash('${z}')">${escapeHtml(t)}</button>`).join("");
+  cont.classList.remove("hidden");
+}
+
+function _chipVar(v) {
+  const n = Number(v) || 0;
+  if (Math.abs(n) < 0.05) return '<span class="d-chip flat">= 0%</span>';
+  const t = Math.abs(n).toFixed(1).replace(".", ",");
+  return `<span class="d-chip ${n > 0 ? "up" : "down"}">${n > 0 ? "▲" : "▼"} ${t}%</span>`;
+}
+function _spark(vals, w, h, color) {
+  const xs = (vals || []).map(Number);
+  if (xs.length < 2) return "";
+  const mx = Math.max(...xs, 1);
+  const pts = xs.map((v, i) => [(i * (w - 4) / (xs.length - 1) + 2), (h - 3 - (v / mx) * (h - 8))]);
+  const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+  const last = pts[pts.length - 1];
+  return `<svg aria-hidden="true" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path d="${d}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3" fill="${color}"></circle></svg>`;
+}
+function _fechaDDMM(ddmmyyyy) { return String(ddmmyyyy || "").slice(0, 5); }
+function _diasDesde(ddmmyyyy) {
+  const m = String(ddmmyyyy || "").match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+  if (!m) return null;
+  const d = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  return Math.round((hoy - d) / 86400000);
+}
+
+// Pendientes de la lista ya cargada que caen en la zona elegida en el Dashboard.
+function _pendientesEnAlcance() {
+  const cache = state.pendientesAdminCache || [];
+  if (!state.dashZona) return cache;
+  const zonaDe = {};
+  (state.vendedores || []).forEach(v => { zonaDe[v.nombre] = v.zona; });
+  if (state.dashZona === "rgl") return cache.filter(p => p.planilla === "rgl");
+  return cache.filter(p => p.planilla !== "rgl" && zonaDe[String(p.datos[3] || "").trim()] === state.dashZona);
+}
+
 function renderDashboard(a) {
-  const vendSelPrevio = state.dash.vendSel;
-  state.dash.etiquetas = a.etiquetasMeses || [];
+  state.dashData = a;
+  _pintarZonasDash();
+  const mes = $("aMesSel").value || state.mesActualNombre;
+  const esActual = mes === state.mesActualNombre;
+  const ciclo = _cicloDatos(mes);
+  const zonas = _zonasDash();
+  const zonaTxt = zonas.map(z => ZONA_LABEL[z] || z).join(" y ");
+  let sub = `Comisiones de ${ciclo.mesAnio} · ventas del ${ciclo.rango}`;
+  if (esActual) {
+    const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    const dias = ciclo.hasta ? Math.round((ciclo.hasta - hoy) / 86400000) : 0;
+    sub += dias > 0 ? ` · cierra en ${dias} día${dias === 1 ? "" : "s"}` : " · cierra hoy";
+  } else sub += " · ciclo cerrado";
+  if (zonaTxt) sub += " · " + zonaTxt;
+  $("dSub").textContent = sub;
 
-  // --- Hero comisión ---
-  $("dHeroComision").textContent = fmtMoney(a.comisionTotal);
-  const vc = varChip(a.comisionVar);
-  const heroVar = $("dHeroVar");
-  heroVar.className = "var-chip " + vc.clase;
-  heroVar.textContent = vc.txt;
-
-  // Sparkline del hero: serie = suma de comisiones del equipo por mes
-  const serieEquipo = state.dash.etiquetas.map((_, idx) => {
-    let suma = 0;
-    for (const v in a.porVendedor) suma += (a.porVendedor[v].serie[idx] || 0);
-    return suma;
+  const porV = a.porVendedor || {};
+  const etiquetas = a.etiquetasMeses || [];
+  const serieEquipo = etiquetas.map((_, i) => {
+    let t = 0; for (const v in porV) t += Number((porV[v].serie || [])[i]) || 0; return t;
   });
-  $("dHeroSpark").innerHTML = sparklineSVG(serieEquipo, "#1e9cd7", 380, 46);
+  const mesAntTxt = _cicloDatos(_cicloMover(mes, -1)).mesAnio.split(" ")[0];
 
-  // --- Ventas / Pendientes ---
-  $("dVentas").textContent = a.ventas || 0;
-  const vv = varChip(a.ventasVar);
-  const dvv = $("dVentasVar");
-  dvv.className = "var-inline " + vv.inline;
-  dvv.textContent = vv.txt;
-  $("dPend").textContent = fmtMoney(a.totalPendientes || 0);
-
-  // Badge pendientes en sidebar/bottomnav
-  const numPendDB = $("adNumPend");
-  if (numPendDB) {
-    const cnt = a.pendientesCount || 0;
-    numPendDB.textContent = cnt;
-    numPendDB.classList.toggle("hidden", cnt === 0);
-  }
-
-  // --- KPIs mini ---
-  $("dTicket").textContent = fmtMoney(a.ticketPromedio);
-  const tv = varChip(a.ticketVar);
-  $("dTicketVar").innerHTML = '<span class="var-inline ' + tv.inline + '">' + tv.txt + '</span> vs mes ant.';
-  $("dFormaPagoTop").textContent = a.formaPagoTop || "—";
-  $("dFormaPagoPct").textContent = (a.formaPagoTopPct || 0) + "% de las ventas";
-  if (a.localidadTop) {
-    $("dLocalidadTop").textContent = a.localidadTop.localidad;
-    $("dLocalidadSub").textContent = fmtMoney(a.localidadTop.comision) + " · " + a.localidadTop.ventas + " ventas";
-  } else {
-    $("dLocalidadTop").textContent = "—";
-    $("dLocalidadSub").textContent = "sin datos";
-  }
-
-
-  // --- Tabla evolución del equipo ---
-  // Armar array ordenado por comisión desc
-  const vendArr = Object.keys(a.porVendedor).map(nombre => ({
-    nombre,
-    comision: a.porVendedor[nombre].comision,
-    ventas: a.porVendedor[nombre].ventas,
-    ticket: a.porVendedor[nombre].ticket,
-    variacion: a.porVendedor[nombre].variacion,
-    serie: a.porVendedor[nombre].serie
-  })).sort((x, y) => y.comision - x.comision);
-
-  state.dash.vendedores = vendArr;
-  state.dash.expandido = false;
-  renderTablaEquipo();
-
-  // Limpiar detalle
-  state.dash.vendSel = null;
-  $("dVendDetalle").innerHTML = '<div class="vd-empty">Seleccioná un vendedor en la tabla para ver su detalle</div>';
-
-  // --- Ranking de localidades ---
-  renderRankingLocalidades(a.rankingLocalidades || []);
-
-  // --- Charts de abajo ---
-  renderChartFormaPago(a.porFormaPago || {});
-  renderChartEquipos(a.porEquipo || {});
-  renderChartPlanes(a.porPlan || {});
-  renderChartVendedoresMonto(vendArr);
-
-  // Si había un vendedor abierto en el detalle y sigue en la lista, reabrirlo
-  if (vendSelPrevio && vendArr.some(v => v.nombre === vendSelPrevio)) verDetalleVendedor(vendSelPrevio);
-}
-
-function renderTablaEquipo() {
-  const cont = $("dTablaEquipo");
-  const arr = state.dash.vendedores;
-  if (!arr.length) {
-    cont.innerHTML = '<tr><td colspan="6" class="c" style="color:var(--text-mute);padding:20px">Sin ventas aprobadas este mes</td></tr>';
-    $("dVerTodos").classList.add("hidden");
-    return;
-  }
-  const medallas = ["oro", "plata", "bronce"];
-  const simbolos = ["①", "②", "③"];
-  const mostrar = state.dash.expandido ? arr : arr.slice(0, 4);
-
-  let html = "";
-  mostrar.forEach((v, i) => {
-    const vc = varChip(v.variacion);
-    const colorSpark = v.variacion >= 0 ? "#4ade80" : "#f87171";
-    const medalla = i < 3
-      ? '<span class="medalla ' + medallas[i] + '">' + simbolos[i] + '</span>'
-      : '';
-    const selClass = state.dash.vendSel === v.nombre ? " sel" : "";
-    html += '<tr class="' + selClass.trim() + '" onclick="verDetalleVendedor(\'' + v.nombre.replace(/'/g, "\\'") + '\')">' +
-      '<td>' + medalla + escapeHtml(v.nombre) + '</td>' +
-      '<td class="c">' + sparklineSVG(v.serie, colorSpark, 90, 20) + '</td>' +
-      '<td class="r">' + v.ventas + '</td>' +
-      '<td class="r">' + fmtMoney(v.ticket) + '</td>' +
-      '<td class="r com">' + fmtMoney(v.comision) + '</td>' +
-      '<td class="r"><span class="var-inline ' + vc.inline + '">' + vc.txt + '</span></td>' +
-      '</tr>';
-  });
-  cont.innerHTML = html;
-
-  // Botón ver todos
-  const vt = $("dVerTodos");
-  if (arr.length > 4) {
-    vt.classList.remove("hidden");
-    vt.textContent = state.dash.expandido
-      ? "▲ ver menos"
-      : "+ " + (arr.length - 4) + " vendedores · ver todos →";
-  } else {
-    vt.classList.add("hidden");
-  }
-}
-
-function toggleVerTodosVendedores() {
-  state.dash.expandido = !state.dash.expandido;
-  renderTablaEquipo();
-}
-
-function verDetalleVendedor(nombre) {
-  const v = state.dash.vendedores.find(x => x.nombre === nombre);
-  if (!v) return;
-  state.dash.vendSel = nombre;
-  renderTablaEquipo(); // para resaltar la fila
-
-  const iniciales = nombre.split(" ").map(p => p.charAt(0)).join("").substring(0, 2).toUpperCase();
-  const colorSpark = v.variacion >= 0 ? "#4ade80" : "#f87171";
-  const vc = varChip(v.variacion);
-
-  // Mejor mes de la serie
-  let mejorIdx = 0, mejorVal = -1;
-  v.serie.forEach((val, i) => { if (val > mejorVal) { mejorVal = val; mejorIdx = i; } });
-  const mejorMes = state.dash.etiquetas[mejorIdx] || "—";
-
-  $("dVendDetalle").innerHTML =
-    '<div class="vd-head">' +
-      '<div style="display:flex;align-items:center;gap:10px">' +
-        '<div class="vd-avatar">' + iniciales + '</div>' +
-        '<div>' +
-          '<div style="font-size:13px;font-weight:600;color:#fff">' + escapeHtml(nombre) + '</div>' +
-          '<div style="font-size:10px;color:var(--text-dim)">comisión ' +
-            '<span class="var-inline ' + vc.inline + '">' + vc.txt + '</span> vs mes anterior</div>' +
-        '</div>' +
-      '</div>' +
-      '<div style="font-size:10px;color:var(--text-mute)">mejor mes: <span style="color:#4ade80">' + mejorMes + '</span></div>' +
-    '</div>' +
-    '<div class="vd-kpis">' +
-      '<div><div class="l">Comisión mes</div><div class="v" style="color:var(--accent)">' + fmtMoney(v.comision) + '</div></div>' +
-      '<div><div class="l">Ventas</div><div class="v" style="color:#fff">' + v.ventas + '</div></div>' +
-      '<div><div class="l">Ticket prom.</div><div class="v" style="color:#fff">' + fmtMoney(v.ticket) + '</div></div>' +
-    '</div>' +
-    '<div>' + sparklineGrande(v.serie, state.dash.etiquetas) + '</div>';
-}
-
-// Sparkline grande para la card de detalle (con ejes y etiquetas)
-function sparklineGrande(serie, etiquetas) {
-  const w = 600, h = 120, padL = 40, padB = 22, padT = 12;
-  if (!serie || !serie.length) return "";
-  const max = Math.max(...serie, 1);
-  const innerW = w - padL - 10;
-  const innerH = h - padB - padT;
-  const pts = serie.map((val, i) => {
-    const x = padL + (i * innerW) / Math.max(serie.length - 1, 1);
-    const y = padT + innerH - (val / max) * innerH;
-    return { x, y, val };
-  });
-  const linea = pts.map(p => p.x.toFixed(1) + "," + p.y.toFixed(1)).join(" ");
-  const area = padL + "," + (padT + innerH) + " " + linea + " " + pts[pts.length - 1].x.toFixed(1) + "," + (padT + innerH);
-
-  let circulos = "", labels = "";
-  pts.forEach((p, i) => {
-    const ultimo = i === pts.length - 1;
-    circulos += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (ultimo ? 4 : 2.5) + '" fill="#1e9cd7"' + (ultimo ? ' stroke="#fff" stroke-width="1.5"' : '') + '/>';
-    const et = etiquetas[i] || "";
-    labels += '<text x="' + p.x.toFixed(1) + '" y="' + (h - 6) + '" fill="' + (ultimo ? '#1e9cd7' : 'var(--text-mute)') + '" font-size="9" text-anchor="middle">' + et + '</text>';
+  // --- Pendientes en alcance (lista del panel) ---
+  const pendAlc = _pendientesEnAlcance();
+  const pendPorVend = {};
+  let pendMasVieja = null;
+  pendAlc.forEach(p => {
+    const vend = String(p.datos[3] || "").trim();
+    pendPorVend[vend] = (pendPorVend[vend] || 0) + 1;
+    const f = String(p.datos[0] || "");
+    if (_fechaOrden(f) && (!pendMasVieja || _fechaOrden(f) < _fechaOrden(pendMasVieja))) pendMasVieja = f;
   });
 
-  return '<svg width="100%" viewBox="0 0 ' + w + ' ' + h + '" style="height:110px">' +
-    '<defs><linearGradient id="vdGrad" x1="0" y1="0" x2="0" y2="1">' +
-    '<stop offset="0%" stop-color="#1e9cd7" stop-opacity="0.3"/>' +
-    '<stop offset="100%" stop-color="#1e9cd7" stop-opacity="0"/></linearGradient></defs>' +
-    '<line x1="' + padL + '" y1="' + (padT + innerH) + '" x2="' + (w - 10) + '" y2="' + (padT + innerH) + '" stroke="rgba(255,255,255,.08)" stroke-width="0.5"/>' +
-    '<polygon points="' + area + '" fill="url(#vdGrad)"/>' +
-    '<polyline points="' + linea + '" fill="none" stroke="#1e9cd7" stroke-width="2.5"/>' +
-    circulos + labels + '</svg>';
-}
+  // --- KPIs ---
+  const k = (t, chip, valor, spark, s, cls) => `<div class="vcard d-kpi">
+      <div class="t"><span>${t}</span>${chip || ""}</div>
+      <div class="v"><b class="num ${cls || ""}">${valor}</b>${spark || ""}</div>
+      <div class="s">${s}</div>
+    </div>`;
+  $("dKpis").innerHTML =
+    k("Comisiones aprobadas", _chipVar(a.comisionVar), fmtMoneyDec(a.comisionTotal), _spark(serieEquipo, 110, 32, "#1976d2"),
+      `+ ${fmtMoneyDec(a.totalPendientes || 0)} pendientes de aprobación · vs ${mesAntTxt}`) +
+    k("Ventas aprobadas", _chipVar(a.ventasVar), String(a.ventas || 0), "",
+      esActual ? `ciclo en curso · comparado con ${mesAntTxt} completo` : `vs ${mesAntTxt}`) +
+    k("Ticket promedio", _chipVar(a.ticketVar), fmtMoney(a.ticketPromedio || 0), "", "precio promedio de las ventas aprobadas") +
+    k("Pendientes por revisar", "", String(a.pendientesCount || 0), "",
+      (pendMasVieja ? `la más antigua es del ${_fechaDDMM(pendMasVieja)} · ` : "") +
+      `<button class="vi-link" onclick="irAdmin('aPendientes')">Revisar →</button>`, (a.pendientesCount || 0) ? "warn" : "");
 
-function renderRankingLocalidades(ranking) {
-  const cont = $("dRankingLoc");
-  if (!ranking.length) {
-    cont.innerHTML = '<div class="vd-empty" style="grid-column:1/-1">Sin datos de localidades</div>';
-    return;
-  }
-  const simbolos = ["①", "②", "③"];
-  const colores = ["#f0993f", "#c0c0c0", "#b4855a"];
-  const top = ranking.slice(0, 3);
-  let html = "";
-  top.forEach((l, i) => {
-    html += '<div class="loc-card' + (i === 0 ? ' top' : '') + '">' +
-      '<span class="n"><span style="color:' + colores[i] + '">' + simbolos[i] + '</span> ' + escapeHtml(l.localidad) + '</span>' +
-      '<div class="m' + (i === 0 ? ' accent' : '') + '">' + fmtMoney(l.comision) + '</div>' +
-      '<div class="s">' + l.ventas + ' ventas</div></div>';
+  // --- Evolución (barras) ---
+  const mx = Math.max(...serieEquipo, 1);
+  $("dEvol").innerHTML = `<div class="d-h"><h2>Evolución de comisiones aprobadas</h2><span>últimos ${etiquetas.length} ciclos${esActual ? " · el último sigue abierto" : ""}</span></div>
+    <div class="d-bars">${serieEquipo.map((v, i) => {
+      const ult = i === serieEquipo.length - 1;
+      return `<div class="d-bar${ult && esActual ? " actual" : ""}" title="${escapeHtml(etiquetas[i])}: ${fmtMoneyDec(v)}">
+        <span class="val num">$${Math.round(v / 1000).toLocaleString("es-AR")}k</span>
+        <div class="col" style="height:${Math.round(v / mx * 160)}px"></div>
+        <span class="lab">${escapeHtml(etiquetas[i])}</span></div>`;
+    }).join("")}</div>`;
+
+  // --- Vendedores (agrupados por zona, orden por comisión o ventas aprobadas) ---
+  const activos = {};
+  (state.vendedores || []).forEach(v => { activos[v.nombre] = v; });
+  const filas = {};
+  for (const n in porV) filas[n] = { n, ...porV[n] };
+  // Vendedores activos de las zonas en pantalla sin ventas en el ciclo: se muestran en 0
+  (state.vendedores || []).forEach(v => {
+    if (zonas.includes(v.zona) && !filas[v.nombre]) filas[v.nombre] = { n: v.nombre, comision: 0, ventas: 0, ticket: 0, variacion: 0, serie: [] };
   });
-  const resto = ranking.length - 3;
-  if (resto > 0) {
-    html += '<div class="loc-card"><span class="n" style="color:var(--text-dim)">+ ' + resto + ' localidad(es)</span>' +
-      '<div class="s" style="margin-top:6px">en el ranking</div></div>';
-  }
-  cont.innerHTML = html;
-}
-
-// Chart de comisiones por vendedor (recibe el array ya armado)
-// ============================================================
-// BARRAS CSS (reemplazan a Chart.js) — estilo editorial
-// ============================================================
-
-// Helper genérico: dibuja barras a partir de un objeto {label: valor}
-// claseFill: clase de color de la barra (vacío=accent, "ok", "soft")
-function pintarBarras(contId, data, opts) {
-  opts = opts || {};
-  const cont = $(contId);
-  if (!cont) return;
-  const claseFill = opts.claseFill || "";
-  const esMoneda = opts.moneda || false;
-
-  const entradas = Object.keys(data).map(k => ({ k, v: Number(data[k]) || 0 }))
-    .sort((a, b) => b.v - a.v)
-    .slice(0, opts.limite || 6);
-
-  if (!entradas.length) {
-    cont.innerHTML = '<div style="color:var(--text-mute);font-size:12px;padding:8px 0">Sin datos</div>';
-    return;
-  }
-  const max = Math.max(...entradas.map(e => e.v), 1);
-
-  let html = "";
-  entradas.forEach((e, i) => {
-    const pct = Math.round((e.v / max) * 100);
-    // Las dos primeras barras con color fuerte, el resto suave
-    const cls = i < 2 ? claseFill : (claseFill === "ok" ? "ok" : "soft");
-    const valorTxt = esMoneda ? fmtMoney(e.v) : e.v;
-    html += '<div class="bar-row">' +
-      '<div class="top"><span>' + escapeHtml(e.k) + '</span><span class="q">' + valorTxt + '</span></div>' +
-      '<div class="bar-track"><div class="bar-fill ' + cls + '" style="width:' + pct + '%"></div></div>' +
-      '</div>';
+  const orden = state.dashOrden === "ventas" ? "ventas" : "comision";
+  const cmp = (x, y) => orden === "ventas"
+    ? (y.ventas - x.ventas) || (y.comision - x.comision)
+    : (y.comision - x.comision) || (y.ventas - x.ventas);
+  const lista = Object.values(filas).filter(f => activos[f.n] || f.comision > 0 || f.ventas > 0);
+  const grupos = [];
+  const enZona = (f, z) => activos[f.n] && activos[f.n].zona === z;
+  if (zonas.length > 1) zonas.forEach(z => grupos.push({ titulo: ZONA_LABEL[z] || z, filas: lista.filter(f => enZona(f, z)).sort(cmp) }));
+  else grupos.push({ titulo: "", filas: lista.filter(f => enZona(f, zonas[0])).sort(cmp) });
+  // Activos de otra zona que vendieron en una localidad de las zonas en pantalla
+  const otraZona = lista.filter(f => activos[f.n] && !zonas.includes(activos[f.n].zona)).sort(cmp);
+  if (otraZona.length) grupos.push({ titulo: "De otras zonas · vendieron en localidades de esta zona", filas: otraZona, baja: true });
+  const bajas = lista.filter(f => !activos[f.n]).sort(cmp);
+  if (bajas.length) grupos.push({ titulo: "Dados de baja · cobran cuotas anteriores", filas: bajas, baja: true });
+  // Con una sola zona y sin título, el primer grupo no lleva encabezado; los demás sí
+  let tb = "";
+  grupos.forEach(g => {
+    if (!g.filas.length) return;
+    if (g.titulo) tb += `<tr class="grupo"><td colspan="8">${escapeHtml(g.titulo)}</td></tr>`;
+    g.filas.forEach((f, i) => {
+      const act = activos[f.n];
+      const pe = pendPorVend[f.n] || 0;
+      tb += `<tr class="${g.baja ? "baja" : ""}">
+        <td class="pos">${g.baja ? "" : (i + 1) + "°"}</td>
+        <td><b style="font-weight:600">${escapeHtml(f.n)}</b>${act ? `<div class="sub">${escapeHtml(act.localidad || "")}${zonas.includes(act.zona) ? "" : " · " + escapeHtml(ZONA_LABEL[act.zona] || act.zona)}</div>` : '<div><span class="d-tag">Dado de baja</span></div>'}</td>
+        <td>${_spark(f.serie, 86, 24, act ? "#1976d2" : "#a0a0a0")}</td>
+        <td class="c num">${f.ventas || 0}</td>
+        <td class="c">${pe ? `<span class="d-pend">${pe}</span>` : '<span style="color:var(--text-mute)">—</span>'}</td>
+        <td class="r num">${f.ticket ? fmtMoney(f.ticket) : "—"}</td>
+        <td class="r num" style="font-weight:700">${fmtMoneyDec(f.comision)}</td>
+        <td class="r">${_chipVar(f.variacion)}</td>
+      </tr>`;
+    });
   });
-  cont.innerHTML = html;
+  $("dVendedores").innerHTML = `<div class="d-h"><h2>Vendedores${zonas.length > 1 ? " por zona" : ""}</h2>
+      <div class="d-seg" role="group" aria-label="Ordenar por">
+        <button type="button" class="${orden === "comision" ? "active" : ""}" onclick="ordenarDash('comision')">Por comisión</button>
+        <button type="button" class="${orden === "ventas" ? "active" : ""}" onclick="ordenarDash('ventas')">Por ventas aprobadas</button>
+      </div></div>
+    <div style="overflow-x:auto;margin-top:12px"><table class="d-tabla">
+      <thead><tr><th></th><th>Vendedor</th><th>${etiquetas.length} ciclos</th><th class="c">Aprobadas</th><th class="c">Pend.</th><th class="r">Ticket</th><th class="r">Comisión</th><th class="r">vs ${escapeHtml(mesAntTxt)}</th></tr></thead>
+      <tbody>${tb || '<tr><td colspan="8" class="d-empty">Sin datos para este ciclo</td></tr>'}</tbody></table></div>`;
+
+  // --- Para mirar (avisos calculados) ---
+  const al = [];
+  if (pendAlc.length) {
+    const d = _diasDesde(pendMasVieja);
+    al.push(["warn", `${pendAlc.length} pendiente${pendAlc.length === 1 ? "" : "s"} sin revisar`,
+      pendMasVieja ? `la más antigua es del ${_fechaDDMM(pendMasVieja)}${d !== null && d > 0 ? ` (hace ${d} día${d === 1 ? "" : "s"})` : ""}` : ""]);
+  }
+  const sinVentas = (state.vendedores || []).filter(v => zonas.includes(v.zona) && !((porV[v.nombre] || {}).ventas > 0)).map(v => v.nombre);
+  if (sinVentas.length) al.push(["warn", `Sin ventas aprobadas en el ciclo: ${sinVentas.length}`, sinVentas.join(", ")]);
+  if (!esActual) {
+    const caidas = Object.values(filas).filter(f => activos[f.n] && f.variacion <= -40).sort((x, y) => x.variacion - y.variacion);
+    if (caidas.length) al.push(["err", `Bajaron más de 40% contra ${mesAntTxt}`, caidas.map(f => `${f.n} (${String(f.variacion).replace(".", ",")}%)`).join(", ")]);
+  }
+  const bajasCobrando = Object.values(filas).filter(f => !activos[f.n] && f.comision > 0).map(f => f.n);
+  if (bajasCobrando.length) al.push(["info", `Dados de baja que siguen cobrando cuotas: ${bajasCobrando.length}`, bajasCobrando.join(", ")]);
+  $("dAlertas").innerHTML = `<div class="d-h"><h2>Para mirar</h2></div>` + (al.length
+    ? al.map(([c, t, s]) => `<div class="d-alerta ${c}"><span class="i">${_ICO_ALERTA}</span><div><b>${escapeHtml(t)}</b><span>${escapeHtml(s)}</span></div></div>`).join("")
+    : '<div class="d-empty">Nada para destacar en este ciclo.</div>');
+
+  // --- Localidades ---
+  const locs = (a.rankingLocalidades || []).slice().sort((x, y) => (y.ventas - x.ventas) || (y.comision - x.comision));
+  const mxL = Math.max(...locs.map(l => l.ventas), 1);
+  $("dLocs").innerHTML = `<div class="d-h"><h2>Ventas aprobadas por localidad</h2></div>` + (locs.length
+    ? locs.map(l => `<div class="d-hbar"><span>${escapeHtml(l.localidad)}</span><div class="tr"><div class="fi" style="width:${Math.round(l.ventas / mxL * 100)}%"></div></div><b class="num">${l.ventas}</b></div>`).join("")
+    : '<div class="d-empty">Sin ventas aprobadas.</div>');
+
+  // --- Forma de pago ---
+  const fp = Object.entries(a.porFormaPago || {}).sort((x, y) => y[1] - x[1]);
+  const totFP = fp.reduce((t, e) => t + e[1], 0);
+  const colFP = ["#1976d2", "#ff9800", "#9c27b0", "#2e7d32"];
+  $("dFormaPago").innerHTML = `<div class="d-h"><h2>Forma de pago</h2></div>` + (totFP
+    ? `<div class="d-fp">${fp.map((e, i) => `<div style="width:${(e[1] / totFP * 100).toFixed(1)}%;background:${colFP[i % 4]}"></div>`).join("")}</div>
+       <div class="d-fp-leg">${fp.map((e, i) => `<span><b style="color:${colFP[i % 4]}">●</b> ${escapeHtml(e[0])} · ${e[1]} (${Math.round(e[1] / totFP * 100)}%)</span>`).join("")}</div>`
+    : '<div class="d-empty">Sin ventas aprobadas.</div>');
+
+  // --- Productos más vendidos (equipos + planes) ---
+  const prods = Object.entries(Object.assign({}, a.porEquipo || {}, a.porPlan || {})).sort((x, y) => y[1] - x[1]).slice(0, 6);
+  const mxP = Math.max(...prods.map(p => p[1]), 1);
+  $("dProductos").innerHTML = `<div class="d-h"><h2>Productos más vendidos</h2></div>` + (prods.length
+    ? prods.map(p => `<div class="d-hbar prod"><div class="nm"><span>${escapeHtml(p[0])}</span><div class="tr"><div class="fi" style="width:${Math.round(p[1] / mxP * 100)}%"></div></div></div><b class="num">${p[1]}</b></div>`).join("")
+    : '<div class="d-empty">Sin ventas aprobadas.</div>');
+
+  // Contador de pendientes en la barra (del análisis si todavía no llegó la lista)
+  if (!state.pendientesAdminCache) _pintarContadorPend(a.pendientesCount || 0);
 }
 
-function renderChartFormaPago(data) {
-  pintarBarras("barFormaPago", data, { claseFill: "" });
+function _pintarContadorPend(n) {
+  const el = $("adNumPend");
+  if (!el) return;
+  el.textContent = n;
+  el.classList.toggle("hidden", !n);
 }
-function renderChartEquipos(data) {
-  pintarBarras("barEquipos", data, { claseFill: "" });
-}
-function renderChartPlanes(data) {
-  pintarBarras("barPlanes", data, { claseFill: "ok" });
-}
-function renderChartVendedoresMonto(vendArr) {
-  // vendArr es un array [{nombre, comision,...}]; lo paso a objeto {nombre: comision}
-  const data = {};
-  vendArr.forEach(v => { data[v.nombre] = v.comision; });
-  pintarBarras("barVendedores", data, { claseFill: "", moneda: true });
-}
-
 
 // ============================================================
 // RANKING TOP 5 (inicio del vendedor) — este mes vs anterior
@@ -3058,13 +3171,8 @@ async function cargarPendientes() {
   const params = { zonas: state.usuario ? state.usuario.zonas : [] };
   if (fechaDesde && fechaHasta) { params.fechaDesde = fechaDesde; params.fechaHasta = fechaHasta; }
   const r = await api("obtenerPendientes", params);
-  const numPendLP = $("adNumPend");
-  if (numPendLP) {
-    const cnt = r.ok && r.ventas ? r.ventas.length : 0;
-    numPendLP.textContent = cnt;
-    numPendLP.classList.toggle("hidden", cnt === 0);
-  }
-  if (!r.ok) { cont.innerHTML = '<div class="empty">Error</div>'; return; }
+  if (!r.ok) { cont.innerHTML = '<div class="vr-empty">Error cargando pendientes: ' + escapeHtml(r.error || "") + '</div>'; return; }
+  _pintarContadorPend((r.ventas || []).length);
 
   state.pendientesAdminCache = r.ventas || [];
 
@@ -3080,70 +3188,118 @@ async function cargarPendientes() {
     });
     locFil.value = "";
   }
+  const vendFil = $("apVendedorFil");
+  if (vendFil) {
+    const previo = vendFil.value;
+    vendFil.innerHTML = '<option value="">Todos los vendedores</option>';
+    [...new Set(state.pendientesAdminCache.map(v => String(v.datos[3] || "").trim()).filter(Boolean))].sort().forEach(n => {
+      const o = document.createElement("option"); o.value = n; o.textContent = n; vendFil.appendChild(o);
+    });
+    vendFil.value = previo && [...vendFil.options].some(o => o.value === previo) ? previo : "";
+  }
 
   filtrarYRenderPendientes();
+  // El Dashboard usa esta lista para "pendientes por vendedor" y la más antigua
+  if (state.dashData) renderDashboard(state.dashData);
 }
 
 function filtrarYRenderPendientes() {
   const cont = $("aListaPendientes");
-  const localidadFil = ($("apLocalidadFil") || {}).value || "";
   const cache = state.pendientesAdminCache || [];
+  const q = (($("apBuscar") || {}).value || "").trim().toLowerCase();
+  const locFil = ($("apLocalidadFil") || {}).value || "";
+  const vendFil = ($("apVendedorFil") || {}).value || "";
+  $("apCount").textContent = cache.length ? String(cache.length) : "";
 
   if (!cache.length) {
-    cont.innerHTML = '<div class="empty"><span class="icon">✅</span>Sin pendientes</div>';
+    cont.innerHTML = '<div class="vr-empty">✓ No hay ventas pendientes en este rango de fechas</div>';
+    state.pendientesAdminRows = [];
     return;
   }
+
+  // Posibles duplicados dentro de la lista: mismo N° de ticket y producto, o mismo
+  // cliente y producto (se calcula acá, sin consultar al backend).
+  const nroTicket = d => { const m = String(d[16] || "").match(/\/tickets\/ver\/(\d+)/i); return m ? m[1] : ""; };
+  const nroCliente = d => { const s = String(d[4] || "").trim(); const m = s.match(/^\((\d+)\)/); return m ? m[1] : (/^\d+$/.test(s) ? s : ""); };
+  const cuenta = {};
+  const claves = d => {
+    const out = [];
+    const prod = String(d[5] || "").trim();
+    if (nroTicket(d)) out.push("t" + nroTicket(d) + "|" + prod);
+    if (nroCliente(d)) out.push("c" + nroCliente(d) + "|" + prod);
+    return out;
+  };
+  cache.forEach(v => claves(v.datos).forEach(k => { cuenta[k] = (cuenta[k] || 0) + 1; }));
+  const dupDe = d => {
+    for (const k of claves(d)) if (cuenta[k] > 1) return k[0] === "t" ? "Mismo ticket y producto" : "Mismo cliente y producto";
+    return "";
+  };
 
   const filas = cache
-    .map((v, idx) => ({ v, idx }))
-    .filter(({v}) => !localidadFil || String(v.datos[2] || "").trim() === localidadFil);
+    .filter(v => !locFil || String(v.datos[2] || "").trim() === locFil)
+    .filter(v => !vendFil || String(v.datos[3] || "").trim() === vendFil)
+    .filter(v => !q || (String(v.datos[3] || "") + " " + String(v.datos[4] || "")).toLowerCase().includes(q))
+    .sort((x, y) => _fechaOrden(y.datos[0]) - _fechaOrden(x.datos[0]));
+  state.pendientesAdminRows = filas;
 
   if (!filas.length) {
-    cont.innerHTML = '<div class="empty"><span class="icon">📭</span>Sin resultados</div>';
+    cont.innerHTML = '<div class="vr-empty">Sin resultados para esos filtros</div>';
     return;
   }
 
-  state.pendientesAdminRows = filas.map(({v}) => v);
-
-  let html = "";
-  filas.forEach(({v}, idx) => {
+  let html = `<table class="vr-tabla"><thead><tr>
+      <th>Fecha</th><th>Vendedor</th><th>Cliente</th><th>Producto</th><th class="r">Comisión total</th><th class="r">Acciones</th>
+    </tr></thead><tbody>`;
+  filas.forEach((v, idx) => {
     const d = v.datos;
+    const cli = _clienteNombreNro(d[4]);
+    const abierta = state.apAbierta === String(d[17] || (v.planilla + v.mes + v.fila));
+    const dup = dupDe(d);
+    const link = /^https?:\/\//i.test(String(d[16] || "")) ? d[16] : "";
     const idv = escapeHtml(String(d[17] || ""));
-    const alertaHtml = v.alertaTicket
-      ? `<span class="badge-alerta" onclick="mostrarAlertaTicket(${idx})">⚠ Ticket repetido</span>`
-      : "";
-    html += `
-      <div class="venta-card pendiente">
-        <div class="vc-top">
-          <div>
-            <div class="vc-equipo">${d[5]} — ${d[3]}</div>
-            <div class="vc-fecha">${d[0]} · ${d[2] || "—"}</div>
+    html += `<tr class="fila${abierta ? " abierta" : ""}" onclick="togglePendienteAdmin(${idx})">
+      <td class="num">${escapeHtml(_fechaDDMM(d[0]))}</td>
+      <td><b style="font-weight:600">${escapeHtml(d[3])}</b><div class="vr-sub">${escapeHtml(d[2] || "—")}</div></td>
+      <td>${escapeHtml(cli.nombre)}${cli.nro && cli.nro !== cli.nombre ? `<div class="vr-sub">${escapeHtml(cli.nro)}</div>` : ""}
+        ${dup ? `<div><span class="ap-dup">${_ICO_ALERTA}${dup}</span></div>` : ""}
+        ${v.alertaTicket ? `<div><button class="ap-dup" onclick="event.stopPropagation();mostrarAlertaTicket(${idx})">${_ICO_ALERTA}Ticket repetido</button></div>` : ""}</td>
+      <td>${escapeHtml(d[5])}<div class="vr-sub">${escapeHtml(d[7] || "")}</div></td>
+      <td class="r num" style="font-weight:600">${fmtMoneyDec(d[10])}</td>
+      <td><div class="vr-acc">
+        ${link ? `<a class="vr-btn tk" href="${escapeHtml(link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${_ICO_TICKET}Ticket</a>` : `<span class="vr-btn tk off">${_ICO_TICKET}Ticket</span>`}
+        <button class="vr-btn el" onclick="event.stopPropagation();rechazarVenta(${v.fila}, '${v.mes}', '${v.planilla}', '${idv}')">✕ Rechazar</button>
+        <button class="vr-btn ok" onclick="event.stopPropagation();aprobarVenta(${v.fila}, '${v.mes}', '${v.planilla}', '${idv}')">✓ Aprobar</button>
+      </div></td>
+    </tr>`;
+    if (abierta) {
+      const m = String(d[8] || "").match(/^(\d+)\/(\d+)$/);
+      const n = m ? Number(m[2]) : 1;
+      let cuotas = "";
+      for (let j = 1; j <= n; j++) {
+        cuotas += `<div class="${j === 1 ? "esta" : ""}"><b>${j} de ${n}</b> · ${escapeHtml(_cicloDatos(_cicloMover(v.mes, j - 1)).mesAnio)}<div class="num">${fmtMoneyDec(d[9])}</div></div>`;
+      }
+      html += `<tr class="det"><td colspan="6" style="padding:0 14px 16px"><div class="vr-det">
+        <div class="cuotas"><div class="lbl">Cuotas de esta venta · comisión total <span class="num" style="color:var(--ink)">${fmtMoneyDec(d[10])}</span></div><div class="vr-cuotas">${cuotas}</div></div>
+        <div class="info">
+          <span>${escapeHtml(d[0])} · ${escapeHtml(d[2] || "—")}</span>
+          <span>${escapeHtml(d[7] || "")} · precio ${fmtMoneyDec(d[6])}</span>
+          <div class="acc">
+            <button class="vr-btn ed" onclick="event.stopPropagation();editarVentaAdmin(${idx},'pendientes')">${_ICO_EDITAR}Editar</button>
+            <button class="vr-btn el" onclick="event.stopPropagation();eliminarVentaAdmin(this,${v.fila},'${v.mes}','pendientes','${v.planilla}','${idv}')">${_ICO_ELIMINAR}Eliminar</button>
           </div>
-          <span class="estado-badge pendiente">Pendiente</span>
-        </div>
-        ${alertaHtml}
-        <div class="vc-meta">
-          <span>Cliente: <strong>${d[4] || "—"}</strong></span>
-          <span>Forma: <strong>${d[7]}</strong></span>
-          <span>Precio: <strong>${fmtMoney(d[6])}</strong></span>
-          <span>Cuotas: <strong>${(d[8] || "").split("/")[1] || 1}</strong></span>
-        </div>
-        <div class="vc-link">🔗 <a href="${d[16]}" target="_blank">${d[16]}</a></div>
-        <div class="vc-foot">
-          <div>
-            <div class="vc-cuota">Comisión total</div>
-            <div class="vc-comision">${fmtMoney(d[10])}</div>
-          </div>
-          <div class="vc-actions">
-            <button class="btn btn-secondary btn-sm" onclick="editarVentaAdmin(${idx},'pendientes')">Editar</button>
-            <button class="btn btn-danger btn-sm" onclick="eliminarVentaAdmin(this,${v.fila},'${v.mes}','pendientes','${v.planilla}','${idv}')">Borrar</button>
-            <button class="btn btn-danger btn-sm" onclick='rechazarVenta(${v.fila}, "${v.mes}", "${v.planilla}", "${idv}")'>Rechazar</button>
-            <button class="btn btn-success btn-sm" onclick='aprobarVenta(${v.fila}, "${v.mes}", "${v.planilla}", "${idv}")'>Aprobar</button>
-          </div>
-        </div>
-      </div>`;
+        </div></div></td></tr>`;
+    }
   });
+  html += `</tbody></table><div class="vr-empty" style="padding:12px 16px;text-align:left;font-size:13px">${filas.length} de ${cache.length} · tocá una fila para ver cuotas, precio, editar o eliminar</div>`;
   cont.innerHTML = html;
+}
+
+function togglePendienteAdmin(i) {
+  const v = (state.pendientesAdminRows || [])[i];
+  if (!v) return;
+  const k = String(v.datos[17] || (v.planilla + v.mes + v.fila));
+  state.apAbierta = state.apAbierta === k ? "" : k;
+  filtrarYRenderPendientes();
 }
 
 // Detalle del badge "⚠ Ticket repetido" de una pendiente (idx = índice en
@@ -3510,13 +3666,85 @@ function abrirModalEquipo(equipo) {
 // ADMIN - VENDEDORES
 // ============================================================
 async function cargarVendedoresAdmin() {
-  const r = await api("obtenerVendedores");
+  // incluirBajas lo entiende el backend v2.3.1+; uno anterior lo ignora y devuelve solo activos
+  // (sin incluyeBajas), y entonces no se muestra el selector Activos / Dados de baja.
+  const r = await api("obtenerVendedores", { incluirBajas: true });
   const cont = $("aListaVendedores");
   if (!r.ok) {
     cont.innerHTML = '<div class="empty">Error: ' + escapeHtml(r.error || "") + '</div>';
     return;
   }
-  state.vendedores = r.vendedores || [];
+  const todos = r.vendedores || [];
+  state.usrConBajas = !!r.incluyeBajas;
+  state.vendedores = todos.filter(v => v.activo !== false);
+  state.vendedoresBaja = state.usrConBajas
+    ? todos.filter(v => v.activo === false).sort((a, b) => String(a.nombre).localeCompare(String(b.nombre), "es"))
+    : [];
+  if (!state.usrConBajas) state.usrVista = "activos";
+  renderUsuariosAdmin();
+}
+
+function verUsuarios(vista) {
+  state.usrVista = vista;
+  renderUsuariosAdmin();
+}
+
+function _zonaTxtUsuario(v) {
+  return v.zonas && v.zonas.length ? v.zonas.map(z => (ZONA_LABEL[z] || z).replace("Zona ", "")).join(", ") : "—";
+}
+
+function renderUsuariosAdmin() {
+  const cont = $("aListaVendedores");
+  const seg = $("usrVista");
+  const vista = state.usrVista === "bajas" && state.usrConBajas ? "bajas" : "activos";
+  seg.classList.toggle("hidden", !state.usrConBajas);
+  if (state.usrConBajas) {
+    seg.innerHTML =
+      '<button role="tab" class="' + (vista === "activos" ? "active" : "") + '" onclick="verUsuarios(\'activos\')">Activos · ' + state.vendedores.length + '</button>' +
+      '<button role="tab" class="' + (vista === "bajas" ? "active" : "") + '" onclick="verUsuarios(\'bajas\')">Dados de baja · ' + state.vendedoresBaja.length + '</button>';
+  }
+
+  if (vista === "bajas") {
+    const lista = state.vendedoresBaja;
+    if (!lista.length) {
+      cont.innerHTML = '<div class="empty"><span class="icon">👤</span>No hay usuarios dados de baja</div>';
+      return;
+    }
+    const nota = '<p class="usr-baja-nota">No pueden iniciar sesión. Al reactivar vuelven a entrar con su PIN de siempre y siguen con su historial de ventas.</p>';
+    if (window.innerWidth >= 1024) {
+      let html = nota + '<div style="overflow-x:auto"><table><thead><tr>' +
+        '<th>Nombre</th><th>Localidad</th><th>Zona</th><th>Rol</th><th style="text-align:right">Acciones</th>' +
+        '</tr></thead><tbody>';
+      lista.forEach((v, idx) => {
+        html += '<tr class="usr-baja">' +
+          '<td><strong>' + escapeHtml(v.nombre) + '</strong></td>' +
+          '<td>' + escapeHtml(v.localidad || "—") + '</td>' +
+          '<td>' + escapeHtml(_zonaTxtUsuario(v)) + '</td>' +
+          '<td><span class="rol-badge ' + escapeHtml(v.rol) + '">' + escapeHtml(v.rol) + '</span></td>' +
+          '<td style="text-align:right;white-space:nowrap"><span class="vr-acc">' +
+            '<button class="vr-btn tk" onclick="verHistorialUsuario(' + idx + ')">Ver historial</button>' +
+            '<button class="vr-btn ed" onclick="reactivarVendedor(' + idx + ')">Reactivar</button>' +
+          '</span></td></tr>';
+      });
+      cont.innerHTML = html + '</tbody></table></div>';
+    } else {
+      let html = nota;
+      lista.forEach((v, idx) => {
+        html += '<div class="venta-card usr-baja">' +
+          '<div class="vc-top"><div>' +
+            '<div class="vc-equipo">' + escapeHtml(v.nombre) + ' <span class="rol-badge ' + escapeHtml(v.rol) + '">' + escapeHtml(v.rol) + '</span></div>' +
+            '<div class="vc-fecha">' + escapeHtml(v.localidad || "—") + ' · ' + escapeHtml(_zonaTxtUsuario(v)) + '</div>' +
+          '</div></div>' +
+          '<div class="vc-actions" style="margin-top:8px;justify-content:flex-end">' +
+            '<button class="vr-btn tk" onclick="verHistorialUsuario(' + idx + ')">Ver historial</button>' +
+            '<button class="vr-btn ed" onclick="reactivarVendedor(' + idx + ')">Reactivar</button>' +
+          '</div></div>';
+      });
+      cont.innerHTML = html;
+    }
+    return;
+  }
+
   if (!state.vendedores.length) {
     cont.innerHTML = '<div class="empty"><span class="icon">👤</span>Sin vendedores registrados</div>';
     return;
@@ -3528,15 +3756,14 @@ async function cargarVendedoresAdmin() {
       '<th style="text-align:right">Acciones</th>' +
       '</tr></thead><tbody>';
     state.vendedores.forEach((v, idx) => {
-      const zonaText = v.zonas && v.zonas.length ? v.zonas.join(", ") : "—";
       html += '<tr>' +
         '<td><strong>' + escapeHtml(v.nombre) + '</strong></td>' +
         '<td>' + escapeHtml(v.localidad || "—") + '</td>' +
-        '<td style="text-transform:capitalize">' + escapeHtml(zonaText) + '</td>' +
+        '<td>' + escapeHtml(_zonaTxtUsuario(v)) + '</td>' +
         '<td><span class="rol-badge ' + escapeHtml(v.rol) + '">' + escapeHtml(v.rol) + '</span></td>' +
         '<td style="text-align:right;white-space:nowrap">' +
-          '<button class="btn btn-secondary btn-sm" onclick="abrirModalVendedor(' + idx + ')">Editar</button>' +
-          '<button class="btn btn-danger btn-sm" style="margin-left:4px" onclick="darDeBajaVendedor(' + idx + ')">Dar de baja</button>' +
+          '<span class="vr-acc"><button class="vr-btn ed" onclick="abrirModalVendedor(' + idx + ')">' + _ICO_EDITAR + 'Editar</button>' +
+          '<button class="vr-btn el" onclick="darDeBajaVendedor(' + idx + ')">Dar de baja</button></span>' +
         '</td>' +
         '</tr>';
     });
@@ -3545,24 +3772,110 @@ async function cargarVendedoresAdmin() {
   } else {
     let html = "";
     state.vendedores.forEach((v, idx) => {
-      const zonaText = v.zonas && v.zonas.length ? v.zonas.join(", ") : "—";
       html += '<div class="venta-card">' +
         '<div class="vc-top">' +
           '<div>' +
             '<div class="vc-equipo">' + escapeHtml(v.nombre) +
               ' <span class="rol-badge ' + escapeHtml(v.rol) + '">' + escapeHtml(v.rol) + '</span>' +
             '</div>' +
-            '<div class="vc-fecha">' + escapeHtml(v.localidad || "—") + ' · ' + escapeHtml(zonaText) + '</div>' +
+            '<div class="vc-fecha">' + escapeHtml(v.localidad || "—") + ' · ' + escapeHtml(_zonaTxtUsuario(v)) + '</div>' +
           '</div>' +
         '</div>' +
         '<div class="vc-actions" style="margin-top:8px;justify-content:flex-end">' +
-          '<button class="btn btn-secondary btn-sm" onclick="abrirModalVendedor(' + idx + ')">Editar</button>' +
-          '<button class="btn btn-danger btn-sm" onclick="darDeBajaVendedor(' + idx + ')">Dar de baja</button>' +
+          '<button class="vr-btn ed" onclick="abrirModalVendedor(' + idx + ')">' + _ICO_EDITAR + 'Editar</button>' +
+          '<button class="vr-btn el" onclick="darDeBajaVendedor(' + idx + ')">Dar de baja</button>' +
         '</div>' +
         '</div>';
     });
     cont.innerHTML = html;
   }
+}
+
+function reactivarVendedor(idx) {
+  const v = (state.vendedoresBaja || [])[idx];
+  if (!v) return;
+  abrirModal({
+    titulo: "Reactivar usuario",
+    contenido: '<p>¿Reactivar a <strong>' + escapeHtml(v.nombre) + '</strong>?</p>' +
+      '<p style="margin-top:8px;font-size:13px;color:var(--text-dim)">Vuelve a entrar con su PIN de siempre y sigue con su historial de ventas. Si necesitás cambiarle la localidad o el PIN, hacelo después desde Editar.</p>',
+    acciones: [
+      { txt: "Cancelar", clase: "btn-ghost", accion: cerrarModal },
+      { txt: "Reactivar", clase: "btn-primary", accion: async (btn) => {
+        const orig = _btnBusy(btn);
+        const r = await api("gestionarVendedor", { operacion: "reactivar", id: v.id });
+        if (r.ok) {
+          cerrarModal();
+          toast(v.nombre + " reactivado", "ok");
+          state.usrVista = "activos";
+          cargarVendedoresAdmin();
+        } else {
+          _btnReady(btn, orig);
+          toast("Error: " + (r.error || ""), "err");
+        }
+      }}
+    ]
+  });
+}
+
+// Historial de comisiones de un usuario dado de baja: últimos 6 ciclos hasta el actual, más los
+// ciclos siguientes que ya tienen hoja (cuotas que todavía cobra). Una sola llamada.
+async function verHistorialUsuario(idx) {
+  const v = (state.vendedoresBaja || [])[idx];
+  if (!v) return;
+  const actual = cicloActualInfo().nombre;
+  const disponibles = new Set(state.meses || []);
+  const ciclos = [];
+  for (let n = -5; n <= 3; n++) {
+    const c = _cicloMover(actual, n);
+    if (n <= 0 || disponibles.has(c)) ciclos.push(c);
+  }
+  abrirModal({
+    titulo: "Historial · " + escapeHtml(v.nombre),
+    contenido: '<div id="histUsr"><div class="loader"><div class="spinner"></div></div></div>',
+    acciones: [{ txt: "Cerrar", clase: "btn-ghost", accion: cerrarModal }]
+  });
+  const box = document.querySelector("#currentModal .modal");
+  if (box) box.style.maxWidth = "680px";
+  const r = await api("obtenerMisRegistros", {
+    vendedor: v.nombre, tipo: "periodo",
+    mesDesde: ciclos[0], mesHasta: ciclos[ciclos.length - 1], zonas: v.zonas || []
+  });
+  const cont = $("histUsr");
+  if (!cont) return;   // cerró el modal mientras cargaba
+  if (!r.ok) { cont.innerHTML = '<div class="empty">Error: ' + escapeHtml(r.error || "") + '</div>'; return; }
+
+  const porCiclo = {};
+  ciclos.forEach(c => { porCiclo[c] = []; });
+  (r.ventas || []).forEach(f => { if (porCiclo[f.mes]) porCiclo[f.mes].push(f); });
+  const vActual = _cicloValor(actual);
+  let filasHtml = "", tot = { nuevasAp: 0, ap: 0, pe: 0, re: 0 }, hay = false;
+  ciclos.slice().reverse().forEach(c => {
+    const filas = porCiclo[c];
+    if (!filas.length) return;
+    hay = true;
+    const t = _totalesRegistros(filas);
+    tot.nuevasAp += t.nuevasAp; tot.ap += t.ap; tot.pe += t.pe; tot.re += t.re;
+    const futuro = _cicloValor(c) > vActual;
+    const d = _cicloDatos(c);
+    filasHtml += '<tr class="' + (futuro ? "fut" : "") + '">' +
+      '<td>' + escapeHtml(d.mesAnio) + (c === actual ? ' <small>ciclo actual</small>' : futuro ? ' <small>cuotas a cobrar</small>' : '') + '</td>' +
+      '<td>' + t.nuevasAp + '</td>' +
+      '<td>' + fmtMoneyDec(t.ap) + '</td>' +
+      '<td>' + fmtMoneyDec(t.pe) + '</td>' +
+      '<td>' + fmtMoneyDec(t.re) + '</td></tr>';
+  });
+  if (!hay) {
+    cont.innerHTML = '<div class="empty">Sin ventas entre ' + escapeHtml(_cicloDatos(ciclos[0]).mesAnio) +
+      ' y ' + escapeHtml(_cicloDatos(ciclos[ciclos.length - 1]).mesAnio) + '.</div>';
+    return;
+  }
+  cont.innerHTML = '<div style="overflow-x:auto"><table class="hist-tabla"><thead><tr>' +
+    '<th>Ciclo</th><th>Ventas aprobadas</th><th>Comisión aprobada</th><th>Pendiente</th><th>Rechazada</th>' +
+    '</tr></thead><tbody>' + filasHtml +
+    '<tr class="tot"><td>Total</td><td>' + tot.nuevasAp + '</td><td>' + fmtMoneyDec(_redondear2(tot.ap)) + '</td><td>' +
+    fmtMoneyDec(_redondear2(tot.pe)) + '</td><td>' + fmtMoneyDec(_redondear2(tot.re)) + '</td></tr>' +
+    '</tbody></table></div>' +
+    '<p style="margin-top:10px;font-size:12px;color:var(--text-dim)">Últimos 6 ciclos y las cuotas ya cargadas para los siguientes. Ventas aprobadas = cuotas 1 aprobadas.</p>';
 }
 
 function abrirModalVendedor(param) {
@@ -3743,8 +4056,17 @@ function ddmmyyyyToISO(s) {
   return p[2] + "-" + p[1].padStart(2,"0") + "-" + p[0].padStart(2,"0");
 }
 
-async function eliminarVentaAdmin(btn, fila, mes, fuente, planilla, idVenta) {
-  if (!confirm("¿Eliminar esta venta y todas sus cuotas? Esta acción no se puede deshacer.")) return;
+function eliminarVentaAdmin(btn, fila, mes, fuente, planilla, idVenta) {
+  abrirModal({
+    titulo: "¿Eliminar esta venta?",
+    contenido: '<div class="vr-conf"><p>Se eliminan la venta y todas sus cuotas.</p><p class="aviso err">Esta acción no se puede deshacer.</p></div>',
+    acciones: [
+      { txt: "Cancelar", clase: "btn-ghost", accion: cerrarModal },
+      { txt: "Sí, eliminar", clase: "btn-danger", accion: () => { cerrarModal(); _eliminarVentaAdmin(btn, fila, mes, fuente, planilla, idVenta); } }
+    ]
+  });
+}
+async function _eliminarVentaAdmin(btn, fila, mes, fuente, planilla, idVenta) {
   const orig = _btnBusy(btn);
   const r = await api("eliminarVenta", { fila, mes, planilla, idVenta });
   if (r.ok) {
@@ -3874,8 +4196,8 @@ function editarRegistroVendedor(venta, mes) {
   editarVentaModal(venta, mes);
 }
 
-async function borrarRegistroVendedor(btn, fila, mes, planilla, idVenta) {
-  if (!confirm("¿Eliminar esta venta y todas sus cuotas? Esta acción no se puede deshacer.")) return;
+async function borrarRegistroVendedor(btn, fila, mes, planilla, idVenta, yaConfirmado) {
+  if (!yaConfirmado && !confirm("¿Eliminar esta venta y todas sus cuotas? Esta acción no se puede deshacer.")) return;
   const orig = _btnBusy(btn);
   const r = await api("eliminarVenta", {
     fila, mes, planilla, idVenta,
@@ -3905,6 +4227,50 @@ function _diaLocal() {
   const d = new Date();
   return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
 }
+
+// ---- Sesión guardada en esta pestaña (sessionStorage) para sobrevivir a una recarga ----
+// Se borra al cerrar la pestaña o el navegador, al cerrar sesión y al vencer (60 min sin
+// actividad o cambio de día). Nunca se guarda el PIN.
+const SESION_KEY = "sscomercial_sesion";
+function _guardarSesion() {
+  if (!state.usuario) return;
+  try {
+    sessionStorage.setItem(SESION_KEY, JSON.stringify({
+      u: state.usuario, ts: state.sesionActividadTs, dia: state.sesionDia, pag: state.vPagina || ""
+    }));
+  } catch (e) {}
+}
+function _borrarSesion() {
+  try { sessionStorage.removeItem(SESION_KEY); } catch (e) {}
+}
+function _leerSesion() {
+  try {
+    const ses = JSON.parse(sessionStorage.getItem(SESION_KEY) || "null");
+    if (!ses || !ses.u || !ses.u.nombre || !ses.u.rol) return null;
+    if (ses.dia !== _diaLocal()) return null;
+    if (!ses.ts || Date.now() - ses.ts > SESION_INACTIVIDAD_MS) return null;
+    return ses;
+  } catch (e) { return null; }
+}
+// Recupera la sesión al recargar la página. Usa los catálogos guardados en este equipo
+// (los dejó el login) para no volver a pedirlos; si faltan, cargarCatalogos los pide.
+function _recuperarSesion() {
+  const ses = _leerSesion();
+  if (!ses) { _borrarSesion(); return false; }
+  state.usuario = ses.u;
+  iniciarControlSesion();
+  const cat = lsGet("catalogos");
+  if (cat && Array.isArray(cat.equipos) && cat.equipos.length &&
+      Array.isArray(cat.localidades) && cat.localidades.length && Array.isArray(cat.meses)) {
+    state.catalogosLogin = cat;
+  }
+  _guardarSesion();
+  _entrarApp(ses.u, ses.pag);
+  return true;
+}
+// Guardar la última actividad al recargar/salir de la página o al pasar a otra pestaña.
+window.addEventListener("pagehide", _guardarSesion);
+document.addEventListener("visibilitychange", () => { if (document.hidden) _guardarSesion(); });
 
 function iniciarControlSesion() {
   state.sesionActividadTs = Date.now();
@@ -3961,6 +4327,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   $("btnLogin").onclick = hacerLogin;
   const pinInput = $("loginPin");
   if (pinInput) pinInput.addEventListener("keydown", e => { if (e.key === "Enter") hacerLogin(); });
+  // Si había una sesión vigente en esta pestaña (recarga), entrar directo; la lista de
+  // usuarios del login se carga igual en segundo plano para cuando cierre sesión.
+  if (_recuperarSesion()) { initLogin(); return; }
   await initLogin();
 });
 </script>
