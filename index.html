@@ -868,6 +868,22 @@ body.dark-mode .d-bar .col{background:#1e3a5c}
 .d-fp{display:flex;height:14px;border-radius:999px;overflow:hidden;margin-bottom:8px}
 .d-fp-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
 .d-empty{font-size:13px;color:var(--text-dim);padding:6px 0}
+.cxc-res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.cxc-res .vcard{padding:14px 16px}
+.cxc-res .t{font-size:12.5px;color:var(--text-dim);font-weight:600}
+.cxc-res .v{font-size:22px;font-weight:700;color:var(--ink);margin-top:4px}
+.cxc-res .s{font-size:12px;color:var(--text-dim);margin-top:2px}
+@media (max-width:900px){.cxc-res{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cxc-nota{font-size:13px;color:var(--ink-2);margin:0 0 12px}
+.vr-tabla td.cxc-tot{font-weight:700}
+.vr-tabla td.c,.vr-tabla th.c{text-align:center}
+.vr-tabla tr.grupo td{background:var(--surface-2);font-size:12.5px;font-weight:700;color:var(--accent);padding:7px 14px;cursor:default}
+.vr-tabla tr.tot td{font-weight:700;background:var(--surface-2);cursor:default}
+.cxc-ventas{width:100%;border-collapse:collapse;font-size:13px}
+.cxc-ventas td,.cxc-ventas th{padding:7px 8px;border-bottom:1px solid var(--border);text-align:left}
+.cxc-ventas th{font-size:12px;color:var(--text-dim);font-weight:600}
+.cxc-ventas tr:last-child td{border-bottom:0}
+.cxc-ventas .r{text-align:right}
 @media (max-width:1000px){.d-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.d-row{grid-template-columns:1fr}}
 /* Pendientes */
 .ap-count{display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 9px;border-radius:8px;border:1.5px solid var(--accent);color:var(--accent);font-weight:700;font-size:13px}
@@ -1235,25 +1251,31 @@ body.dark-mode .d-bar.actual .col{background:repeating-linear-gradient(45deg,#1e
 
         <!-- VENTAS -->
         <div id="aVentas" class="a-page hidden">
-          <div class="page-title"><span class="accent-bar"></span><span>Ventas del mes</span></div>
-          <div class="mes-selector" style="flex-wrap:wrap">
-            <select id="avMesSel"></select>
-            <select id="aVentasEstadoFil" onchange="filtrarYRenderVentas()" style="flex:1;min-width:140px;padding:8px 10px;font-size:13px">
-              <option value="">Todos los estados</option>
-              <option value="Pendiente">Pendiente</option>
-              <option value="Aprobada">Aprobada</option>
-              <option value="Rechazada">Rechazada</option>
-              <option value="Anulada">Anulada</option>
-            </select>
-            <select id="aVentasVendedorFil" onchange="filtrarYRenderVentas()" style="flex:1;min-width:140px;padding:8px 10px;font-size:13px">
-              <option value="">Todos los vendedores</option>
-            </select>
-            <select id="aVentasLocalidadFil" onchange="filtrarYRenderVentas()" style="flex:1;min-width:140px;padding:8px 10px;font-size:13px">
-              <option value="">Todas las localidades</option>
-            </select>
+          <div class="vi-head">
+            <div>
+              <h1 class="vi-title">Ventas</h1>
+              <div class="vi-sub" id="avSub"></div>
+            </div>
+            <div class="d-controles">
+              <div class="d-seg" id="avVista" role="tablist">
+                <button type="button" data-v="cuotas" onclick="verVentasAdmin('cuotas')">Cuotas por cobrar</button>
+                <button type="button" data-v="todas" onclick="verVentasAdmin('todas')">Todas las ventas</button>
+              </div>
+              <select id="avMesSel" aria-label="Ciclo"></select>
+            </div>
           </div>
-          <div id="aListaVentas">
-            <div class="loader"><div class="spinner"></div></div>
+          <div id="avCuotas"></div>
+          <div id="avTodas">
+            <div class="vcard vr-resumen num" id="avResumen"></div>
+            <div class="ap-filtros">
+              <input type="search" id="avBuscar" placeholder="Buscar vendedor, cliente o N° de cliente" aria-label="Buscar" oninput="filtrarYRenderVentas()">
+              <select id="aVentasVendedorFil" onchange="filtrarYRenderVentas()" aria-label="Vendedor"><option value="">Todos los vendedores</option></select>
+              <select id="aVentasLocalidadFil" onchange="filtrarYRenderVentas()" aria-label="Localidad"><option value="">Todas las localidades</option></select>
+            </div>
+            <div class="vr-chips" id="avChips" role="group" aria-label="Filtrar por estado" style="margin-bottom:16px"></div>
+            <div class="vcard vr-tabla-wrap" id="aListaVentas">
+              <div class="loader"><div class="spinner"></div></div>
+            </div>
           </div>
         </div>
 
@@ -1394,6 +1416,8 @@ async function api(accion, datos = {}) {
   // Escritura (registrarVenta, aprobarVenta, etc.): no reintenta, para no duplicar la operación.
   const esLectura = accion === "login" || String(accion).startsWith("obtener");
   const body = Object.assign({ accion }, datos);
+  // Cualquier escritura deja vieja la vista "Cuotas por cobrar" (se vuelve a leer al abrirla)
+  if (!esLectura) state.cxcData = null;
 
   const intentar = async () => {
     const resp = await fetch(WEB_APP_URL, {
@@ -2357,7 +2381,7 @@ function llenarSelectMeses(selectId, mesDefault) {
   });
   sel.onchange = () => {
     if (selectId === "aMesSel") cargarDashboard();
-    if (selectId === "avMesSel") cargarVentasAdmin();
+    if (selectId === "avMesSel") verVentasAdmin(state.avVista || "todas");
   };
 }
 
@@ -2819,7 +2843,7 @@ function irAdmin(pageId) {
 
   if (pageId === "aDashboard")   cargarDashboard();
   if (pageId === "aPendientes")  cargarPendientes();
-  if (pageId === "aVentas")      cargarVentasAdmin();
+  if (pageId === "aVentas")      verVentasAdmin(state.avVista || "todas");
   if (pageId === "aEquipos")     cargarEquiposAdmin();
   if (pageId === "aVendedores")  cargarVendedoresAdmin();
 }
@@ -3415,123 +3439,328 @@ async function rechazarVenta(fila, mes, planilla, idVenta) {
 // ============================================================
 // ADMIN - VENTAS (listado completo)
 // ============================================================
+// ---- Pestaña Ventas · vista "Cuotas por cobrar" (pedido de Viviana) ----
+// De las ventas del ciclo anterior al elegido (en 2 o más cuotas, aprobadas o pendientes),
+// cuánto le queda por cobrar a cada vendedor y en qué ciclo cae cada cuota. Sale de una sola
+// lectura (obtenerVentas del ciclo anterior): la cuota k de una venta cae en el ciclo de la
+// cuota 1 + (k-1) y todas las cuotas tienen el mismo monto y estado.
+function verVentasAdmin(vista) {
+  state.avVista = vista;
+  _pintarVistaVentas();
+  if (vista === "cuotas") cargarCuotasPorCobrar();
+  else cargarVentasAdmin();
+}
+
+function _pintarVistaVentas() {
+  const v = state.avVista || "todas";
+  document.querySelectorAll("#avVista button").forEach(b => b.classList.toggle("active", b.dataset.v === v));
+  $("avCuotas").classList.toggle("hidden", v !== "cuotas");
+  $("avTodas").classList.toggle("hidden", v !== "todas");
+  const mes = $("avMesSel").value || state.mesActualNombre;
+  const ant = _cicloMover(mes, -1);
+  $("avSub").textContent = v === "cuotas"
+    ? `Lo que le falta cobrar a cada vendedor desde ${_cicloDatos(mes).mesAnio} · en azul, lo que viene de ventas de ${_cicloDatos(ant).mesAnio}`
+    : `Todas las cuotas que se liquidan en ${_cicloDatos(mes).mesAnio} · ventas del ${_cicloDatos(mes).rango}`;
+}
+
+async function cargarCuotasPorCobrar() {
+  const mes = $("avMesSel").value || state.mesActualNombre;
+  const ant = _cicloMover(mes, -1);
+  const cont = $("avCuotas");
+  const reqId = state.cxcReq = (state.cxcReq || 0) + 1;
+  cont.innerHTML = '<div class="loader"><div class="spinner"></div></div>';
+  const zonas = state.usuario ? state.usuario.zonas : [];
+  // Recién consultado (menos de 5 min, mismo ciclo y zonas): no se vuelve a leer
+  const claveCache = mes + "|" + (zonas || []).join(",");
+  if (state.cxcData && state.cxcData.clave === claveCache && Date.now() - state.cxcData.ts < 300000) {
+    renderCuotasPorCobrar();
+    return;
+  }
+  // Ciclo elegido + hasta 3 siguientes que tengan hoja: ahí están todas las cuotas por cobrar
+  const disp = new Set(state.meses || []);
+  const ciclos = [mes].concat([1, 2, 3].map(n => _cicloMover(mes, n)).filter(c => disp.has(c)));
+  const rs = await Promise.all(ciclos.map(c => api("obtenerVentas", { mes: c, zonas })));
+  if (reqId !== state.cxcReq) return;
+  if (!rs[0] || !rs[0].ok) { cont.innerHTML = '<div class="empty">Error: ' + escapeHtml((rs[0] || {}).error || "") + '</div>'; return; }
+  state.cxcData = { mes, ant, clave: claveCache, ts: Date.now(),
+    hojas: ciclos.map((c, i) => ({ ciclo: c, ventas: (rs[i] && rs[i].ok && rs[i].ventas) || [] })) };
+  renderCuotasPorCobrar();
+}
+
+// Todas las cuotas por cobrar desde el ciclo elegido (aprobadas o pendientes), por vendedor y
+// por ciclo de cobro. Cada cuota "k/n" de la hoja del ciclo C viene de una venta del ciclo
+// C - (k-1): así se marca cuánto viene de las ventas del ciclo anterior sin contar nada dos veces.
+function _cxcCalcular() {
+  const { mes, ant, hojas } = state.cxcData;
+  const ciclos = hojas.map(h => h.ciclo);
+  const porV = {};
+  hojas.forEach(h => h.ventas.forEach(v => {
+    const d = v.datos, est = String(d[13] || "").trim();
+    if (est !== "Aprobada" && est !== "Pendiente") return;
+    const m = String(d[8] || "").match(/^\s*(\d+)\s*\/\s*(\d+)\s*$/);
+    const k = m ? Number(m[1]) : 1, n = m ? Number(m[2]) : 1;
+    const origen = _cicloMover(h.ciclo, -(k - 1));
+    const monto = Number(d[9]) || 0;
+    const nom = String(d[3] || "").trim();
+    const f = porV[nom] || (porV[nom] = { n: nom, porCiclo: {}, deAnt: {}, total: 0, totAnt: 0, pend: 0, porOrigen: {}, ventasAnt: {} });
+    f.porCiclo[h.ciclo] = (f.porCiclo[h.ciclo] || 0) + monto;
+    f.total += monto;
+    if (est === "Pendiente") f.pend += monto;
+    const o = f.porOrigen[origen] || (f.porOrigen[origen] = { total: 0, porCiclo: {} });
+    o.total += monto; o.porCiclo[h.ciclo] = (o.porCiclo[h.ciclo] || 0) + monto;
+    if (origen === ant) {
+      f.deAnt[h.ciclo] = (f.deAnt[h.ciclo] || 0) + monto;
+      f.totAnt += monto;
+      const idv = String(d[17] || "") || (h.ciclo + v.fila);
+      const x = f.ventasAnt[idv] || (f.ventasAnt[idv] = { d, estado: est, cuotas: [] });
+      x.cuotas.push({ k, n, ciclo: h.ciclo, monto });
+    }
+  }));
+  return { mes, ant, ciclos, filas: Object.values(porV).filter(f => f.total > 0) };
+}
+
+function renderCuotasPorCobrar() {
+  const cont = $("avCuotas");
+  if (!state.cxcData) return;
+  const { mes, ant, ciclos, filas } = _cxcCalcular();
+  const nomMes = c => _cicloDatos(c).mesAnio;
+  const antCorto = nomMes(ant).split(" ")[0];
+  const r2 = x => Math.round(x * 100) / 100;
+  if (!filas.length) { cont.innerHTML = `<div class="vr-empty">No hay cuotas por cobrar desde ${escapeHtml(nomMes(mes))}.</div>`; return; }
+
+  const tot = { total: 0, totAnt: 0, pend: 0, porCiclo: {}, deAnt: {} };
+  filas.forEach(f => {
+    tot.total += f.total; tot.totAnt += f.totAnt; tot.pend += f.pend;
+    ciclos.forEach(c => { tot.porCiclo[c] = (tot.porCiclo[c] || 0) + (f.porCiclo[c] || 0); tot.deAnt[c] = (tot.deAnt[c] || 0) + (f.deAnt[c] || 0); });
+  });
+  const futuro = ciclos.slice(1).reduce((t, c) => t + (tot.porCiclo[c] || 0), 0);
+
+  let html = `<div class="cxc-res">
+    <div class="vcard"><div class="t">Falta cobrar desde ${escapeHtml(nomMes(mes))}</div><div class="v num">${fmtMoneyDec(r2(tot.total))}</div>
+      <div class="s">${tot.pend ? fmtMoneyDec(r2(tot.pend)) + " todavía sin aprobar" : "todo aprobado"}</div></div>
+    <div class="vcard" style="border:1px solid var(--accent)"><div class="t" style="color:var(--accent)">De ventas de ${escapeHtml(nomMes(ant))}</div><div class="v num">${fmtMoneyDec(r2(tot.totAnt))}</div>
+      <div class="s">${ciclos.filter(c => tot.deAnt[c]).map(c => `${escapeHtml(nomMes(c).split(" ")[0])} ${fmtMoneyDec(r2(tot.deAnt[c]))}`).join(" · ") || "sin cuotas pendientes"}</div></div>
+    <div class="vcard"><div class="t">Se cobra en ${escapeHtml(nomMes(mes))} (este ciclo)</div><div class="v num">${fmtMoneyDec(r2(tot.porCiclo[mes] || 0))}</div>
+      <div class="s">ventas nuevas + cuotas de ventas anteriores</div></div>
+    <div class="vcard"><div class="t">Se cobra en los próximos ciclos</div><div class="v num">${fmtMoneyDec(r2(futuro))}</div>
+      <div class="s">${ciclos.slice(1).map(c => `${escapeHtml(nomMes(c).split(" ")[0])} ${fmtMoneyDec(r2(tot.porCiclo[c] || 0))}`).join(" · ") || "—"}</div></div>
+  </div>`;
+
+  // Agrupado por zona; dados de baja al final
+  const activos = {}; (state.vendedores || []).forEach(v => { activos[v.nombre] = v; });
+  const zonas = (state.usuario && state.usuario.zonas) || [];
+  const zonaDe = n => activos[n] ? activos[n].zona : "";
+  const grupos = [];
+  zonas.forEach(z => grupos.push({ t: zonas.length > 1 ? (ZONA_LABEL[z] || z) : "", fs: filas.filter(f => activos[f.n] && zonaDe(f.n) === z) }));
+  const otras = filas.filter(f => activos[f.n] && !zonas.includes(zonaDe(f.n)));
+  if (otras.length) grupos.push({ t: zonas.length ? "De otras zonas" : "", fs: otras });
+  const bajas = filas.filter(f => !activos[f.n]);
+  if (bajas.length) grupos.push({ t: "Dados de baja · siguen cobrando cuotas", fs: bajas });
+
+  state.cxcUltimo = { mes, ant, ciclos, grupos, tot };
+  html += `<div style="display:flex;justify-content:flex-end;margin:-4px 0 10px">
+    <button class="vr-btn tk" onclick="descargarCuotasPorCobrar()" title="Descarga la tabla para abrir en Excel">
+      <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>Descargar Excel</button></div>`;
+
+  const cols = 2 + ciclos.length;
+  const celda = (m, ma) => m
+    ? `${fmtMoneyDec(r2(m))}${ma ? `<div class="vr-sub" style="color:var(--accent)">de ${escapeHtml(antCorto)} ${fmtMoneyDec(r2(ma))}</div>` : ""}`
+    : "—";
+  html += `<div class="vcard" style="padding:0;overflow-x:auto"><table class="vr-tabla"><thead><tr><th>Vendedor</th>
+    ${ciclos.map(c => `<th class="r">${escapeHtml(nomMes(c))}${c === mes ? " · este ciclo" : ""}</th>`).join("")}<th class="r">Total por cobrar</th></tr></thead><tbody>`;
+  grupos.forEach(g => {
+    if (!g.fs.length) return;
+    if (g.t) html += `<tr class="grupo"><td colspan="${cols}">${escapeHtml(g.t)}</td></tr>`;
+    g.fs.sort((a, b) => b.total - a.total).forEach(f => {
+      const abierta = state.cxcAbierto === f.n;
+      html += `<tr class="fila${abierta ? " abierta" : ""}" onclick="toggleCxc(this.dataset.n)" data-n="${escapeHtml(f.n)}">
+        <td><b style="font-weight:600">${escapeHtml(f.n)}</b>${f.pend ? `<div class="vr-sub" style="color:var(--warn)">${fmtMoneyDec(r2(f.pend))} sin aprobar</div>` : ""}</td>
+        ${ciclos.map(c => `<td class="r num">${celda(f.porCiclo[c], f.deAnt[c])}</td>`).join("")}
+        <td class="r num cxc-tot">${fmtMoneyDec(r2(f.total))}${f.totAnt ? `<div class="vr-sub" style="color:var(--accent);font-weight:400">de ${escapeHtml(antCorto)} ${fmtMoneyDec(r2(f.totAnt))}</div>` : ""}</td></tr>`;
+      if (abierta) html += _cxcDetalle(f, ciclos, ant, cols);
+    });
+  });
+  html += `<tr class="tot"><td>Total</td>${ciclos.map(c => `<td class="r num">${celda(tot.porCiclo[c], tot.deAnt[c])}</td>`).join("")}
+    <td class="r num">${fmtMoneyDec(r2(tot.total))}</td></tr>`;
+  html += `</tbody></table></div><div class="vr-empty" style="text-align:left;font-size:13px;padding:10px 2px">
+    En <span style="color:var(--accent)">azul</span>, la parte que viene de ventas de ${escapeHtml(nomMes(ant))}. Tocá un vendedor para ver de qué ventas sale cada monto. No incluye rechazadas.</div>`;
+  cont.innerHTML = html;
+}
+
+// Detalle de un vendedor: de qué ciclo de venta sale cada monto + sus ventas del ciclo anterior
+function _cxcDetalle(f, ciclos, ant, cols) {
+  const r2 = x => Math.round(x * 100) / 100;
+  const nomMes = c => _cicloDatos(c).mesAnio;
+  const origenes = Object.keys(f.porOrigen).sort((a, b) => _cicloValor(b) - _cicloValor(a));
+  let h = `<tr class="det"><td colspan="${cols}" style="padding:0 14px 16px"><div class="vr-det" style="display:block">
+    <table class="cxc-ventas"><thead><tr><th>Viene de ventas de</th>${ciclos.map(c => `<th class="r">${escapeHtml(nomMes(c).split(" ")[0])}</th>`).join("")}<th class="r">Total</th></tr></thead><tbody>
+    ${origenes.map(o => `<tr${o === ant ? ' style="color:var(--accent);font-weight:600"' : ""}><td>${escapeHtml(nomMes(o))}</td>
+      ${ciclos.map(c => `<td class="r num">${f.porOrigen[o].porCiclo[c] ? fmtMoneyDec(r2(f.porOrigen[o].porCiclo[c])) : "—"}</td>`).join("")}
+      <td class="r num">${fmtMoneyDec(r2(f.porOrigen[o].total))}</td></tr>`).join("")}
+    </tbody></table>`;
+  const vs = Object.values(f.ventasAnt).sort((a, b) => _fechaOrden(b.d[0]) - _fechaOrden(a.d[0]));
+  if (vs.length) {
+    h += `<div class="lbl" style="margin:14px 0 6px;font-size:12.5px;font-weight:600;color:var(--text-dim)">Ventas de ${escapeHtml(nomMes(ant))} con cuotas por cobrar · ${vs.length}</div>
+      <table class="cxc-ventas"><thead><tr><th>Fecha</th><th>Cliente</th><th>Producto</th><th>Estado</th><th>Cuotas que faltan</th><th class="r">Ticket</th></tr></thead><tbody>
+      ${vs.map(x => {
+        const cli = _clienteNombreNro(x.d[4]);
+        const link = /^https?:\/\//i.test(String(x.d[16] || "")) ? x.d[16] : "";
+        return `<tr><td class="num">${escapeHtml(_fechaDDMM(x.d[0]))}</td>
+          <td>${escapeHtml(cli.nombre)}${cli.nro && cli.nro !== cli.nombre ? ` <span class="vr-sub">${escapeHtml(cli.nro)}</span>` : ""}</td>
+          <td>${escapeHtml(x.d[5])}</td>
+          <td><span class="estado-badge ${x.estado.toLowerCase()}">${escapeHtml(x.estado)}</span></td>
+          <td>${x.cuotas.sort((a, b) => a.k - b.k).map(c => `${c.k} de ${c.n} · ${escapeHtml(nomMes(c.ciclo).split(" ")[0])} <b class="num">${fmtMoneyDec(c.monto)}</b>`).join("<br>")}</td>
+          <td class="r">${link ? `<a class="vr-btn tk" href="${escapeHtml(link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${_ICO_TICKET}Ticket</a>` : "—"}</td></tr>`;
+      }).join("")}</tbody></table>`;
+  }
+  return h + `</div></td></tr>`;
+}
+
+// Descarga la tabla de "Cuotas por cobrar" como CSV para Excel (separador ; y coma decimal,
+// como lo abre Excel en español; con BOM para que respete tildes y ñ).
+function descargarCuotasPorCobrar() {
+  const u = state.cxcUltimo;
+  if (!u) return;
+  const nomMes = c => _cicloDatos(c).mesAnio;
+  const antTxt = nomMes(u.ant);
+  const num = x => (Math.round((Number(x) || 0) * 100) / 100).toFixed(2).replace(".", ",");
+  const celda = x => { const t = String(x == null ? "" : x); return /[;"\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+  const filas = [];
+  filas.push(["Cuotas por cobrar desde " + nomMes(u.mes)]);
+  filas.push(["Descargado el " + new Date().toLocaleString("es-AR")]);
+  filas.push([]);
+  const cab = ["Grupo", "Vendedor"];
+  u.ciclos.forEach(c => { cab.push(nomMes(c)); cab.push("de ventas de " + antTxt); });
+  cab.push("Total por cobrar", "Total de ventas de " + antTxt, "Sin aprobar");
+  filas.push(cab);
+  u.grupos.forEach(g => g.fs.forEach(f => {
+    const r = [g.t || "", f.n];
+    u.ciclos.forEach(c => { r.push(num(f.porCiclo[c])); r.push(num(f.deAnt[c])); });
+    r.push(num(f.total), num(f.totAnt), num(f.pend));
+    filas.push(r);
+  }));
+  const t = ["", "Total"];
+  u.ciclos.forEach(c => { t.push(num(u.tot.porCiclo[c])); t.push(num(u.tot.deAnt[c])); });
+  t.push(num(u.tot.total), num(u.tot.totAnt), num(u.tot.pend));
+  filas.push(t);
+  const csv = "\ufeff" + filas.map(r => r.map(celda).join(";")).join("\r\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "Cuotas por cobrar - " + nomMes(u.mes) + ".csv";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function toggleCxc(nombre) {
+  state.cxcAbierto = state.cxcAbierto === nombre ? "" : nombre;
+  renderCuotasPorCobrar();
+}
+
 async function cargarVentasAdmin() {
   const mes = $("avMesSel").value || state.mesActualNombre;
   const cont = $("aListaVentas");
+  // Al cambiar de ciclo se limpian los filtros; al recargar el mismo ciclo (tras editar o
+  // eliminar) se conservan.
+  const mismoCiclo = state.avCicloCargado === mes;
+  if (!mismoCiclo) {
+    state.avEstado = "";
+    if ($("avBuscar")) $("avBuscar").value = "";
+  }
   cont.innerHTML = '<div class="loader"><div class="spinner"></div></div>';
 
-  // Reiniciar filtros al cambiar el mes
-  const estFil  = $("aVentasEstadoFil");
-  const vendFil = $("aVentasVendedorFil");
-  const locFil  = $("aVentasLocalidadFil");
-  if (estFil)  estFil.value = "";
-  if (vendFil) vendFil.innerHTML  = '<option value="">Todos los vendedores</option>';
-  if (locFil)  locFil.innerHTML   = '<option value="">Todas las localidades</option>';
-
   const r = await api("obtenerVentas", { mes, zonas: state.usuario ? state.usuario.zonas : [] });
-  if (!r.ok) { cont.innerHTML = '<div class="empty">Error</div>'; return; }
-
+  if (!r.ok) { cont.innerHTML = '<div class="vr-empty">Error: ' + escapeHtml(r.error || "") + '</div>'; return; }
+  if (($("avMesSel").value || state.mesActualNombre) !== mes) return;   // cambió el ciclo mientras cargaba
   state.ventasAdminCache = r.ventas || [];
+  state.avCicloCargado = mes;
 
-  // Poblar filtros de vendedor y localidad con los valores del mes cargado
-  if (vendFil) {
-    const vendSet = new Set(state.ventasAdminCache.map(v => String(v.datos[3] || "")).filter(Boolean));
-    [...vendSet].sort().forEach(nombre => {
-      const o = document.createElement("option");
-      o.value = nombre; o.textContent = nombre;
-      vendFil.appendChild(o);
-    });
-  }
-  if (locFil) {
-    const locSet = new Set(state.ventasAdminCache.map(v => String(v.datos[2] || "").trim()).filter(Boolean));
-    [...locSet].sort().forEach(loc => {
-      const o = document.createElement("option");
-      o.value = loc; o.textContent = loc;
-      locFil.appendChild(o);
-    });
-  }
+  const llenar = (id, txt, valores) => {
+    const sel = $(id); if (!sel) return;
+    const previo = mismoCiclo ? sel.value : "";
+    sel.innerHTML = `<option value="">${txt}</option>` + valores.map(x => `<option value="${escapeHtml(x)}">${escapeHtml(x)}</option>`).join("");
+    sel.value = valores.includes(previo) ? previo : "";
+  };
+  const uniq = i => [...new Set(state.ventasAdminCache.map(v => String(v.datos[i] || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
+  llenar("aVentasVendedorFil", "Todos los vendedores", uniq(3));
+  llenar("aVentasLocalidadFil", "Todas las localidades", uniq(2));
+  filtrarYRenderVentas();
+}
 
+function filtrarEstadoVentas(e) {
+  state.avEstado = state.avEstado === e ? "" : e;
   filtrarYRenderVentas();
 }
 
 function filtrarYRenderVentas() {
   const mes = $("avMesSel").value || state.mesActualNombre;
-  const estadoFil    = $("aVentasEstadoFil")    ? $("aVentasEstadoFil").value    : "";
-  const vendedorFil  = $("aVentasVendedorFil")  ? $("aVentasVendedorFil").value  : "";
-  const localidadFil = $("aVentasLocalidadFil") ? $("aVentasLocalidadFil").value : "";
   const cont = $("aListaVentas");
+  const cache = state.ventasAdminCache || [];
+  const vendFil = ($("aVentasVendedorFil") || {}).value || "";
+  const locFil = ($("aVentasLocalidadFil") || {}).value || "";
+  const q = (($("avBuscar") || {}).value || "").trim().toLowerCase();
+  const est = d => String(d[13] || "").trim();
 
-  let ventas = state.ventasAdminCache || [];
-  if (estadoFil)    ventas = ventas.filter(v => String(v.datos[13] || "").trim() === estadoFil);
-  if (vendedorFil)  ventas = ventas.filter(v => String(v.datos[3]  || "") === vendedorFil);
-  if (localidadFil) ventas = ventas.filter(v => String(v.datos[2]  || "").trim() === localidadFil);
+  // Base: vendedor + localidad + búsqueda (los totales y las cantidades de los botones
+  // siguen esos filtros; el estado elegido solo filtra la tabla)
+  const base = cache
+    .filter(v => !vendFil || String(v.datos[3] || "").trim() === vendFil)
+    .filter(v => !locFil || String(v.datos[2] || "").trim() === locFil)
+    .filter(v => !q || (String(v.datos[3] || "") + " " + String(v.datos[4] || "")).toLowerCase().includes(q));
 
-  if (!ventas.length) {
-    cont.innerHTML = '<div class="empty"><span class="icon">📭</span>Sin resultados</div>';
-    return;
-  }
+  const suma = e => base.filter(v => est(v.datos) === e).reduce((t, v) => t + (Number(v.datos[9]) || 0), 0);
+  const ap = suma("Aprobada"), pe = suma("Pendiente"), re = suma("Rechazada");
+  const r2 = x => Math.round(x * 100) / 100;
+  $("avResumen").innerHTML = `
+    <div><span style="font-size:13px;color:var(--text-dim)">Total del ciclo </span><b style="font-size:18px">${fmtMoneyDec(r2(ap + pe))}</b></div>
+    <div style="font-size:14px;color:var(--ok)">Aprobado <b>${fmtMoneyDec(r2(ap))}</b></div>
+    <div style="font-size:14px;color:var(--warn)">Pendiente <b>${fmtMoneyDec(r2(pe))}</b></div>
+    <div style="font-size:14px;color:var(--err)">Rechazado <b>${fmtMoneyDec(r2(re))}</b></div>`;
 
+  const cuenta = e => base.filter(v => est(v.datos) === e).length;
+  const chips = [["", "Todas", base.length, ""], ["Aprobada", "Aprobadas", cuenta("Aprobada"), "c-ap"],
+                 ["Pendiente", "Pendientes", cuenta("Pendiente"), "c-pe"], ["Rechazada", "Rechazadas", cuenta("Rechazada"), "c-re"]];
+  if (cuenta("Anulada")) chips.push(["Anulada", "Anuladas", cuenta("Anulada"), ""]);
+  $("avChips").innerHTML = chips.map(([e, txt, n, cls]) =>
+    `<button class="${cls}${(state.avEstado || "") === e ? " active" : ""}" onclick="filtrarEstadoVentas('${e}')">${txt} · ${n}</button>`).join("");
+
+  const ventas = base
+    .filter(v => !state.avEstado || est(v.datos) === state.avEstado)
+    .sort((x, y) => _fechaOrden(y.datos[0]) - _fechaOrden(x.datos[0]));
   state.ventasAdminRows = ventas;
 
-  // En escritorio: tabla. En mobile: cards.
-  if (window.innerWidth >= 1024) {
-    let html = `<div class="tabla-wrap" style="overflow-x:auto"><table class="tabla">
-      <thead><tr>
-        <th>Fecha</th><th>Vendedor</th><th>Cliente</th><th>Producto</th>
-        <th>Cuota</th><th>Forma pago</th><th>Comisión</th><th>Estado</th><th>Link</th><th>Acciones</th>
-      </tr></thead><tbody>`;
-    ventas.forEach((v, idx) => {
-      const d = v.datos;
-      const estado = String(d[13] || "").trim();
-      const idv = escapeHtml(String(d[17] || ""));
-      html += `<tr>
-        <td>${d[0]}</td>
-        <td>${d[3]}</td>
-        <td>${d[4] || "—"}</td>
-        <td>${d[5]}</td>
-        <td>${d[8] || "—"}</td>
-        <td>${d[7]}</td>
-        <td><strong>${fmtMoney(d[9])}</strong></td>
-        <td><span class="estado-badge ${estado.toLowerCase()}">${estado}</span></td>
-        <td>${d[16] ? '<a href="' + d[16] + '" target="_blank">🔗</a>' : "—"}</td>
-        <td style="white-space:nowrap">
-          <button class="btn btn-secondary btn-sm" onclick="editarVentaAdmin(${idx},'ventas')">Editar</button>
-          <button class="btn btn-danger btn-sm" style="margin-left:4px" onclick="eliminarVentaAdmin(this,${v.fila},'${mes}','ventas','${v.planilla}','${idv}')">Borrar</button>
-        </td>
-      </tr>`;
-    });
-    html += "</tbody></table></div>";
-    cont.innerHTML = html;
-  } else {
-    let html = "";
-    ventas.forEach((v, idx) => {
-      const d = v.datos;
-      const estado = String(d[13] || "").trim();
-      const idv = escapeHtml(String(d[17] || ""));
-      html += `<div class="venta-card ${estado.toLowerCase()}">
-        <div class="vc-top">
-          <div>
-            <div class="vc-equipo">${d[5]} — ${d[3]}</div>
-            <div class="vc-fecha">${d[0]} · ${d[8] || ""}</div>
-          </div>
-          <span class="estado-badge ${estado.toLowerCase()}">${estado}</span>
-        </div>
-        <div class="vc-meta">
-          <span>Cliente: <strong>${d[4] || "—"}</strong></span>
-          <span>Forma: <strong>${d[7]}</strong></span>
-        </div>
-        <div class="vc-foot">
-          <div class="vc-comision">${fmtMoney(d[9])}</div>
-          ${d[16] ? '<a href="' + d[16] + '" target="_blank" class="text-accent">Ver ticket 🔗</a>' : ""}
-        </div>
-        <div class="vc-actions" style="margin-top:8px;justify-content:flex-end">
-          <button class="btn btn-secondary btn-sm" onclick="editarVentaAdmin(${idx},'ventas')">Editar</button>
-          <button class="btn btn-danger btn-sm" onclick="eliminarVentaAdmin(this,${v.fila},'${mes}','ventas','${v.planilla}','${idv}')">Borrar</button>
-        </div>
-      </div>`;
-    });
-    cont.innerHTML = html;
-  }
+  if (!cache.length) { cont.innerHTML = '<div class="vr-empty">No hay ventas en este ciclo</div>'; return; }
+  if (!ventas.length) { cont.innerHTML = '<div class="vr-empty">Sin resultados para esos filtros</div>'; return; }
+
+  const cuotaTxt = c => { const m = String(c || "").match(/^\s*(\d+)\s*\/\s*(\d+)\s*$/); return m ? `${m[1]} de ${m[2]}` : escapeHtml(String(c || "—")); };
+  let html = `<table class="vr-tabla"><thead><tr>
+      <th>Fecha</th><th>Vendedor</th><th>Cliente</th><th>Producto</th><th>Cuota</th><th class="r">Comisión</th><th>Estado</th><th class="r">Acciones</th>
+    </tr></thead><tbody>`;
+  ventas.forEach((v, idx) => {
+    const d = v.datos;
+    const e = est(d);
+    const cli = _clienteNombreNro(d[4]);
+    const idv = escapeHtml(String(d[17] || ""));
+    const link = /^https?:\/\//i.test(String(d[16] || "")) ? d[16] : "";
+    const motivo = e === "Rechazada" && d[15] ? `<div class="vr-sub" style="color:var(--err)">Motivo: “${escapeHtml(d[15])}”</div>` : "";
+    html += `<tr>
+      <td class="num">${escapeHtml(_fechaDDMM(d[0]))}</td>
+      <td><b style="font-weight:600;white-space:nowrap">${escapeHtml(d[3])}</b><div class="vr-sub">${escapeHtml(d[2] || "—")}</div></td>
+      <td>${escapeHtml(cli.nombre || "—")}${cli.nro && cli.nro !== cli.nombre ? `<div class="vr-sub">${escapeHtml(cli.nro)}</div>` : ""}${motivo}</td>
+      <td>${escapeHtml(d[5])}<div class="vr-sub">${escapeHtml(d[7] || "")}</div></td>
+      <td class="num" style="white-space:nowrap">${cuotaTxt(d[8])}</td>
+      <td class="r num" style="font-weight:600${e === "Rechazada" ? ";text-decoration:line-through;color:var(--text-dim)" : ""}">${fmtMoneyDec(d[9])}</td>
+      <td><span class="estado-badge ${escapeHtml(e.toLowerCase())}">${escapeHtml(e)}</span></td>
+      <td><div class="vr-acc">
+        ${link ? `<a class="vr-btn tk" href="${escapeHtml(link)}" target="_blank" rel="noopener">${_ICO_TICKET}Ticket</a>` : `<span class="vr-btn tk off">${_ICO_TICKET}Ticket</span>`}
+        <button class="vr-btn ed" onclick="editarVentaAdmin(${idx},'ventas')">${_ICO_EDITAR}Editar</button>
+        <button class="vr-btn el" onclick="eliminarVentaAdmin(this,${v.fila},'${escapeHtml(mes)}','ventas','${escapeHtml(v.planilla)}','${idv}')">${_ICO_ELIMINAR}Eliminar</button>
+      </div></td>
+    </tr>`;
+  });
+  html += `</tbody></table><div class="vr-empty" style="padding:12px 16px;text-align:left;font-size:13px">${ventas.length} de ${cache.length} cuotas · cada fila es una cuota que se liquida en ${escapeHtml(_cicloDatos(mes).mesAnio)}</div>`;
+  cont.innerHTML = html;
 }
 
 // ============================================================
