@@ -520,6 +520,21 @@ tbody tr:hover{background:var(--accent-soft)}
 .toast-wrap{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:6px;pointer-events:none;min-width:220px;max-width:360px}
 .toast{padding:10px 18px;border-radius:var(--r-sm);font-size:13px;background:var(--ink);color:#fff;box-shadow:var(--shadow-2);text-align:center;animation:fadeIn .2s}
 .toast.ok{background:var(--ok)}
+.prog-bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:500;background:var(--accent);box-shadow:0 0 8px var(--accent);transition:width .25s ease-out,opacity .35s;pointer-events:none}
+.prog-bar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);background-size:120px 100%;background-repeat:no-repeat;animation:progBrillo 1.1s linear infinite}
+@keyframes progBrillo{from{background-position:-120px 0}to{background-position:calc(100% + 120px) 0}}
+.prog-bar.fin{transition:width .2s ease-out,opacity .4s .25s;opacity:0}
+.prog-msg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:350;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--border);box-shadow:0 6px 20px rgba(0,0,0,.14);font-size:13.5px;color:var(--ink);animation:fadeIn .2s;max-width:calc(100% - 24px)}
+.prog-msg.lento{border-color:var(--warn)}
+.prog-msg .sp,.btn-sp{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0;vertical-align:-2px}
+.prog-msg .sp{color:var(--accent)}
+.btn .btn-sp,.vr-btn .btn-sp{margin-right:6px}
+.aviso-version{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:400;display:flex;align-items:center;gap:14px;max-width:min(640px,calc(100% - 24px));padding:14px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--accent);box-shadow:0 10px 30px rgba(0,0,0,.18);animation:fadeIn .2s}
+.aviso-version .i{flex-shrink:0;width:36px;height:36px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.aviso-version b{display:block;font-size:14px;color:var(--ink)}
+.aviso-version span{display:block;font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.aviso-version .acc{display:flex;gap:8px;margin-left:auto;flex-shrink:0}
+@media (max-width:600px){.aviso-version{flex-wrap:wrap;bottom:76px}.aviso-version .acc{margin-left:0;width:100%;justify-content:flex-end}}
 .toast.err{background:var(--err)}
 .toast.info{background:var(--accent)}
 
@@ -1421,6 +1436,49 @@ function lsSet(clave, valor) {
 // ============================================================
 // API
 // ============================================================
+// ---- Progreso de los guardados ----
+// Mientras una escritura espera respuesta: barra fina arriba que arranca rápido y se va
+// frenando sin quedarse nunca quieta (se acerca al 92% y salta al 100% recién con la respuesta
+// real), y un mensaje abajo que cambia con el tiempo. No agrega consultas ni cambia la demora.
+const _PROG_TXT = {
+  registrarVenta: "Guardando tu venta…", editarVenta: "Guardando los cambios…",
+  aprobarVenta: "Aprobando la venta…", rechazarVenta: "Rechazando la venta…",
+  eliminarVenta: "Eliminando la venta…", anularCuotasFuturas: "Anulando las cuotas…",
+  descargarCertificacion: "Armando el Excel…", gestionarEquipos: "Guardando el producto…"
+};
+const _PROG_USUARIO = { agregar: "Creando el usuario…", editar: "Guardando el usuario…", baja: "Dando de baja al usuario…", reactivar: "Reactivando el usuario…" };
+const _prog = { activos: 0, t0: 0, timer: null };
+
+function _progresoInicio(accion, datos) {
+  const txt = accion === "gestionarVendedor" ? (_PROG_USUARIO[datos.operacion] || "Guardando…") : (_PROG_TXT[accion] || "Guardando…");
+  _prog.activos++;
+  _prog.t0 = Date.now();
+  let bar = $("progBar");
+  if (!bar) { bar = document.createElement("div"); bar.id = "progBar"; bar.className = "prog-bar"; document.body.appendChild(bar); }
+  bar.classList.remove("fin"); bar.style.width = "0";
+  let msg = $("progMsg");
+  if (!msg) { msg = document.createElement("div"); msg.id = "progMsg"; msg.setAttribute("role", "status"); document.body.appendChild(msg); }
+  msg.className = "prog-msg";
+  msg.innerHTML = '<span class="sp"></span><span id="progTxt"></span>';
+  $("progTxt").textContent = txt;
+  clearInterval(_prog.timer);
+  _prog.timer = setInterval(() => {
+    const t = (Date.now() - _prog.t0) / 1000;
+    bar.style.width = (92 * (1 - Math.exp(-t / 3))).toFixed(2) + "%";   // 2 s ≈ 45%, 5 s ≈ 75%, 10 s ≈ 89%
+    if (t > 15) { $("progTxt").textContent = "Está tardando más de lo normal. No cierres la página."; msg.classList.add("lento"); }
+    else if (t > 5) $("progTxt").textContent = "Seguimos trabajando en tus cambios…";
+  }, 200);
+}
+
+function _progresoFin() {
+  _prog.activos = Math.max(0, _prog.activos - 1);
+  if (_prog.activos) return;
+  clearInterval(_prog.timer);
+  const bar = $("progBar"), msg = $("progMsg");
+  if (bar) { bar.style.width = "100%"; bar.classList.add("fin"); setTimeout(() => { if (!_prog.activos) bar.style.width = "0"; }, 700); }
+  if (msg) msg.remove();
+}
+
 async function api(accion, datos = {}) {
   // Lectura (obtener*/login): reintenta una vez tras 1.5s si la respuesta no es JSON.
   // Escritura (registrarVenta, aprobarVenta, etc.): no reintenta, para no duplicar la operación.
@@ -1437,12 +1495,15 @@ async function api(accion, datos = {}) {
     return await resp.json();
   };
 
+  if (!esLectura) _progresoInicio(accion, datos);
   try {
     const res = await intentar();
+    if (!esLectura) _progresoFin();
     if (!esLectura && res && res.ok) { state.inicioSucio = true; state.vRegCache = {}; }
     return res;
   } catch (e) {
     if (!esLectura) {
+      _progresoFin();
       return { ok: false, error: "El servidor no respondió. Recargá la lista para verificar si se aplicó antes de reintentar." };
     }
     await new Promise(r => setTimeout(r, 1500));
@@ -3342,15 +3403,15 @@ function toggleTheme() {
 
 function _btnBusy(btn) {
   if (!btn) return "";
-  const orig = btn.textContent;
+  const orig = btn.innerHTML;     // con íconos incluidos
   btn.disabled = true;
-  btn.textContent = "Procesando...";
+  btn.innerHTML = '<span class="btn-sp"></span>Un momento…';
   return orig;
 }
 function _btnReady(btn, orig) {
   if (!btn) return;
   btn.disabled = false;
-  if (orig !== undefined) btn.textContent = orig;
+  if (orig !== undefined) btn.innerHTML = orig;
 }
 
 function _actualizarBotonesTheme(dark) {
@@ -4457,7 +4518,7 @@ async function descargarCertificacion() {
 
   const btn = $("btnCertif");
   btn.disabled = true;
-  btn.textContent = "Procesando...";
+  btn.innerHTML = '<span class="btn-sp"></span>Armando el Excel…';
 
   const r = await api("descargarCertificacion", { paquete, fechaDesde, fechaHasta });
   btn.disabled = false;
@@ -4760,6 +4821,66 @@ function _registrarActividad(ev) {
 document.addEventListener("visibilitychange", () => { if (!document.hidden) verificarSesion(); });
 window.addEventListener("focus", verificarSesion);
 setInterval(verificarSesion, 60 * 1000);
+
+// ---- Aviso de versión nueva ----
+// Al abrir la página se guarda la "firma" del index.html publicado (ETag o Last-Modified de
+// GitHub Pages, con una consulta HEAD de pocos bytes; no toca Apps Script). Cada 10 minutos, y
+// al volver a la pestaña, se compara: si cambió, se muestra un aviso para recargar. Recargar no
+// cierra la sesión (queda guardada en la pestaña).
+const VERSION_CHECK_MS = 10 * 60 * 1000;
+const VERSION_POSPONER_MS = 30 * 60 * 1000;
+
+async function _firmaVersion() {
+  if (location.protocol === "file:") return null;
+  try {
+    const r = await fetch(location.pathname, { method: "HEAD", cache: "no-store" });
+    if (!r.ok) return null;
+    return r.headers.get("ETag") || r.headers.get("Last-Modified") || null;
+  } catch (e) { return null; }
+}
+
+async function revisarVersion() {
+  if (state.versionAvisada) return;
+  const ahora = Date.now();
+  if (state.versionUltimaRevision && ahora - state.versionUltimaRevision < 2 * 60 * 1000) return;
+  if (state.versionPospuesta && ahora < state.versionPospuesta) return;
+  state.versionUltimaRevision = ahora;
+  const firma = await _firmaVersion();
+  if (!firma) return;
+  if (!state.versionFirma) { state.versionFirma = firma; return; }
+  if (firma !== state.versionFirma) mostrarAvisoVersion();
+}
+
+function mostrarAvisoVersion() {
+  if ($("avisoVersion")) return;
+  state.versionAvisada = true;
+  const el = document.createElement("div");
+  el.id = "avisoVersion";
+  el.className = "aviso-version";
+  el.setAttribute("role", "status");
+  el.innerHTML = `<div class="i"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"></path><path d="M21 3v6h-6"></path></svg></div>
+    <div><b>Hay una versión nueva de la app</b><span>Terminá lo que estés cargando y tocá Actualizar. No vas a tener que volver a iniciar sesión.</span></div>
+    <div class="acc"><button class="btn btn-ghost" onclick="posponerAvisoVersion()">Más tarde</button><button class="btn btn-primary" onclick="recargarApp()">Actualizar</button></div>`;
+  document.body.appendChild(el);
+}
+
+function recargarApp() {
+  _guardarSesion();          // que la recarga entre directo, sin pedir PIN
+  window.location.reload();
+}
+
+function posponerAvisoVersion() {
+  const el = $("avisoVersion");
+  if (el) el.remove();
+  state.versionAvisada = false;
+  state.versionPospuesta = Date.now() + VERSION_POSPONER_MS;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  revisarVersion();   // guarda la firma de la versión con la que se abrió la página
+  setInterval(revisarVersion, VERSION_CHECK_MS);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") revisarVersion(); });
+});
 
 document.addEventListener("DOMContentLoaded", async () => {
   setupKeypad();
