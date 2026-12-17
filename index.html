@@ -1134,25 +1134,35 @@ body.dark-mode .d-bar.actual .col{background:repeating-linear-gradient(45deg,#1e
       <div class="vi-head">
         <div>
           <h1 class="vi-title">Mis registros</h1>
-          <div class="vi-sub">Todo lo que se cobra en el ciclo elegido: ventas nuevas y cuotas de ventas anteriores</div>
+          <div class="vi-sub" id="vRegSub">Todo lo que se cobra en el ciclo elegido: ventas nuevas y cuotas de ventas anteriores</div>
         </div>
-        <div class="vr-ciclo" role="group" aria-label="Ciclo de comisiones">
+        <div class="d-controles">
+        <div class="d-seg" id="vRegModo" role="tablist">
+          <button type="button" data-v="ciclo" onclick="verModoRegistros('ciclo')">Por ciclo</button>
+          <button type="button" data-v="cxc" onclick="verModoRegistros('cxc')">Cuotas por cobrar</button>
+        </div>
+        <div class="vr-ciclo" id="vRegCicloSel" role="group" aria-label="Ciclo de comisiones">
           <button id="vRegPrev" onclick="moverCicloRegistros(-1)" aria-label="Ciclo anterior">‹</button>
           <span id="vRegCicloLbl"></span>
           <button id="vRegNext" onclick="moverCicloRegistros(1)" aria-label="Ciclo siguiente">›</button>
         </div>
+        </div>
       </div>
 
+      <div id="vRegPorCiclo">
       <div class="vcard vr-resumen num" id="vRegResumen"></div>
 
       <div class="vr-filtros">
         <input type="search" id="vRegBuscarCliente" placeholder="Buscar por cliente o N° de cliente" aria-label="Buscar por cliente" oninput="renderMisRegistros()">
         <div class="vr-chips" id="vRegChips" role="group" aria-label="Filtrar por estado"></div>
       </div>
+      <div class="vr-chips" id="vRegTipoChips" role="group" aria-label="Ventas nuevas o cuotas anteriores" style="margin:-4px 0 16px"></div>
 
       <div class="vcard vr-tabla-wrap" id="vListaRegistros">
         <div class="loader"><div class="spinner"></div></div>
       </div>
+      </div>
+      <div id="vRegCxc" class="hidden"></div>
     </div>
   </div><!-- /content -->
 
@@ -1763,7 +1773,7 @@ function irA(pageId) {
   _guardarSesion();
   if (pageId === "vInicio") cargarInicioVendedor();
   if (pageId === "vCargar") prepararFormVenta();
-  if (pageId === "vMisRegistros") cargarMisRegistros();
+  if (pageId === "vMisRegistros") verModoRegistros(state.vRegModo || "ciclo");
 }
 
 // ============================================================
@@ -1955,6 +1965,8 @@ function corregirRechazadaInicio(i) {
 function irARegistros(filtro) {
   state.vRegCiclo = state.mesActualNombre;
   state.vRegFiltro = filtro || "";
+  state.vRegTipo = "";
+  state.vRegModo = "ciclo";
   irA("vMisRegistros");
 }
 
@@ -2439,6 +2451,117 @@ async function cargarMisRegistros() {
   renderMisRegistros();
 }
 
+function filtrarTipoRegistros(tipo) {
+  state.vRegTipo = tipo;
+  state.vRegAbierta = "";
+  renderMisRegistros();
+}
+
+// ---- Mis registros · "Cuotas por cobrar" (vendedor) ----
+// Lo que le falta cobrar desde el ciclo actual, por ciclo y por ciclo de venta. Usa las mismas
+// filas que ya trajo el Inicio (ciclo actual + 2 siguientes); si están viejas, una sola consulta.
+function verModoRegistros(modo) {
+  state.vRegModo = modo;
+  document.querySelectorAll("#vRegModo button").forEach(b => b.classList.toggle("active", b.dataset.v === modo));
+  $("vRegPorCiclo").classList.toggle("hidden", modo !== "ciclo");
+  $("vRegCxc").classList.toggle("hidden", modo !== "cxc");
+  $("vRegCicloSel").classList.toggle("hidden", modo !== "ciclo");
+  $("vRegSub").textContent = modo === "cxc"
+    ? "Lo que te falta cobrar desde " + _cicloDatos(state.mesActualNombre).mesAnio + " y de qué ventas sale"
+    : "Todo lo que se cobra en el ciclo elegido: ventas nuevas y cuotas de ventas anteriores";
+  if (modo === "cxc") cargarCxcVendedor();
+  else cargarMisRegistros();
+}
+
+async function cargarCxcVendedor() {
+  const cont = $("vRegCxc");
+  const actual = state.mesActualNombre;
+  const ciclos = [actual, _cicloMover(actual, 1), _cicloMover(actual, 2)]
+    .filter((c, i) => i === 0 || (state.meses || []).includes(c));
+  const frescos = ciclos.every(c => state.vRegCache[c] && (Date.now() - state.vRegCache[c].ts) < INICIO_TTL_MS);
+  if (!frescos) {
+    cont.innerHTML = '<div class="loader"><div class="spinner"></div></div>';
+    const miPeticion = ++state.misRegistrosReqId;
+    const r = await api("obtenerMisRegistros", {
+      vendedor: state.usuario.nombre, tipo: "periodo",
+      mesDesde: ciclos[0], mesHasta: ciclos[ciclos.length - 1], zonas: state.usuario.zonas
+    });
+    if (miPeticion !== state.misRegistrosReqId || state.vRegModo !== "cxc") return;
+    if (!r.ok) { cont.innerHTML = '<div class="vr-empty">Error: ' + escapeHtml(r.error || "") + '</div>'; return; }
+    const ts = Date.now(), por = {};
+    ciclos.forEach(c => { por[c] = []; });
+    (r.ventas || []).forEach(v => { if (por[v.mes]) por[v.mes].push(v); });
+    ciclos.forEach(c => { state.vRegCache[c] = { ts, ventas: por[c] }; });
+  }
+  renderCxcVendedor(ciclos);
+}
+
+function renderCxcVendedor(ciclos) {
+  const cont = $("vRegCxc");
+  const actual = ciclos[0], ant = _cicloMover(actual, -1);
+  const nomMes = c => _cicloDatos(c).mesAnio;
+  const corto = c => nomMes(c).split(" ")[0];
+  const r2 = x => _redondear2(x);
+  const porCiclo = {}, deAnt = {}, porOrigen = {}, ventas = {};
+  let total = 0, totAnt = 0, pend = 0;
+  ciclos.forEach(c => (state.vRegCache[c] ? state.vRegCache[c].ventas : []).forEach(v => {
+    if (v.estado !== "Aprobada" && v.estado !== "Pendiente") return;
+    const m = String(v.nroCuota || "").match(/^\s*(\d+)\s*\/\s*(\d+)\s*$/);
+    const k = m ? Number(m[1]) : 1, n = m ? Number(m[2]) : 1;
+    const origen = _cicloMover(c, -(k - 1));
+    const monto = Number(v.comisionCuota) || 0;
+    porCiclo[c] = (porCiclo[c] || 0) + monto; total += monto;
+    if (v.estado === "Pendiente") pend += monto;
+    const o = porOrigen[origen] || (porOrigen[origen] = { total: 0, porCiclo: {} });
+    o.total += monto; o.porCiclo[c] = (o.porCiclo[c] || 0) + monto;
+    if (origen === ant) { deAnt[c] = (deAnt[c] || 0) + monto; totAnt += monto; }
+    const id = v.idVenta || (origen + "|" + v.fecha + "|" + v.cliente + "|" + v.equipo);
+    const x = ventas[id] || (ventas[id] = { v, origen, estado: v.estado, cuotas: [], total: 0 });
+    x.cuotas.push({ k, n, ciclo: c, monto }); x.total += monto;
+  }));
+  if (!total) { cont.innerHTML = `<div class="vr-empty">No tenés cuotas por cobrar desde ${escapeHtml(nomMes(actual))}.</div>`; return; }
+  const futuro = ciclos.slice(1).reduce((t, c) => t + (porCiclo[c] || 0), 0);
+
+  let html = `<div class="cxc-res">
+    <div class="vcard"><div class="t">Te falta cobrar</div><div class="v num">${fmtMoneyDec(r2(total))}</div>
+      <div class="s">${pend ? fmtMoneyDec(r2(pend)) + " todavía sin aprobar" : "todo aprobado"}</div></div>
+    <div class="vcard" style="border:1px solid var(--accent)"><div class="t" style="color:var(--accent)">De tus ventas de ${escapeHtml(nomMes(ant))}</div><div class="v num">${fmtMoneyDec(r2(totAnt))}</div>
+      <div class="s">${ciclos.filter(c => deAnt[c]).map(c => `${escapeHtml(corto(c))} ${fmtMoneyDec(r2(deAnt[c]))}`).join(" · ") || "sin cuotas pendientes"}</div></div>
+    <div class="vcard"><div class="t">Cobrás en ${escapeHtml(nomMes(actual))} (este ciclo)</div><div class="v num">${fmtMoneyDec(r2(porCiclo[actual] || 0))}</div>
+      <div class="s">ventas nuevas + cuotas de ventas anteriores</div></div>
+    <div class="vcard"><div class="t">Cobrás en los próximos ciclos</div><div class="v num">${fmtMoneyDec(r2(futuro))}</div>
+      <div class="s">${ciclos.slice(1).map(c => `${escapeHtml(corto(c))} ${fmtMoneyDec(r2(porCiclo[c] || 0))}`).join(" · ") || "—"}</div></div>
+  </div>`;
+
+  // De qué ventas sale cada monto
+  const origenes = Object.keys(porOrigen).sort((a, b) => _cicloValor(b) - _cicloValor(a));
+  html += `<div class="vcard" style="padding:0;overflow-x:auto;margin-bottom:16px"><table class="vr-tabla"><thead><tr><th>Viene de tus ventas de</th>
+    ${ciclos.map(c => `<th class="r">${escapeHtml(nomMes(c))}${c === actual ? " · este ciclo" : ""}</th>`).join("")}<th class="r">Total</th></tr></thead><tbody>
+    ${origenes.map(o => `<tr${o === ant ? ' style="color:var(--accent);font-weight:600"' : ""}><td>${escapeHtml(nomMes(o))}</td>
+      ${ciclos.map(c => `<td class="r num">${porOrigen[o].porCiclo[c] ? fmtMoneyDec(r2(porOrigen[o].porCiclo[c])) : "—"}</td>`).join("")}
+      <td class="r num cxc-tot">${fmtMoneyDec(r2(porOrigen[o].total))}</td></tr>`).join("")}
+    <tr class="tot"><td>Total</td>${ciclos.map(c => `<td class="r num">${fmtMoneyDec(r2(porCiclo[c] || 0))}</td>`).join("")}<td class="r num">${fmtMoneyDec(r2(total))}</td></tr>
+    </tbody></table></div>`;
+
+  // Ventas con cuotas por cobrar (más nuevas primero)
+  const lista = Object.values(ventas).sort((a, b) => _fechaOrden(b.v.fecha) - _fechaOrden(a.v.fecha));
+  html += `<div class="vcard vr-tabla-wrap"><table class="vr-tabla"><thead><tr>
+      <th>Fecha</th><th>Cliente</th><th>Producto</th><th>Estado</th><th>Cuotas que te faltan cobrar</th><th class="r">Te falta</th></tr></thead><tbody>
+    ${lista.map(x => {
+      const cli = _clienteNombreNro(x.v.cliente);
+      return `<tr${x.origen === ant ? ' style="box-shadow:inset 3px 0 0 var(--accent)"' : ""}>
+        <td class="num">${escapeHtml(String(x.v.fecha).slice(0, 5))}</td>
+        <td>${escapeHtml(cli.nombre)}${cli.nro && cli.nro !== cli.nombre ? `<div class="vr-sub">${escapeHtml(cli.nro)}</div>` : ""}</td>
+        <td>${escapeHtml(x.v.equipo)}</td>
+        <td><span class="vr-badge ${escapeHtml(x.estado.toLowerCase())}">${escapeHtml(x.estado)}</span></td>
+        <td>${x.cuotas.sort((a, b) => a.k - b.k).map(c => c.n === 1 ? `Contado · ${escapeHtml(corto(c.ciclo))}` : `${c.k} de ${c.n} · ${escapeHtml(corto(c.ciclo))} <b class="num">${fmtMoneyDec(c.monto)}</b>`).join("<br>")}</td>
+        <td class="r num cxc-tot">${fmtMoneyDec(r2(x.total))}</td></tr>`;
+    }).join("")}
+    </tbody></table>
+    <div class="vr-empty" style="padding:12px 16px;text-align:left;font-size:13px">${lista.length} venta${lista.length === 1 ? "" : "s"} con cuotas por cobrar · con la marca azul, las de ${escapeHtml(nomMes(ant))} · no incluye rechazadas</div></div>`;
+  cont.innerHTML = html;
+}
+
 function filtrarEstadoRegistros(estado) {
   state.vRegFiltro = estado;
   state.vRegAbierta = "";
@@ -2459,6 +2582,18 @@ function renderMisRegistros() {
     <div style="font-size:14px;color:var(--warn)">Pendiente <b>${fmtMoneyDec(t.pe)}</b></div>
     <div style="font-size:14px;color:var(--err)">Rechazado <b>${fmtMoneyDec(t.re)}</b></div>`;
 
+  // Ventas nuevas (cuota 1) vs cuotas de ventas anteriores (cuota 2 en adelante)
+  const esNueva = v => /^\s*1\s*\//.test(String(v.nroCuota || ""));
+  const sumaCom = arr => _redondear2(arr.filter(v => v.estado === "Aprobada" || v.estado === "Pendiente")
+    .reduce((x, v) => x + (Number(v.comisionCuota) || 0), 0));
+  const nuevas = todas.filter(esNueva), anteriores = todas.filter(v => !esNueva(v));
+  $("vRegResumen").innerHTML += `<div style="flex-basis:100%;font-size:13px;color:var(--text-dim);margin-top:-2px">
+    Ventas nuevas de este ciclo <b class="num" style="color:var(--ink)">${fmtMoneyDec(sumaCom(nuevas))}</b> ·
+    cuotas de ventas anteriores <b class="num" style="color:var(--ink)">${fmtMoneyDec(sumaCom(anteriores))}</b></div>`;
+  const tipos = [["", "Todo", todas.length], ["nuevas", "Ventas nuevas", nuevas.length], ["anteriores", "Cuotas de ventas anteriores", anteriores.length]];
+  $("vRegTipoChips").innerHTML = tipos.map(([k, txt, n]) =>
+    `<button class="${(state.vRegTipo || "") === k ? "active" : ""}" onclick="filtrarTipoRegistros('${k}')">${txt} · ${n}</button>`).join("");
+
   // Chips por estado con cantidades
   const cuenta = e => todas.filter(v => v.estado === e).length;
   const chips = [["", "Todas", todas.length, ""], ["Aprobada", "Aprobadas", cuenta("Aprobada"), "c-ap"],
@@ -2471,6 +2606,8 @@ function renderMisRegistros() {
   const q = ($("vRegBuscarCliente").value || "").trim().toLowerCase();
   let ventas = todas;
   if (state.vRegFiltro) ventas = ventas.filter(v => v.estado === state.vRegFiltro);
+  if (state.vRegTipo === "nuevas") ventas = ventas.filter(esNueva);
+  if (state.vRegTipo === "anteriores") ventas = ventas.filter(v => !esNueva(v));
   if (q) ventas = ventas.filter(v => String(v.cliente || "").toLowerCase().includes(q));
   state.vRegVista = ventas;
 
@@ -2806,10 +2943,13 @@ async function initAdmin() {
   const tieneNC  = zonasUsuario.some(z => z !== "rgl");
   const paqueteGroup = $("acPaqueteGroup");
   if (paqueteGroup) {
+    // Con una sola planilla se oculta todo el bloque (también el título "Paquete")
+    const bloque = paqueteGroup.closest(".form-group") || paqueteGroup;
     if (tieneRgl && tieneNC) {
       paqueteGroup.style.display = "flex";
+      bloque.style.display = "";
     } else {
-      paqueteGroup.style.display = "none";
+      bloque.style.display = "none";
       const defaultPaq = tieneRgl ? "rgl" : "nc";
       const radio = document.querySelector(`input[name="acPaquete"][value="${defaultPaq}"]`);
       if (radio) radio.checked = true;
