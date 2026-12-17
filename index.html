@@ -3828,6 +3828,14 @@ async function cargarVentasAdmin() {
   filtrarYRenderVentas();
 }
 
+function toggleVentaAdmin(idx) {
+  const v = (state.ventasAdminRows || [])[idx];
+  if (!v) return;
+  const clave = String(v.datos[17] || "") + "|" + v.planilla + "|" + v.fila;
+  state.avAbierta = state.avAbierta === clave ? "" : clave;
+  filtrarYRenderVentas();
+}
+
 function filtrarEstadoVentas(e) {
   state.avEstado = state.avEstado === e ? "" : e;
   filtrarYRenderVentas();
@@ -3884,7 +3892,9 @@ function filtrarYRenderVentas() {
     const idv = escapeHtml(String(d[17] || ""));
     const link = /^https?:\/\//i.test(String(d[16] || "")) ? d[16] : "";
     const motivo = e === "Rechazada" && d[15] ? `<div class="vr-sub" style="color:var(--err)">Motivo: “${escapeHtml(d[15])}”</div>` : "";
-    html += `<tr>
+    const clave = String(d[17] || "") + "|" + v.planilla + "|" + v.fila;
+    const abierta = state.avAbierta === clave;
+    html += `<tr class="fila${abierta ? " abierta" : ""}" onclick="toggleVentaAdmin(${idx})">
       <td class="num">${escapeHtml(_fechaDDMM(d[0]))}</td>
       <td><b style="font-weight:600;white-space:nowrap">${escapeHtml(d[3])}</b><div class="vr-sub">${escapeHtml(d[2] || "—")}</div></td>
       <td>${escapeHtml(cli.nombre || "—")}${cli.nro && cli.nro !== cli.nombre ? `<div class="vr-sub">${escapeHtml(cli.nro)}</div>` : ""}${motivo}</td>
@@ -3893,13 +3903,28 @@ function filtrarYRenderVentas() {
       <td class="r num" style="font-weight:600${e === "Rechazada" ? ";text-decoration:line-through;color:var(--text-dim)" : ""}">${fmtMoneyDec(d[9])}</td>
       <td><span class="estado-badge ${escapeHtml(e.toLowerCase())}">${escapeHtml(e)}</span></td>
       <td><div class="vr-acc">
-        ${link ? `<a class="vr-btn tk" href="${escapeHtml(link)}" target="_blank" rel="noopener">${_ICO_TICKET}Ticket</a>` : `<span class="vr-btn tk off">${_ICO_TICKET}Ticket</span>`}
-        <button class="vr-btn ed" onclick="editarVentaAdmin(${idx},'ventas')">${_ICO_EDITAR}Editar</button>
-        <button class="vr-btn el" onclick="eliminarVentaAdmin(this,${v.fila},'${escapeHtml(mes)}','ventas','${escapeHtml(v.planilla)}','${idv}')">${_ICO_ELIMINAR}Eliminar</button>
+        ${link ? `<a class="vr-btn tk" href="${escapeHtml(link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${_ICO_TICKET}Ticket</a>` : `<span class="vr-btn tk off">${_ICO_TICKET}Ticket</span>`}
+        <button class="vr-btn ed" onclick="event.stopPropagation();editarVentaAdmin(${idx},'ventas')">${_ICO_EDITAR}Editar</button>
       </div></td>
     </tr>`;
+    if (abierta) {
+      // Detalle: todas las cuotas de la venta (cuota j = ciclo de esta fila + (j - k)), datos y Eliminar
+      const m = String(d[8] || "").match(/^\s*(\d+)\s*\/\s*(\d+)\s*$/);
+      const k = m ? Number(m[1]) : 1, n = m ? Number(m[2]) : 1;
+      let cuotas = "";
+      for (let j = 1; j <= n; j++) {
+        cuotas += `<div class="${j === k ? "esta" : ""}"><b>${j} de ${n}</b> · ${escapeHtml(_cicloDatos(_cicloMover(mes, j - k)).mesAnio)}<div class="num">${fmtMoneyDec(d[9])}${j === k ? " · este ciclo" : ""}</div></div>`;
+      }
+      html += `<tr class="det"><td colspan="8" style="padding:0 14px 16px"><div class="vr-det">
+        <div class="cuotas"><div class="lbl">Cuotas de esta venta · comisión total <span class="num" style="color:var(--ink)">${fmtMoneyDec(d[10])}</span></div><div class="vr-cuotas">${cuotas}</div></div>
+        <div class="info">
+          <span>${escapeHtml(d[0])} · ${escapeHtml(d[2] || "—")}</span>
+          <span>${escapeHtml(d[7] || "")} · precio ${fmtMoneyDec(d[6])}</span>
+          <div class="acc"><button class="vr-btn el" onclick="event.stopPropagation();eliminarVentaAdmin(this,${v.fila},'${escapeHtml(mes)}','ventas','${escapeHtml(v.planilla)}','${idv}')">${_ICO_ELIMINAR}Eliminar venta</button></div>
+        </div></div></td></tr>`;
+    }
   });
-  html += `</tbody></table><div class="vr-empty" style="padding:12px 16px;text-align:left;font-size:13px">${ventas.length} de ${cache.length} cuotas · cada fila es una cuota que se liquida en ${escapeHtml(_cicloDatos(mes).mesAnio)}</div>`;
+  html += `</tbody></table><div class="vr-empty" style="padding:12px 16px;text-align:left;font-size:13px">${ventas.length} de ${cache.length} cuotas · tocá una fila para ver todas las cuotas de la venta, el precio o eliminarla</div>`;
   cont.innerHTML = html;
 }
 
