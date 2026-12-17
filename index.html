@@ -1083,7 +1083,7 @@ body.dark-mode .d-bar.actual .col{background:repeating-linear-gradient(45deg,#1e
                 <select id="fVLocalidad"></select>
               </div>
               <div class="form-group">
-                <label for="fVCliente">N° de cliente</label>
+                <label for="fVCliente">N° de cliente <span style="color:var(--err)">*</span></label>
                 <input type="text" id="fVCliente" inputmode="numeric" placeholder="Ej: 123456">
               </div>
             </div>
@@ -2226,7 +2226,42 @@ function recalcularPreview() {
   $("cpBreakdown").innerHTML = html;
 }
 
-async function enviarVenta(confirmarDuplicado) {
+// Controles previos a registrar/editar desde el form del vendedor (v2.6.1):
+// N° de cliente obligatorio y confirmación si la fecha de venta es posterior a hoy
+// (una fecha futura puede mandar la venta a otro ciclo sin que la vendedora lo note).
+function _isoHoyLocal() {
+  const h = new Date();
+  return h.getFullYear() + "-" + String(h.getMonth() + 1).padStart(2, "0") + "-" + String(h.getDate()).padStart(2, "0");
+}
+
+function _confirmarFechaFutura(fechaISO, continuar) {
+  if (!fechaISO || fechaISO <= _isoHoyLocal()) { continuar(); return; }
+  const [y, m, d] = fechaISO.split("-").map(Number);
+  const ciclo = cicloDeFechaCliente(new Date(y, m - 1, d));
+  const cicloHoy = cicloActualInfo();
+  const otroCiclo = ciclo.clave !== cicloHoy.nombre;
+  abrirModal({
+    titulo: "¿La fecha es correcta?",
+    contenido: '<p>La fecha de venta es <strong>' + escapeHtml(ISOaDDMMYYYY(fechaISO)) + '</strong>, posterior a hoy.</p>' +
+      (otroCiclo
+        ? '<p style="margin-top:8px">Esta venta va a quedar en el ciclo de <strong>' + escapeHtml(ciclo.mesAnio) + '</strong>, no en el actual (' + escapeHtml(cicloHoy.mesAnio) + ').</p>'
+        : '') +
+      '<p style="margin-top:8px;font-size:13px;color:var(--text-dim)">Si la venta fue hoy o antes, corregí la fecha.</p>',
+    acciones: [
+      { txt: "Corregir fecha", clase: "btn-ghost", accion: () => { cerrarModal(); const f = $("fVFecha"); if (f) f.focus(); } },
+      { txt: "Sí, es correcta", clase: "btn-primary", accion: () => { cerrarModal(); continuar(); } }
+    ]
+  });
+}
+
+function _faltaCliente(cliente) {
+  if (cliente) return false;
+  toast("Falta el N° de cliente", "err");
+  const f = $("fVCliente"); if (f) f.focus();
+  return true;
+}
+
+async function enviarVenta(confirmarDuplicado, fechaConfirmada) {
   const fechaISO = $("fVFecha").value;
   const localidad = $("fVLocalidad").value;
   const cliente = $("fVCliente").value.trim();
@@ -2237,6 +2272,7 @@ async function enviarVenta(confirmarDuplicado) {
 
   if (!fechaISO) return toast("Falta la fecha de venta", "err");
   if (!localidad) return toast("Falta la localidad", "err");
+  if (_faltaCliente(cliente)) return;
   if (!eqId) return toast("Falta el " + state.tipoVentaActual.toLowerCase(), "err");
   if (!link) return toast("El link del ticket es obligatorio", "err");
 
@@ -2251,6 +2287,10 @@ async function enviarVenta(confirmarDuplicado) {
   // Validación básica de URL
   if (!/^https?:\/\//i.test(link)) {
     return toast("El link debe empezar con http:// o https://", "err");
+  }
+
+  if (!fechaConfirmada && fechaISO > _isoHoyLocal()) {
+    return _confirmarFechaFutura(fechaISO, () => enviarVenta(confirmarDuplicado, true));
   }
 
   const datos = {
@@ -2297,7 +2337,7 @@ function mostrarConfirmacionTicketRepetido(coincidencias) {
     contenido: `<p>${detalle}</p><p>¿Es otra unidad?</p>`,
     acciones: [
       { txt: "Cancelar", clase: "btn-ghost", accion: cerrarModal },
-      { txt: "Sí, es otra unidad", clase: "btn-primary", accion: () => { cerrarModal(); enviarVenta(true); } }
+      { txt: "Sí, es otra unidad", clase: "btn-primary", accion: () => { cerrarModal(); enviarVenta(true, true); } }
     ]
   });
 }
@@ -2597,7 +2637,7 @@ function editarVentaModal(venta, mes) {
   }, 100);
 }
 
-async function enviarEdicion(fila, mes) {
+async function enviarEdicion(fila, mes, fechaConfirmada) {
   const fechaISO = $("fVFecha").value;
   const eqId = $("fVEquipo").value;
   const eq = state.equipos.find(e => String(e.id) === String(eqId));
@@ -2622,7 +2662,12 @@ async function enviarEdicion(fila, mes) {
     validarVendedor: state.usuario.nombre
   };
   if (escenarioId) datos.escenarioId = escenarioId;
+  if (!fechaISO) return toast("Falta la fecha de venta", "err");
+  if (_faltaCliente(datos.nroCliente)) return;
   if (!datos.link) return toast("El link del ticket es obligatorio", "err");
+  if (!fechaConfirmada && fechaISO > _isoHoyLocal()) {
+    return _confirmarFechaFutura(fechaISO, () => enviarEdicion(fila, mes, true));
+  }
 
   const btn = $("vCargar").querySelector('button[onclick^="enviarEdicion"]');
   const orig = _btnBusy(btn);
