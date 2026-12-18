@@ -1098,6 +1098,11 @@ body.dark-mode .login-ssop .login-error{background:rgba(229,57,53,.15);border-co
 @media (max-width:480px){.login-box{padding:22px 20px 24px;border-radius:18px}.login-saludo{font-size:21px}}
 .login-montes{position:absolute;opacity:.22}
 body.dark-mode .login-montes{background:#64b5f6;opacity:.14}
+.tk-nro{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--accent);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tk-nro svg{width:15px;height:15px}
+.tk-nro:hover{border-color:var(--accent);background:var(--accent-soft,var(--hover))}
+.tk-nro:visited{color:#7b5ea7}
+.tk-nro.off{color:var(--text-dim);font-weight:500;border-style:dashed;background:transparent}
 </style>
 </head>
 <body>
@@ -1437,7 +1442,7 @@ body.dark-mode .login-montes{background:#64b5f6;opacity:.14}
             </div>
           </div>
           <div class="ap-filtros">
-            <input type="search" id="apBuscar" placeholder="Buscar vendedor o cliente" aria-label="Buscar vendedor o cliente" oninput="filtrarYRenderPendientes()">
+            <input type="search" id="apBuscar" placeholder="Buscar vendedor, cliente o ticket" aria-label="Buscar vendedor o cliente" oninput="filtrarYRenderPendientes()">
             <select id="apLocalidadFil" onchange="filtrarYRenderPendientes()" aria-label="Localidad"></select>
             <select id="apVendedorFil" onchange="filtrarYRenderPendientes()" aria-label="Vendedor"></select>
             <label class="ap-fecha">Desde <input type="date" id="apFechaDesde" onchange="cargarPendientes()"></label>
@@ -3748,7 +3753,7 @@ function filtrarYRenderPendientes() {
   const filas = cache
     .filter(v => !locFil || String(v.datos[2] || "").trim() === locFil)
     .filter(v => !vendFil || String(v.datos[3] || "").trim() === vendFil)
-    .filter(v => !q || (String(v.datos[3] || "") + " " + String(v.datos[4] || "")).toLowerCase().includes(q))
+    .filter(v => !q || (String(v.datos[3] || "") + " " + String(v.datos[4] || "") + " " + nroTicket(v.datos)).toLowerCase().includes(q))
     .sort((x, y) => (state.apOrden === "asc" ? -1 : 1) * (_fechaOrden(y.datos[0]) - _fechaOrden(x.datos[0])));
   state.pendientesAdminRows = filas;
   $("apSub").textContent = "Cada venta se aprueba de a una · " + (state.apOrden === "asc" ? "más antiguas primero" : "más nuevas primero");
@@ -3760,7 +3765,7 @@ function filtrarYRenderPendientes() {
 
   const flecha = state.apOrden === "asc" ? "↑" : "↓";
   let html = `<table class="vr-tabla"><thead><tr>
-      <th><button class="th-orden" onclick="ordenarPendientes()" title="Cambiar orden por fecha" aria-label="Ordenar por fecha (${state.apOrden === "asc" ? "más antiguas primero" : "más nuevas primero"})">Fecha <span>${flecha}</span></button></th><th>Vendedor</th><th>Cliente</th><th>Producto</th><th class="r">Comisión total</th><th class="r">Acciones</th>
+      <th><button class="th-orden" onclick="ordenarPendientes()" title="Cambiar orden por fecha" aria-label="Ordenar por fecha (${state.apOrden === "asc" ? "más antiguas primero" : "más nuevas primero"})">Fecha <span>${flecha}</span></button></th><th>Vendedor</th><th>Cliente</th><th>Producto</th><th class="r">Comisión total</th><th>Ticket</th><th class="r">Acciones</th>
     </tr></thead><tbody>`;
   filas.forEach((v, idx) => {
     const d = v.datos;
@@ -3777,8 +3782,8 @@ function filtrarYRenderPendientes() {
         ${v.alertaTicket ? `<div><button class="ap-dup" onclick="event.stopPropagation();mostrarAlertaTicket(${idx})">${_ICO_ALERTA}Ticket repetido</button></div>` : ""}</td>
       <td>${escapeHtml(d[5])}<div class="vr-sub">${escapeHtml(d[7] || "")}</div></td>
       <td class="r num" style="font-weight:600">${fmtMoneyDec(d[10])}</td>
+      <td>${link ? `<a class="tk-nro num" href="${escapeHtml(link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Abrir el ticket en Aria">${_ICO_TICKET}${escapeHtml(nroTicket(d) || "Abrir")}</a>` : `<span class="tk-nro off">sin link</span>`}</td>
       <td><div class="vr-acc">
-        ${link ? `<a class="vr-btn tk" href="${escapeHtml(link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${_ICO_TICKET}Ticket</a>` : `<span class="vr-btn tk off">${_ICO_TICKET}Ticket</span>`}
         <button class="vr-btn el" onclick="event.stopPropagation();rechazarVenta(${v.fila}, '${v.mes}', '${v.planilla}', '${idv}')">✕ Rechazar</button>
         <button class="vr-btn ok" onclick="event.stopPropagation();aprobarVenta(${v.fila}, '${v.mes}', '${v.planilla}', '${idv}')">✓ Aprobar</button>
       </div></td>
@@ -3790,7 +3795,7 @@ function filtrarYRenderPendientes() {
       for (let j = 1; j <= n; j++) {
         cuotas += `<div class="${j === 1 ? "esta" : ""}"><b>${j} de ${n}</b> · ${escapeHtml(_cicloDatos(_cicloMover(v.mes, j - 1)).mesAnio)}<div class="num">${fmtMoneyDec(d[9])}</div></div>`;
       }
-      html += `<tr class="det"><td colspan="6" style="padding:0 14px 16px"><div class="vr-det">
+      html += `<tr class="det"><td colspan="7" style="padding:0 14px 16px"><div class="vr-det">
         <div class="cuotas"><div class="lbl">Cuotas de esta venta · comisión total <span class="num" style="color:var(--ink)">${fmtMoneyDec(d[10])}</span></div><div class="vr-cuotas">${cuotas}</div></div>
         <div class="info">
           <span>${escapeHtml(d[0])} · ${escapeHtml(d[2] || "—")}</span>
